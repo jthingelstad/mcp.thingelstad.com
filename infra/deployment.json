@@ -1,0 +1,21 @@
+{
+  "account": "999153317627",
+  "region": "us-east-1",
+  "domain": "mcp.thingelstad.com",
+  "stacks": {
+    "code": "mcp-thingelstad-com-code",
+    "app": "mcp-thingelstad-com"
+  },
+  "zoneStack": "dns-thingelstad-com",
+  "librarian": {
+    "functionName": "weekly-thing-librarian-web-archive",
+    "endpointName": "live"
+  },
+  "stackTags": {
+    "Application": "Thingelstad",
+    "Project": "mcp-thingelstad-com",
+    "Repository": "jthingelstad/mcp.thingelstad.com",
+    "ManagedBy": "cloudformation",
+    "Environment": "production"
+  }
+}

@@ -1,0 +1,514 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: mcp.thingelstad.com - the thingelstad.com MCP, its accounts table, sign-in mail and the CloudFront distribution in front
+
+# tools/deploy.mjs deploys this stack (as mcp-thingelstad-com) after
+# infra/code.yaml. Every request reaches one Web Function, src/index.mjs,
+# through CloudFront. The tools themselves are the Librarian's: the function
+# calls its tools/v1 contract with SigV4 (librarian-thing apps/librarian
+# AGENTS.md, "tools/v1"). No CloudWatch alarms (~/Projects/AGENTS.md).
+
+Parameters:
+  BuildId:
+    Type: String
+    AllowedPattern: '^[a-f0-9]{40}$'
+    Description: The commit this release was built from; the revision's description.
+  AppCode:
+    Type: String
+    AllowedPattern: '^[a-f0-9]{64}$'
+    Description: SHA-256 of the code zip, native/app/<hash>.zip in the code bucket.
+  CodeBucket:
+    Type: String
+    AllowedPattern: '^mcp-thingelstad-com-code-[0-9]{12}$'
+    Description: The code stack's bucket (infra/code.yaml).
+  Domain:
+    Type: String
+    Default: mcp.thingelstad.com
+    AllowedValues: [mcp.thingelstad.com]
+  # A plain string: an AWS-specific parameter type is checked with Route 53
+  # reads the deploy does not need otherwise.
+  HostedZoneId:
+    Type: String
+    AllowedPattern: '^Z[A-Z0-9]+$'
+    Description: The thingelstad.com zone (projects-sysadmin's dns-thingelstad-com stack). The certificate's validation record goes here. The site's own CNAME lives in that zone stack.
+  LibrarianEndpoint:
+    Type: String
+    AllowedPattern: '^https://[a-z0-9]+\.[a-z0-9]+\.lambda-web\.us-east-1\.on\.aws$'
+    Description: The Librarian archive Web Function's live endpoint, which serves tools/v1.
+  LibrarianEndpointArn:
+    Type: String
+    AllowedPattern: '^arn:aws:lambda:us-east-1:[0-9]{12}:web-function/weekly-thing-librarian-web-archive/endpoint/live$'
+    Description: The same endpoint's ARN, for the invoke grant.
+  RuntimeSecretName:
+    Type: String
+    Default: mcp-thingelstad-com-runtime
+    Description: The secret holding buttondown_api_key and turnstile_secret_key, kept by hand.
+  FromAddress:
+    Type: String
+    Default: mcp@thingelstad.com
+    Description: The sign-in code's sender. SES's thingelstad.com identity is in the zone stack.
+  # off until the Turnstile widget lists mcp.thingelstad.com and its secret is
+  # in the runtime secret; then enforce. Every release keeps the stack's value
+  # unless TURNSTILE_MODE is set when deploying.
+  TurnstileMode:
+    Type: String
+    Default: "off"
+    AllowedValues: ["off", "enforce"]
+  TurnstileSiteKey:
+    Type: String
+    Default: 0x4AAAAAAFWqGqZVkNAWfIQn
+    Description: The public site key of the thingelstad.com sign-in widget.
+
+Resources:
+  # --- data -------------------------------------------------------------------
+
+  # One table, string keys pk and sk, no indexes; rows that expire carry ttl
+  # (epoch seconds). src/store.mjs is its only reader and writer.
+  Table:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Ref AWS::StackName
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      DeletionProtectionEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+
+  # Made empty. Jamie places buttondown_api_key and turnstile_secret_key in it
+  # by hand; the stack never changes SecretString, so no release touches them.
+  RuntimeSecret:
+    Type: AWS::SecretsManager::Secret
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: !Ref RuntimeSecretName
+      Description: thingelstad.com MCP runtime keys - buttondown_api_key and turnstile_secret_key, kept by hand
+      SecretString: "{}"
+
+  # --- the web function -------------------------------------------------------
+
+  WebLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda-web/${AWS::StackName}-web"
+      RetentionInDays: 30
+
+  WebRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      cfn-lint:
+        config:
+          # cfn-lint 1.57 does not know lambda:InvokeWebFunctionEndpoint yet.
+          ignore_checks: [W3037]
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: web
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                # src/store.mjs: single items, conditional writes and queries.
+                # No scans, batches or transactions.
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:DeleteItem
+                  - dynamodb:Query
+                Resource: !GetAtt Table.Arn
+              - Effect: Allow
+                # The tools: the Librarian's tools/v1, signed with this role.
+                Action: lambda:InvokeWebFunctionEndpoint
+                Resource: !Ref LibrarianEndpointArn
+              - Effect: Allow
+                # Sign-in codes (src/mail.mjs), only as mcp@thingelstad.com.
+                Action: ses:SendEmail
+                Resource: !Sub "arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/*"
+                Condition:
+                  StringLike:
+                    ses:FromAddress:
+                      - !Ref FromAddress
+                      - !Sub "*<${FromAddress}>"
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref RuntimeSecret
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt WebLogs.Arn
+
+  # The function's resource policy (CloudFront may invoke the live endpoint)
+  # is written by tools/deploy.mjs: AWS::Lambda::ResourcePolicy refuses
+  # web-function ARNs.
+  WebFunction:
+    Type: AWS::Lambda::WebFunction
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-web"
+
+  WebRevision:
+    Type: AWS::Lambda::WebFunctionRevision
+    DependsOn: WebFunction
+    Properties:
+      # The bare name: the provider normalizes ARNs to names.
+      FunctionName: !Sub "${AWS::StackName}-web"
+      Description: !Ref BuildId
+      BuildConfig:
+        CodeConfig:
+          S3Object:
+            Bucket: !Ref CodeBucket
+            Key: !Sub "native/app/${AppCode}.zip"
+        RuntimeConfig: { Runtime: nodejs24.x }
+      ServiceConfig:
+        ExecutionRoleArn: !GetAtt WebRole.Arn
+        # Under CloudFront's 30-second origin wait.
+        TimeoutSeconds: 28
+        # Every request waits on I/O (DynamoDB, the Librarian, SES).
+        MaxConcurrencyPerEnvironment: 16
+        EnvironmentVariables:
+          MCP_TABLE: !Ref Table
+          MCP_ISSUER: !Sub "https://${Domain}"
+          MCP_LIBRARIAN_ENDPOINT: !Ref LibrarianEndpoint
+          MCP_RUNTIME_SECRET_ID: !Ref RuntimeSecret
+          MCP_SIGNIN_FROM: !Sub "thingelstad.com MCP <${FromAddress}>"
+          MCP_TURNSTILE_MODE: !Ref TurnstileMode
+          MCP_TURNSTILE_SITE_KEY: !Ref TurnstileSiteKey
+          MCP_BUILD: !Ref BuildId
+        TelemetryConfig:
+          LoggingConfig:
+            LogGroup: !Ref WebLogs
+            ApplicationLogLevel: INFO
+            SystemLogLevel: INFO
+
+  WebLiveEndpoint:
+    Type: AWS::Lambda::WebFunctionEndpoint
+    DependsOn: WebFunction
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-web"
+      EndpointName: live
+      EndpointType: HomeRegion
+      AuthType: IamAuth
+      # Explicit weights: the endpoint serves the revision this stack names.
+      RevisionWeights:
+        - RevisionId: !GetAtt WebRevision.RevisionId
+          Weight: 100
+      ScalingConfig: { MaxEnvironments: 3 }
+      ThrottleConfig: { RateLimit: 100 }
+
+  # --- CloudFront -------------------------------------------------------------
+
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref Domain
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref Domain
+          HostedZoneId: !Ref HostedZoneId
+
+  # always-amz-auth signs with X-Amz-* headers and leaves the client's
+  # Authorization (its bearer token) as it came.
+  OriginAccess:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-web"
+        OriginAccessControlOriginType: lambda
+        SigningBehavior: always-amz-auth
+        SigningProtocol: sigv4
+
+  # Pages, assets and metadata: the origin's Cache-Control decides. Nothing
+  # a reader sends is in the key; the pages that read cookies send no-store.
+  PagesCachePolicy:
+    Type: AWS::CloudFront::CachePolicy
+    Properties:
+      CachePolicyConfig:
+        Name: !Sub "${AWS::StackName}-pages"
+        MinTTL: 0
+        DefaultTTL: 0
+        MaxTTL: 86400
+        ParametersInCacheKeyAndForwardedToOrigin:
+          EnableAcceptEncodingGzip: true
+          EnableAcceptEncodingBrotli: true
+          HeadersConfig: { HeaderBehavior: none }
+          CookiesConfig: { CookieBehavior: none }
+          QueryStringsConfig: { QueryStringBehavior: none }
+
+  # The MCP, OAuth and account routes: never cached. Authorization has to be
+  # in a cache policy to reach the origin at all.
+  DynamicCachePolicy:
+    Type: AWS::CloudFront::CachePolicy
+    Properties:
+      CachePolicyConfig:
+        Name: !Sub "${AWS::StackName}-dynamic"
+        MinTTL: 0
+        DefaultTTL: 0
+        MaxTTL: 1
+        ParametersInCacheKeyAndForwardedToOrigin:
+          EnableAcceptEncodingGzip: true
+          EnableAcceptEncodingBrotli: true
+          HeadersConfig: { HeaderBehavior: whitelist, Headers: [Authorization] }
+          CookiesConfig: { CookieBehavior: none }
+          QueryStringsConfig: { QueryStringBehavior: none }
+
+  # What reaches the origin beyond the cache key: the headers the routes read
+  # (Origin and Referer for same-origin forms and DNS-rebinding checks, the
+  # viewer address for rate limits and Turnstile, the MCP headers), every
+  # cookie (__Host-mcp_session, __Host-mcp_flow) and the query.
+  RequestPolicy:
+    Type: AWS::CloudFront::OriginRequestPolicy
+    Properties:
+      OriginRequestPolicyConfig:
+        Name: !Sub "${AWS::StackName}-web"
+        HeadersConfig:
+          HeaderBehavior: whitelist
+          Headers:
+            - Origin
+            - Referer
+            - Content-Type
+            - Accept
+            - User-Agent
+            - CloudFront-Viewer-Address
+            - MCP-Protocol-Version
+            - Mcp-Method
+            - Mcp-Name
+            - Traceparent
+        CookiesConfig: { CookieBehavior: all }
+        QueryStringsConfig: { QueryStringBehavior: all }
+
+  # The origin signature is checked over the query as CloudFront sends it; a
+  # '+' for a space (OAuth's scope) is rewritten to %20 first, or the
+  # signature does not match.
+  QueryFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub "${AWS::StackName}-query"
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Rewrites plus signs in the query to percent-20 before origin signing
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var parts = [];
+          var changed = false;
+          Object.keys(request.querystring).forEach(function (key) {
+            var field = request.querystring[key];
+            var values = field.multiValue || [field];
+            var name = key.replace(/\+/g, '%20');
+            if (name !== key) changed = true;
+            values.forEach(function (entry) {
+              var value = entry.value.replace(/\+/g, '%20');
+              if (value !== entry.value) changed = true;
+              parts.push(name + '=' + value);
+            });
+          });
+          if (changed) request.querystring = parts.join('&');
+          return request;
+        }
+
+  # Every page: no framing (the consent screen must never sit in another
+  # site's frame), HSTS, no sniffing, and a referrer that stops at the origin.
+  # No form-action: Chrome applies it to the redirect after the consent form,
+  # and a native client's callback may be a private-use scheme.
+  PageHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub "${AWS::StackName}-pages"
+        SecurityHeadersConfig:
+          FrameOptions: { FrameOption: DENY, Override: true }
+          ContentTypeOptions: { Override: true }
+          ReferrerPolicy: { ReferrerPolicy: strict-origin-when-cross-origin, Override: true }
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 63072000
+            IncludeSubdomains: false
+            Preload: false
+            Override: true
+          ContentSecurityPolicy:
+            ContentSecurityPolicy: "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' https://micro.blog https://*.micro.blog https://www.thingelstad.com data:; style-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"
+            Override: true
+
+  # /mcp: the same security headers, plus a WWW-Authenticate challenge when
+  # the origin's own is lost on the way (Override false, so the server's wins).
+  McpHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub "${AWS::StackName}-mcp"
+        SecurityHeadersConfig:
+          ContentTypeOptions: { Override: true }
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 63072000
+            IncludeSubdomains: false
+            Preload: false
+            Override: true
+        CustomHeadersConfig:
+          Items:
+            - Header: WWW-Authenticate
+              Value: !Sub 'Bearer resource_metadata="https://${Domain}/.well-known/oauth-protected-resource/mcp", scope="archive:read"'
+              Override: false
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Comment: thingelstad.com MCP
+        Enabled: true
+        Aliases: [!Ref Domain]
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        # projects-sysadmin's shared web ACL.
+        WebACLId: !ImportValue edge-waf-WebAclArn
+        ViewerCertificate:
+          AcmCertificateArn: !Ref Certificate
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
+        Origins:
+          - Id: web
+            DomainName: !GetAtt WebLiveEndpoint.DomainName
+            OriginAccessControlId: !GetAtt OriginAccess.Id
+            ConnectionAttempts: 3
+            ConnectionTimeout: 10
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+              OriginReadTimeout: 30
+              OriginKeepaliveTimeout: 5
+        DefaultCacheBehavior:
+          TargetOriginId: web
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          CachePolicyId: !Ref PagesCachePolicy
+          OriginRequestPolicyId: !Ref RequestPolicy
+          ResponseHeadersPolicyId: !Ref PageHeaders
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt QueryFunction.FunctionMetadata.FunctionARN
+        CacheBehaviors:
+          - PathPattern: /mcp
+            TargetOriginId: web
+            ViewerProtocolPolicy: https-only
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: !Ref DynamicCachePolicy
+            OriginRequestPolicyId: !Ref RequestPolicy
+            ResponseHeadersPolicyId: !Ref McpHeaders
+          - PathPattern: /token
+            TargetOriginId: web
+            ViewerProtocolPolicy: https-only
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: !Ref DynamicCachePolicy
+            OriginRequestPolicyId: !Ref RequestPolicy
+            ResponseHeadersPolicyId: !Ref McpHeaders
+          - PathPattern: /register
+            TargetOriginId: web
+            ViewerProtocolPolicy: https-only
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: !Ref DynamicCachePolicy
+            OriginRequestPolicyId: !Ref RequestPolicy
+            ResponseHeadersPolicyId: !Ref McpHeaders
+          - PathPattern: /authorize*
+            TargetOriginId: web
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: !Ref DynamicCachePolicy
+            OriginRequestPolicyId: !Ref RequestPolicy
+            ResponseHeadersPolicyId: !Ref PageHeaders
+            FunctionAssociations:
+              - EventType: viewer-request
+                FunctionARN: !GetAtt QueryFunction.FunctionMetadata.FunctionARN
+          - PathPattern: /account*
+            TargetOriginId: web
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: !Ref DynamicCachePolicy
+            OriginRequestPolicyId: !Ref RequestPolicy
+            ResponseHeadersPolicyId: !Ref PageHeaders
+            FunctionAssociations:
+              - EventType: viewer-request
+                FunctionARN: !GetAtt QueryFunction.FunctionMetadata.FunctionARN
+
+  # The access log: vended delivery to CloudWatch Logs, JSON, 14 days. No
+  # client IP and no query (/authorize's query carries state and challenges).
+  AccessLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /mcp-thingelstad-com/web-access
+      RetentionInDays: 14
+  AccessLogSource:
+    Type: AWS::Logs::DeliverySource
+    Properties:
+      Name: !Sub "${AWS::StackName}-web-access"
+      LogType: ACCESS_LOGS
+      ResourceArn: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}"
+  AccessLogDestination:
+    Type: AWS::Logs::DeliveryDestination
+    Properties:
+      Name: !Sub "${AWS::StackName}-web-access"
+      OutputFormat: json
+      DestinationResourceArn: !GetAtt AccessLogGroup.Arn
+  AccessLogDelivery:
+    Type: AWS::Logs::Delivery
+    Properties:
+      DeliverySourceName: !Ref AccessLogSource
+      DeliveryDestinationArn: !GetAtt AccessLogDestination.Arn
+      RecordFields:
+        - timestamp(ms)
+        - cs-method
+        - cs-uri-stem
+        - sc-status
+        - sc-bytes
+        - time-taken
+        - time-to-first-byte
+        - x-edge-result-type
+        - x-edge-detailed-result-type
+        - x-edge-location
+        - cs-protocol
+        - cs(User-Agent)
+
+Outputs:
+  DistributionId:
+    Value: !Ref Distribution
+  DistributionDomain:
+    Description: The CNAME target for mcp.thingelstad.com in the zone stack
+    Value: !GetAtt Distribution.DomainName
+  WebFunctionName:
+    Value: !Sub "${AWS::StackName}-web"
+  WebFunctionArn:
+    Value: !GetAtt WebFunction.FunctionArn
+  WebLiveEndpointArn:
+    Value: !GetAtt WebLiveEndpoint.EndpointArn
+  WebLiveEndpointDomain:
+    Value: !GetAtt WebLiveEndpoint.DomainName
+  TableName:
+    Value: !Ref Table
+  RuntimeSecretArn:
+    Value: !Ref RuntimeSecret
