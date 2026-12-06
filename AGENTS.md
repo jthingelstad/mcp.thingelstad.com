@@ -66,8 +66,9 @@ created, and each expires on its own 45-day ttl.
 - Membership is checked again at the nine-day refresh; a lapsed reader's
   connection ends there.
 - Turnstile (`mcp-signin`, `mcp-account`) is the stack parameter
-  `TurnstileMode`, `off` until the site key lists mcp.thingelstad.com. Deploy
-  with `TURNSTILE_MODE=enforce` to turn it on; later deploys keep the last value.
+  `TurnstileMode`, enforced since 2026-12-06 (the shared widget "thingelstad.com
+  sign-in and subscribe" lists mcp.thingelstad.com). Deploys keep the last value;
+  `TURNSTILE_MODE=off` on a deploy turns it off.
 - Quotas: 500 calls a day (twice that for supporting members) and 300 an hour.
 
 ## Secrets
