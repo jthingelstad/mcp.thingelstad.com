@@ -73,6 +73,11 @@ tools sit behind the same Weekly Thing sign-in and quota as every other tool
   room that is not there is `tool_error` (`not_found`), charged. The escape
   tools do not need the Librarian, and answer while it is down; `tools/list`
   then lists them alone, and the full list returns with the Librarian.
+- **Stray spaces.** Airtable keeps what was typed, so the file once carried
+  the theme "Middle East " beside "Middle East". escape trims the file since
+  2026-12-06, and `tidyRoom` trims again here (names, places, links; free text
+  loses its trailing whitespace only), as do string arguments, so a value never
+  splits in two.
 - **Ids.** A room is `escape-<date>/<slug>`, from its page address
   (`/room/2026-08-18/zone-51/`). The public room number is shown but never an
   id: it is chronological order, so an earlier room added renumbers the rest.
