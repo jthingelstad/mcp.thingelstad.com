@@ -30,14 +30,15 @@ function flowKey(id) {
   return `pending#${sha256(id)}`;
 }
 
-/** Starts a flow; returns its id and the cookie that binds it, when new. */
+/**
+ * Starts a flow; returns its id and the cookie that binds it. The cookie is
+ * set again every time, with the same value and a fresh Max-Age, so it lives
+ * as long as the newest flow and the browser's other flows stay bound to it.
+ */
 export async function startFlow(store, request, data) {
   let browser = request.cookies[FLOW_COOKIE];
-  const cookies = [];
-  if (!browser || !/^[A-Za-z0-9_-]{20,64}$/.test(browser)) {
-    browser = randomToken(24);
-    cookies.push(`${FLOW_COOKIE}=${browser}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${PENDING_SECONDS}`);
-  }
+  if (!browser || !/^[A-Za-z0-9_-]{20,64}$/.test(browser)) browser = randomToken(24);
+  const cookies = [`${FLOW_COOKIE}=${browser}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${PENDING_SECONDS}`];
   const id = randomToken(18);
   await store.put({
     pk: flowKey(id),
