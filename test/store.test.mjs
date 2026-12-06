@@ -34,3 +34,18 @@ test('a query reads past a page of expired rows that DynamoDB has not swept yet'
   }).query('acct#a', '', { limit: 2 });
   assert.equal(first.length, 2);
 });
+
+test('deleteMany sends 25 rows a request and retries what comes back unprocessed', async () => {
+  const sent = [];
+  const client = {
+    async send(command) {
+      const requests = command.input.RequestItems.t;
+      sent.push(requests.length);
+      // The first request has its last two rows throttled.
+      return sent.length === 1 ? { UnprocessedItems: { t: requests.slice(-2) } } : {};
+    }
+  };
+  const keys = Array.from({ length: 30 }, (_, index) => ({ pk: 'acct#a', sk: `call#${index}` }));
+  await dynamoStore('t', client).deleteMany(keys);
+  assert.deepEqual(sent, [25, 2, 5]);
+});

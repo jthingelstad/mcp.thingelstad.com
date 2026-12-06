@@ -48,8 +48,12 @@ One DynamoDB table, `mcp-thingelstad-com` (pk, sk, ttl). The key map is at the
 top of `src/records.mjs`. Tokens, codes and sessions are stored only as their
 SHA-256. A call's record keeps the tool, the **names** of its arguments (never
 their values), the outcome and the app, for 45 days. The reader sees it on
-`/account/`. Deleting an account removes every `acct#` row, its sessions and
-the apps it set up; its tokens die with its connections.
+`/account/`. Deleting an account removes its apps, connections, sessions and
+profile first, so it stops working at once, then its call record for as long
+as the request allows (15 seconds). A very long record (up to 22,500 rows in
+one partition, about 1,000 deletes a second) can be left part done: those rows
+are never shown, because the dashboard reads only calls after its profile was
+created, and each expires on its own 45-day ttl.
 
 ## Sign-in and membership
 

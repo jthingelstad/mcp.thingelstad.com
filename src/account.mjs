@@ -15,6 +15,7 @@ import {
   sha256
 } from './records.mjs';
 import { endFlow, loadFlow, requestCode, startFlow, verifyCode } from './signin.mjs';
+import { log } from './log.mjs';
 import { ClientError, registerClient } from './oauth/clients.mjs';
 
 const MAX_APPS = 10;
@@ -94,7 +95,11 @@ async function dashboard(deps, account, notice = '', { appMessage = '' } = {}) {
   const [used, connections, calls, apps] = await Promise.all([
     callsToday(deps.store, account.account),
     listConnections(deps.store, account.account),
-    deps.store.query(`acct#${account.account}`, 'call#', { limit: 25, newestFirst: true }),
+    // Only this account's own calls: rows a deleted account with the same
+    // address left behind are older than this profile.
+    deps.store
+      .query(`acct#${account.account}`, 'call#', { limit: 25, newestFirst: true })
+      .then((rows) => rows.filter((row) => !account.created_at || row.sk >= `call#${account.created_at}`)),
     deps.store.query(`acct#${account.account}`, 'app#')
   ]);
   const quota = dailyQuotaFor(account.entitlements);
@@ -209,17 +214,36 @@ async function deleteApp(store, account, clientId) {
   await store.delete(`acct#${account}`, `app#${clientId}`);
 }
 
-/** Everything the account holds: connections, apps, calls, sessions, then the profile. */
-export async function deleteAccount(store, account) {
-  for (const app of await store.query(`acct#${account}`, 'app#')) await deleteApp(store, account, app.client_id);
-  for (;;) {
-    const rows = await store.query(`acct#${account}`, '', { limit: 100 });
-    if (!rows.length) break;
-    for (const row of rows) {
-      if (row.sk.startsWith('session#')) await store.delete(row.sk, 'meta');
-      await store.delete(row.pk, row.sk);
-    }
+// Time a deletion may spend on the call record before it answers, under the
+// web function's 28 seconds (infra/mcp.yaml).
+const CALL_PURGE_MS = 15_000;
+
+/**
+ * Deletes the account. Access goes first and in full (apps, connections,
+ * sessions, the profile), so a deleted account stops working at once. Then
+ * the call record, as much as the time allows: a long one (up to 22,500 rows
+ * in one partition) can outlast a request. Rows left behind are never shown,
+ * since the dashboard reads only calls after its profile was created, and
+ * each expires on its own 45-day ttl. Returns whether the record is all gone.
+ */
+export async function deleteAccount(store, account, { budgetMs = CALL_PURGE_MS } = {}) {
+  const pk = `acct#${account}`;
+  for (const app of await store.query(pk, 'app#', { limit: Infinity })) await deleteApp(store, account, app.client_id);
+  for (const connection of await listConnections(store, account)) {
+    await revokeConnection(store, account, connection.connection);
   }
+  for (const session of await store.query(pk, 'session#', { limit: Infinity })) {
+    await store.delete(session.sk, 'meta');
+    await store.delete(pk, session.sk);
+  }
+  await store.delete(pk, 'profile');
+  const stopAt = Date.now() + budgetMs;
+  while (Date.now() < stopAt) {
+    const rows = await store.query(pk, '', { limit: 500 });
+    if (!rows.length) return true;
+    await store.deleteMany(rows);
+  }
+  return false;
 }
 
 const NOTICES = {
@@ -324,7 +348,8 @@ export async function accountStep(deps, request, step) {
       const account = await sessionAccount(deps.store, request);
       if (!account) return signinPage();
       if (form.get('confirm') !== 'yes') return dashboard(deps, account, 'Tick the box to delete the account.');
-      await deleteAccount(deps.store, account.account);
+      const complete = await deleteAccount(deps.store, account.account);
+      if (!complete) log('warn', 'account_delete_calls_left', { reason: 'time budget' });
       return redirect('/account/?notice=deleted', [await endSession(deps.store, request)]);
     }
     default:
