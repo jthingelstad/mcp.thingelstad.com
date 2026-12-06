@@ -1,6 +1,6 @@
 // A stand-in for the Librarian's tools/v1: two tools, one retired name, and
 // the same reply shapes, so the server and the pages run with no AWS.
-import { LibrarianUnavailable } from '../../src/librarian.mjs';
+import { LibrarianRejected, LibrarianUnavailable } from '../../src/librarian.mjs';
 
 const TOOLS = [
   {
@@ -53,6 +53,7 @@ export function fakeLibrarian({ down = false } = {}) {
     },
     async call(name, args, options) {
       if (librarian.down) throw new LibrarianUnavailable('down');
+      if (librarian.rejects) throw new LibrarianRejected('status_400_bad_request');
       calls.push({ name, args, options });
       if (!TOOLS.some((tool) => tool.name === name)) return { unknown: true };
       if (name === 'search_archive') {

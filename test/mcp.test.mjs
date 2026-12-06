@@ -183,6 +183,20 @@ test('unknown tools are protocol errors; retired tools and upstream failures are
   });
   assert.equal(toolError.json.result.isError, true);
 
+  // A 400 from tools/v1 is this server's bug: said and recorded as one, not as an outage.
+  deps.librarian.rejects = true;
+  const rejected = await rpc(client, token, {
+    id: 6,
+    method: 'tools/call',
+    params: { name: 'search_archive', arguments: { query: 'x' } }
+  });
+  assert.equal(rejected.json.result.isError, true);
+  assert.equal(JSON.parse(rejected.json.result.content[0].text).code, 'server_error');
+  const outcomes = () =>
+    [...deps.store.items.values()].filter((item) => String(item.sk).startsWith('call#')).map((item) => item.outcome);
+  assert.equal(outcomes().at(-1), 'failed');
+  deps.librarian.rejects = false;
+
   deps.librarian.down = true;
   const down = await rpc(client, token, {
     id: 4,
@@ -190,6 +204,7 @@ test('unknown tools are protocol errors; retired tools and upstream failures are
     params: { name: 'search_archive', arguments: { query: 'x' } }
   });
   assert.equal(down.status, 200);
+  assert.match(down.json.error.message, /unavailable/);
   // tools/list needs the Librarian too: a JSON-RPC error, not a crash.
   const listDown = await rpc(client, token, { id: 5, method: 'ping' });
   assert.equal(listDown.status, 200);
