@@ -1,0 +1,44 @@
+{
+  "name": "mcp.thingelstad.com",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The thingelstad.com MCP: Jamie Thingelstad's archive for MCP clients, at mcp.thingelstad.com.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "MCP_LOG=silent node --test test/*.test.mjs",
+    "format": "prettier --write \"src/**/*.mjs\" \"tools/**/*.mjs\" \"test/**/*.mjs\" \"infra/*.json\"",
+    "format:check": "prettier --check \"src/**/*.mjs\" \"tools/**/*.mjs\" \"test/**/*.mjs\" \"infra/*.json\"",
+    "lint": "oxlint . --deny-warnings",
+    "sites:sync": "node tools/sync-shared.mjs",
+    "sites:check": "node tools/sync-shared.mjs --check",
+    "check": "npm run sites:check && npm run format:check && npm run lint && npm test && npm run build",
+    "deploy:plan": "node tools/deploy.mjs plan",
+    "deploy:apply": "node tools/deploy.mjs apply",
+    "dev": "MCP_ISSUER=http://127.0.0.1:4320 node tools/dev.mjs"
+  },
+  "dependencies": {
+    "@aws-crypto/sha256-js": "^5.2.0",
+    "@aws-sdk/client-dynamodb": "^3.1090.0",
+    "@aws-sdk/client-secrets-manager": "^3.1145.0",
+    "@aws-sdk/client-sesv2": "^3.1090.0",
+    "@aws-sdk/credential-provider-node": "^3.972.86",
+    "@hono/node-server": "^2.1.5",
+    "@smithy/protocol-http": "^5.6.2",
+    "@smithy/signature-v4": "^5.7.4",
+    "hono": "^4.13.13"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-cloudformation": "^3.1090.0",
+    "@aws-sdk/client-cloudfront": "^3.1090.0",
+    "@aws-sdk/client-lambda-web": "^3.1151.0",
+    "@aws-sdk/client-s3": "^3.1090.0",
+    "@aws-sdk/client-sts": "^3.1090.0",
+    "esbuild": "^0.28.2",
+    "oxlint": "^1.74.0",
+    "prettier": "^3.9.5"
+  }
+}

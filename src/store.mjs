@@ -1,0 +1,213 @@
+// The one DynamoDB table (pk, sk, ttl). Everything else reads and writes
+// through this small interface, so the tests run on memoryStore() with the
+// same behaviour, conditions included.
+import {
+  DynamoDBClient,
+  GetItemCommand,
+  PutItemCommand,
+  DeleteItemCommand,
+  UpdateItemCommand,
+  QueryCommand
+} from '@aws-sdk/client-dynamodb';
+
+export class ConditionFailed extends Error {}
+
+const now = () => Math.floor(Date.now() / 1000);
+
+function toAttr(value) {
+  if (value === null || value === undefined) return { NULL: true };
+  if (typeof value === 'string') return { S: value };
+  if (typeof value === 'number') return { N: String(value) };
+  if (typeof value === 'boolean') return { BOOL: value };
+  if (Array.isArray(value)) return { L: value.map(toAttr) };
+  return {
+    M: Object.fromEntries(
+      Object.entries(value)
+        .filter(([, v]) => v !== undefined)
+        .map(([k, v]) => [k, toAttr(v)])
+    )
+  };
+}
+
+function fromAttr(attr) {
+  if ('S' in attr) return attr.S;
+  if ('N' in attr) return Number(attr.N);
+  if ('BOOL' in attr) return attr.BOOL;
+  if ('NULL' in attr) return null;
+  if ('L' in attr) return attr.L.map(fromAttr);
+  if ('M' in attr) return fromItem(attr.M);
+  return undefined;
+}
+
+function toItem(record) {
+  return toAttr(record).M;
+}
+
+function fromItem(item) {
+  return item ? Object.fromEntries(Object.entries(item).map(([k, v]) => [k, fromAttr(v)])) : null;
+}
+
+// An item past its ttl may linger until DynamoDB sweeps it; it is gone here.
+function live(item) {
+  return item && !(typeof item.ttl === 'number' && item.ttl <= now()) ? item : null;
+}
+
+export function dynamoStore(table, client = new DynamoDBClient({ maxAttempts: 3 })) {
+  const key = (pk, sk) => ({ pk: { S: pk }, sk: { S: sk } });
+  return {
+    async get(pk, sk) {
+      const out = await client.send(new GetItemCommand({ TableName: table, Key: key(pk, sk), ConsistentRead: true }));
+      return live(fromItem(out.Item));
+    },
+    async put(record, { ifAbsent = false } = {}) {
+      try {
+        await client.send(
+          new PutItemCommand({
+            TableName: table,
+            Item: toItem(record),
+            ...(ifAbsent ? { ConditionExpression: 'attribute_not_exists(pk)' } : {})
+          })
+        );
+      } catch (error) {
+        if (error?.name === 'ConditionalCheckFailedException') throw new ConditionFailed('exists');
+        throw error;
+      }
+    },
+    // Deletes and returns the item, or null when it was not there: a
+    // single-use record (an authorization code) is spent exactly once.
+    async take(pk, sk) {
+      try {
+        const out = await client.send(
+          new DeleteItemCommand({
+            TableName: table,
+            Key: key(pk, sk),
+            ConditionExpression: 'attribute_exists(pk)',
+            ReturnValues: 'ALL_OLD'
+          })
+        );
+        return live(fromItem(out.Attributes));
+      } catch (error) {
+        if (error?.name === 'ConditionalCheckFailedException') return null;
+        throw error;
+      }
+    },
+    async delete(pk, sk) {
+      await client.send(new DeleteItemCommand({ TableName: table, Key: key(pk, sk) }));
+    },
+    // Sets fields; with ifMissing, only when that field is not set yet.
+    async update(pk, sk, fields, { ifMissing, ifExists = true } = {}) {
+      const names = {};
+      const values = {};
+      const sets = Object.entries(fields).map(([field, value], index) => {
+        names[`#f${index}`] = field;
+        values[`:v${index}`] = toAttr(value);
+        return `#f${index} = :v${index}`;
+      });
+      const conditions = [];
+      if (ifExists) conditions.push('attribute_exists(pk)');
+      if (ifMissing) {
+        names['#missing'] = ifMissing;
+        conditions.push('attribute_not_exists(#missing)');
+      }
+      try {
+        const out = await client.send(
+          new UpdateItemCommand({
+            TableName: table,
+            Key: key(pk, sk),
+            UpdateExpression: `SET ${sets.join(', ')}`,
+            ExpressionAttributeNames: names,
+            ExpressionAttributeValues: values,
+            ...(conditions.length ? { ConditionExpression: conditions.join(' AND ') } : {}),
+            ReturnValues: 'ALL_NEW'
+          })
+        );
+        return fromItem(out.Attributes);
+      } catch (error) {
+        if (error?.name === 'ConditionalCheckFailedException') throw new ConditionFailed('condition');
+        throw error;
+      }
+    },
+    // Adds by to a counter, refusing (null) when that would pass max.
+    async increment(pk, sk, { by = 1, max, ttl }) {
+      try {
+        const out = await client.send(
+          new UpdateItemCommand({
+            TableName: table,
+            Key: key(pk, sk),
+            UpdateExpression: 'ADD #n :by SET #ttl = if_not_exists(#ttl, :ttl)',
+            ExpressionAttributeNames: { '#n': 'count', '#ttl': 'ttl' },
+            ExpressionAttributeValues: {
+              ':by': { N: String(by) },
+              ':ttl': { N: String(ttl) },
+              ...(max !== undefined && by > 0 ? { ':limit': { N: String(max - by) } } : {})
+            },
+            ...(max !== undefined && by > 0 ? { ConditionExpression: 'attribute_not_exists(#n) OR #n <= :limit' } : {}),
+            ReturnValues: 'ALL_NEW'
+          })
+        );
+        return Number(out.Attributes.count.N);
+      } catch (error) {
+        if (error?.name === 'ConditionalCheckFailedException') return null;
+        throw error;
+      }
+    },
+    async query(pk, prefix, { limit = 100, newestFirst = false } = {}) {
+      const out = await client.send(
+        new QueryCommand({
+          TableName: table,
+          KeyConditionExpression: 'pk = :pk AND begins_with(sk, :prefix)',
+          ExpressionAttributeValues: { ':pk': { S: pk }, ':prefix': { S: prefix } },
+          ScanIndexForward: !newestFirst,
+          Limit: limit
+        })
+      );
+      return (out.Items || []).map(fromItem).filter(live);
+    }
+  };
+}
+
+/** The same interface in memory, for tests and local runs. */
+export function memoryStore() {
+  const items = new Map();
+  const k = (pk, sk) => `${pk}\u0000${sk}`;
+  const copy = (value) => (value ? structuredClone(value) : null);
+  return {
+    items,
+    async get(pk, sk) {
+      return copy(live(items.get(k(pk, sk))));
+    },
+    async put(record, { ifAbsent = false } = {}) {
+      if (ifAbsent && live(items.get(k(record.pk, record.sk)))) throw new ConditionFailed('exists');
+      items.set(k(record.pk, record.sk), copy(record));
+    },
+    async take(pk, sk) {
+      const item = live(items.get(k(pk, sk)));
+      items.delete(k(pk, sk));
+      return copy(item);
+    },
+    async delete(pk, sk) {
+      items.delete(k(pk, sk));
+    },
+    async update(pk, sk, fields, { ifMissing, ifExists = true } = {}) {
+      const item = live(items.get(k(pk, sk)));
+      if (ifExists && !item) throw new ConditionFailed('condition');
+      if (ifMissing && item && item[ifMissing] !== undefined) throw new ConditionFailed('condition');
+      const next = { ...(item || { pk, sk }), ...copy(fields) };
+      items.set(k(pk, sk), next);
+      return copy(next);
+    },
+    async increment(pk, sk, { by = 1, max, ttl }) {
+      const item = live(items.get(k(pk, sk))) || { pk, sk, count: 0, ttl };
+      if (max !== undefined && by > 0 && item.count + by > max) return null;
+      item.count += by;
+      items.set(k(pk, sk), item);
+      return item.count;
+    },
+    async query(pk, prefix, { limit = 100, newestFirst = false } = {}) {
+      const found = [...items.values()].filter((item) => item.pk === pk && item.sk.startsWith(prefix) && live(item));
+      found.sort((a, b) => (a.sk < b.sk ? -1 : a.sk > b.sk ? 1 : 0));
+      if (newestFirst) found.reverse();
+      return found.slice(0, limit).map(copy);
+    }
+  };
+}

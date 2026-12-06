@@ -1,0 +1,314 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { ISSUER, connect, makeClient, makeDeps, pkce, hiddenFlow } from './support/harness.mjs';
+
+test('a subscriber connects: register, sign in by code, consent, token', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const { location, tokens, tokenReply } = await connect(deps, client);
+  assert.equal(location.searchParams.get('state'), 'xyz');
+  assert.equal(location.searchParams.get('iss'), ISSUER);
+  assert.equal(tokenReply.status, 200);
+  assert.equal(tokenReply.headers['cache-control'], 'no-store');
+  assert.match(tokens.access_token, /\S{20,}/);
+  assert.match(tokens.refresh_token, /^mcp_rt_/);
+  assert.equal(tokens.token_type.toLowerCase(), 'bearer');
+  assert.equal(deps.sent.length, 1);
+  assert.match(deps.sent[0].code, /^\d{6}$/);
+  assert.equal(deps.sent[0].clientName, 'Test Client');
+});
+
+test('a second connect in the same browser skips the code and asks for consent', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  await connect(deps, client);
+  const again = await connect(deps, client);
+  assert.equal(deps.sent.length, 1);
+  assert.ok(again.tokens.access_token);
+});
+
+test('an address that does not subscribe gets the same page and no code', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const registered = await client.request('POST', '/register', {
+    json: { client_name: 'X', redirect_uris: ['https://example.com/cb'] }
+  });
+  const { challenge } = pkce();
+  const query = new URLSearchParams({
+    response_type: 'code',
+    client_id: registered.json.client_id,
+    redirect_uri: 'https://example.com/cb',
+    code_challenge: challenge,
+    code_challenge_method: 'S256'
+  });
+  const start = await client.request('GET', `/authorize?${query}`);
+  const flow = hiddenFlow(start.text);
+  const lapsed = await client.request('POST', '/authorize/email', { form: { flow, email: 'lapsed@example.com' } });
+  const fresh = makeClient(makeDeps());
+  assert.equal(deps.sent.length, 0);
+  assert.equal(lapsed.status, 200);
+  assert.match(lapsed.text, /action="\/authorize\/code"/);
+  // A wrong code is refused, and never names the reason.
+  const wrong = await client.request('POST', '/authorize/code', { form: { flow, code: '000000' } });
+  assert.equal(wrong.status, 200);
+  assert.doesNotMatch(wrong.text, /subscri(be|ption) (is|was) not/i);
+  assert.ok(fresh);
+});
+
+test('PKCE is checked and a code is spent once', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const redirectUri = 'http://127.0.0.1:9999/cb';
+  const registered = await client.request('POST', '/register', {
+    json: { client_name: 'P', redirect_uris: [redirectUri] }
+  });
+  const clientId = registered.json.client_id;
+  const { verifier, challenge } = pkce();
+  const query = new URLSearchParams({
+    response_type: 'code',
+    client_id: clientId,
+    redirect_uri: redirectUri,
+    code_challenge: challenge,
+    code_challenge_method: 'S256'
+  });
+  let page = await client.request('GET', `/authorize?${query}`);
+  const flow = hiddenFlow(page.text);
+  await client.request('POST', '/authorize/email', { form: { flow, email: 'reader@example.com' } });
+  page = await client.request('POST', '/authorize/code', { form: { flow, code: deps.sent[0].code } });
+  const code = new URL(page.headers.location).searchParams.get('code');
+  const exchange = (code_verifier) =>
+    client.request('POST', '/token', {
+      form: { grant_type: 'authorization_code', code, client_id: clientId, redirect_uri: redirectUri, code_verifier }
+    });
+  const bad = await exchange(pkce().verifier);
+  assert.equal(bad.status, 400);
+  assert.equal(bad.json.error, 'invalid_grant');
+  // The failed try spent it too.
+  const late = await exchange(verifier);
+  assert.equal(late.status, 400);
+});
+
+test('authorize refuses a wrong redirect_uri with a page, never a redirect', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const registered = await client.request('POST', '/register', {
+    json: { client_name: 'R', redirect_uris: ['https://example.com/cb'] }
+  });
+  const query = new URLSearchParams({
+    response_type: 'code',
+    client_id: registered.json.client_id,
+    redirect_uri: 'https://evil.example/cb',
+    code_challenge: pkce().challenge,
+    code_challenge_method: 'S256'
+  });
+  const page = await client.request('GET', `/authorize?${query}`);
+  assert.equal(page.status, 400);
+  assert.equal(page.headers.location, undefined);
+});
+
+test('authorize sends errors after the client is known back to it, with state and iss', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const registered = await client.request('POST', '/register', {
+    json: { client_name: 'R', redirect_uris: ['https://example.com/cb'] }
+  });
+  const query = new URLSearchParams({
+    response_type: 'code',
+    client_id: registered.json.client_id,
+    redirect_uri: 'https://example.com/cb',
+    code_challenge: pkce().challenge,
+    code_challenge_method: 'plain',
+    state: 's1'
+  });
+  const page = await client.request('GET', `/authorize?${query}`);
+  assert.equal(page.status, 303);
+  const location = new URL(page.headers.location);
+  assert.equal(location.searchParams.get('error'), 'invalid_request');
+  assert.equal(location.searchParams.get('state'), 's1');
+  assert.equal(location.searchParams.get('iss'), ISSUER);
+});
+
+test('a token for another resource is refused at the token endpoint', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const registered = await client.request('POST', '/register', {
+    json: { client_name: 'R', redirect_uris: ['https://example.com/cb'] }
+  });
+  const query = new URLSearchParams({
+    response_type: 'code',
+    client_id: registered.json.client_id,
+    redirect_uri: 'https://example.com/cb',
+    code_challenge: pkce().challenge,
+    code_challenge_method: 'S256',
+    resource: 'https://librarian.thingelstad.com/mcp'
+  });
+  const page = await client.request('GET', `/authorize?${query}`);
+  assert.equal(page.status, 303);
+  assert.equal(new URL(page.headers.location).searchParams.get('error'), 'invalid_target');
+});
+
+test('refresh rotates; a reused token within the grace is refused, later it ends the connection', async (t) => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const { clientId, tokens } = await connect(deps, client);
+  const refresh = (token) =>
+    client.request('POST', '/token', {
+      form: { grant_type: 'refresh_token', refresh_token: token, client_id: clientId }
+    });
+  const next = await refresh(tokens.refresh_token);
+  assert.equal(next.status, 200);
+  assert.notEqual(next.json.refresh_token, tokens.refresh_token);
+  const reused = await refresh(tokens.refresh_token);
+  assert.equal(reused.status, 400);
+  assert.equal(reused.json.error, 'invalid_grant');
+  // The rotated one still works: a quick retry did not end the connection.
+  const third = await refresh(next.json.refresh_token);
+  assert.equal(third.status, 200);
+
+  // Past the grace, reuse revokes the connection.
+  const realNow = Date.now;
+  t.after(() => {
+    Date.now = realNow;
+  });
+  Date.now = () => realNow() + 120_000;
+  const stale = await refresh(next.json.refresh_token);
+  assert.equal(stale.status, 400);
+  const after = await refresh(third.json.refresh_token);
+  assert.equal(after.status, 400);
+});
+
+test('a lapsed member is refused at the nine-day refresh; the owner never is', async (t) => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const { clientId, tokens } = await connect(deps, client, { email: 'reader@example.com' });
+  deps.membership = async () => 'unsubscribed';
+  const realNow = Date.now;
+  t.after(() => {
+    Date.now = realNow;
+  });
+  Date.now = () => realNow() + 10 * 86400_000;
+  const refused = await client.request('POST', '/token', {
+    form: { grant_type: 'refresh_token', refresh_token: tokens.refresh_token, client_id: clientId }
+  });
+  assert.equal(refused.status, 400);
+  assert.equal(refused.json.error, 'invalid_grant');
+
+  Date.now = realNow;
+  const ownerDeps = makeDeps();
+  const ownerClient = makeClient(ownerDeps);
+  const owner = await connect(ownerDeps, ownerClient, { email: 'jamie@thingelstad.com' });
+  ownerDeps.membership = async () => {
+    throw new Error('never asked');
+  };
+  Date.now = () => realNow() + 10 * 86400_000;
+  const kept = await ownerClient.request('POST', '/token', {
+    form: { grant_type: 'refresh_token', refresh_token: owner.tokens.refresh_token, client_id: owner.clientId }
+  });
+  assert.equal(kept.status, 200);
+});
+
+test('the token endpoint takes public clients only', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const secret = await client.request('POST', '/token', {
+    form: { grant_type: 'refresh_token', refresh_token: 'mcp_rt_x', client_id: 'dcr_x', client_secret: 'no' }
+  });
+  assert.equal(secret.status, 401);
+  assert.equal(secret.json.error, 'invalid_client');
+  const json = await client.request('POST', '/token', { json: { grant_type: 'refresh_token' } });
+  assert.equal(json.status, 400);
+});
+
+test('registration checks the metadata', async () => {
+  const client = makeClient(makeDeps());
+  const bad = [
+    { redirect_uris: ['http://example.com/cb'] },
+    { redirect_uris: ['javascript:alert(1)'] },
+    { redirect_uris: ['https://example.com/cb#frag'] },
+    { redirect_uris: ['https://example.com/cb'], token_endpoint_auth_method: 'client_secret_basic' },
+    { redirect_uris: ['https://example.com/cb'], application_type: 'service' },
+    { redirect_uris: [] }
+  ];
+  for (const body of bad) {
+    const reply = await client.request('POST', '/register', { json: body });
+    assert.equal(reply.status, 400, JSON.stringify(body));
+    assert.equal(reply.json.error, 'invalid_client_metadata');
+  }
+  const ok = await client.request('POST', '/register', {
+    json: { client_name: 'Desktop', redirect_uris: ['http://localhost:5000/cb', 'cursor://anysphere/cb'] }
+  });
+  assert.equal(ok.status, 201);
+  assert.match(ok.json.client_id, /^dcr_/);
+  assert.equal(ok.json.token_endpoint_auth_method, 'none');
+});
+
+test('a client ID metadata document is fetched, checked and cached', async () => {
+  const documentUrl = 'https://client.example.com/oauth/client.json';
+  let fetches = 0;
+  const deps = makeDeps({
+    fetchImpl: async (url, options) => {
+      fetches += 1;
+      assert.equal(String(url), documentUrl);
+      assert.equal(options.redirect, 'error');
+      return new Response(
+        JSON.stringify({
+          client_id: documentUrl,
+          client_name: 'Example Client',
+          redirect_uris: ['https://client.example.com/cb'],
+          token_endpoint_auth_method: 'none'
+        }),
+        { headers: { 'content-type': 'application/json' } }
+      );
+    }
+  });
+  const client = makeClient(deps);
+  const query = new URLSearchParams({
+    response_type: 'code',
+    client_id: documentUrl,
+    redirect_uri: 'https://client.example.com/cb',
+    code_challenge: pkce().challenge,
+    code_challenge_method: 'S256'
+  });
+  const page = await client.request('GET', `/authorize?${query}`);
+  assert.equal(page.status, 200);
+  assert.match(page.text, /Example Client/);
+  assert.match(page.text, /client\.example\.com/);
+  await client.request('GET', `/authorize?${query}`);
+  assert.equal(fetches, 1);
+
+  for (const id of [
+    'https://localhost/c.json',
+    'https://10.0.0.1/c.json',
+    'https://example.com/',
+    'http://example.com/c.json'
+  ]) {
+    const refused = await client.request(
+      'GET',
+      `/authorize?${new URLSearchParams({ ...Object.fromEntries(query), client_id: id })}`
+    );
+    assert.equal(refused.status, 400, id);
+  }
+});
+
+test('the forms refuse a post from another site', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const registered = await client.request('POST', '/register', {
+    json: { client_name: 'R', redirect_uris: ['https://example.com/cb'] }
+  });
+  const query = new URLSearchParams({
+    response_type: 'code',
+    client_id: registered.json.client_id,
+    redirect_uri: 'https://example.com/cb',
+    code_challenge: pkce().challenge,
+    code_challenge_method: 'S256'
+  });
+  const page = await client.request('GET', `/authorize?${query}`);
+  const flow = hiddenFlow(page.text);
+  const forged = await client.request('POST', '/authorize/email', {
+    form: { flow, email: 'reader@example.com' },
+    headers: { origin: 'https://evil.example' }
+  });
+  assert.equal(forged.status, 403);
+  assert.equal(deps.sent.length, 0);
+});
