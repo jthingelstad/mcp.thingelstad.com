@@ -42,6 +42,30 @@ test('view_photo fetches nothing once the deadline has passed, and refunds', asy
   assert.match(result.refused[0].reason, /out of time/);
 });
 
+test('a redirect chain for one photo shares one timeout', async () => {
+  const slowRedirect = (_url, { signal }) =>
+    new Promise((resolve, reject) => {
+      const timer = setTimeout(
+        () =>
+          resolve(
+            new Response(null, { status: 302, headers: { location: 'https://www.thingelstad.com/uploads/next.jpg' } })
+          ),
+        800
+      );
+      signal.addEventListener('abort', () => {
+        clearTimeout(timer);
+        reject(signal.reason);
+      });
+    });
+  const started = Date.now();
+  const result = await fetchPhotos(['https://www.thingelstad.com/uploads/2026/a.jpg'], {
+    fetchImpl: slowRedirect,
+    deadline: Date.now() + 1200
+  });
+  assert.ok(Date.now() - started < 1700, `took ${Date.now() - started} ms`);
+  assert.equal(result.failure, 'unavailable');
+});
+
 test('starting another sign-in renews the flow cookie with the same value', async () => {
   const store = memoryStore();
   const first = await startFlow(store, { cookies: {} }, { kind: 'account' });
