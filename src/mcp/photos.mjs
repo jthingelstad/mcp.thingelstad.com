@@ -3,6 +3,8 @@
 // the caller's, so only the archive's photo hosts are fetched (never an open
 // image proxy), a redirect is followed only to another of them, and the
 // bytes, not the headers, say whether it is an image.
+import { readBounded } from '../bounded.mjs';
+
 export const MAX_IMAGES = 3;
 export const MAX_IMAGE_BYTES = 1_000_000;
 export const BYTE_BUDGET = 1_500_000;
@@ -99,9 +101,8 @@ async function fetchImage(url, { fetchImpl, timeoutMs, allow = photoUrl }) {
       continue;
     }
     if (!response.ok) return { reason: `fetch failed (${response.status})` };
-    const declared = Number(response.headers.get('content-length') || 0);
-    if (declared > 20_000_000) return { reason: 'too large', large: true };
-    const buffer = Buffer.from(await response.arrayBuffer());
+    const buffer = await readBounded(response, 20_000_000);
+    if (!buffer) return { reason: 'too large', large: true };
     const mimeType = sniffImage(buffer);
     return mimeType ? { buffer, mimeType } : { reason: 'not an image (by its bytes)' };
   }

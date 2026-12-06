@@ -102,8 +102,9 @@ export async function getConnection(store, account, connection) {
   return store.get(`acct#${account}`, `conn#${connection}`);
 }
 
+/** Every live connection, however many: revoking an app must find them all. */
 export async function listConnections(store, account) {
-  return store.query(`acct#${account}`, 'conn#');
+  return store.query(`acct#${account}`, 'conn#', { limit: Infinity });
 }
 
 export async function revokeConnection(store, account, connection) {
