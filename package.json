@@ -1,7 +1,7 @@
 {
   "name": "mcp.thingelstad.com",
   "private": true,
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "The thingelstad.com MCP: Jamie Thingelstad's archive for MCP clients, at mcp.thingelstad.com.",
   "type": "module",
   "engines": {
