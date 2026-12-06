@@ -124,3 +124,20 @@ test('an error and an oversized body carry the security headers too', async () =
   assert.equal(big.status, 413);
   assertSecure(big.headers, 'body limit');
 });
+
+test('Tinylytics loads on the public pages only, never sign-in, consent or the account page', async () => {
+  const client = makeClient(makeDeps());
+  for (const path of ['/', '/connect/', '/tools/']) {
+    const reply = await client.request('GET', path);
+    assert.match(reply.text, /<script src="\/assets\/analytics\.js" defer><\/script>/, path);
+  }
+  for (const path of ['/account/', '/authorize?client_id=x', '/nope']) {
+    const reply = await client.request('GET', path);
+    assert.doesNotMatch(reply.text, /analytics\.js|tinylytics/, path);
+  }
+  const loader = await client.request('GET', '/assets/analytics.js');
+  assert.equal(loader.status, 200);
+  assert.match(loader.headers['content-type'], /text\/javascript/);
+  assert.match(loader.text, /location\.hostname === 'mcp\.thingelstad\.com'/);
+  assert.match(loader.text, /7g7P4d2_RWysPdnmvt_v/);
+});

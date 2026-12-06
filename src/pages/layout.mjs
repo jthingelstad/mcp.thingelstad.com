@@ -1,7 +1,7 @@
 // Every page this server draws: the same frame, the owner's h-card and
 // rel=me links from sites.json, and no sites strip (the MCP is listed in
-// sites.json, not in the strip). Pages read without JavaScript; only the
-// Turnstile widget on the sign-in forms is a script.
+// sites.json, not in the strip). Pages read without JavaScript; the scripts
+// are the Turnstile widget on the sign-in forms and Tinylytics on the public pages.
 import sites from '../../site/sites.json' with { type: 'json' };
 import { TURNSTILE_MODE, TURNSTILE_SITE_KEY } from '../config.mjs';
 
@@ -33,7 +33,9 @@ export function turnstileWidget(action) {
     : '';
 }
 
-export function page({ title, current = '', body, head = '', description = '' }) {
+// analytics: the public pages only (home, connect, tools), never sign-in,
+// consent or the account page. site/analytics.js loads Tinylytics.
+export function page({ title, current = '', body, head = '', description = '', analytics = false }) {
   const owner = sites.owner;
   const relMe = owner.rel_me.map((url) => `<link rel="me" href="${escapeHtml(url)}">`).join('\n    ');
   const nav = NAV.map(
@@ -50,6 +52,7 @@ export function page({ title, current = '', body, head = '', description = '' })
     <link rel="stylesheet" href="/assets/site.css">
     <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
     ${relMe}
+    ${analytics ? '<script src="/assets/analytics.js" defer></script>' : ''}
     ${head}
   </head>
   <body>
