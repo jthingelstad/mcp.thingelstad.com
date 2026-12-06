@@ -186,7 +186,7 @@ function payloadOf(reply) {
 const MAX_PAGES = 8;
 
 async function readSource(resource, id, call) {
-  let reply = await call('get_source', { id, format: 'text' });
+  const reply = await call('get_source', { id, format: 'text' });
   let payload = payloadOf(reply);
   if (reply.is_error || !payload.source) {
     throw new ResourceNotFound(`Nothing at ${resource.uri}.`, reply.is_error ? reply.outcome : 'not_found');
@@ -197,9 +197,12 @@ async function readSource(resource, id, call) {
     const offset = Number(payload.truncated?.next_offset) || 0;
     const bodyCut = (payload.truncated?.clipped || []).includes('source.body');
     if (!offset || bodyCut) break;
-    reply = await call('get_source', { id, format: 'text', offset });
-    payload = payloadOf(reply);
-    if (reply.is_error || !payload.source) break;
+    // A continuation that fails leaves payload at the last page read, so
+    // its truncated block still says where the unread part starts.
+    const nextReply = await call('get_source', { id, format: 'text', offset });
+    const nextPayload = payloadOf(nextReply);
+    if (nextReply.is_error || !nextPayload.source) break;
+    payload = nextPayload;
     body += String(payload.source.body || '');
   }
   source.body = body;
