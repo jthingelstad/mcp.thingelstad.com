@@ -1,6 +1,6 @@
 {
   "note": "Computed by escape.thingelstad.com's own code (src/_data/stats.js, playerPages.js, roomDetail.js) by tools/pin-escape-rooms.mjs. Regenerate with it; never edit by hand.",
-  "escape_commit": "e02183a",
+  "escape_commit": "a57db03",
   "stats": {
     "totalPlayed": 115,
     "totalWins": 97,
