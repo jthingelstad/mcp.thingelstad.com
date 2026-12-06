@@ -22,6 +22,7 @@ export function homePage() {
     page({
       title: SERVER_TITLE,
       current: '/',
+      analytics: true,
       description: DESCRIPTION,
       body: `<h1>${SERVER_TITLE}</h1>
 <p class="lede">Jamie Thingelstad's archive, for your AI. More than twenty years of <a href="https://weekly.thingelstad.com/?ref=mcp-about">The Weekly Thing</a>, <a href="https://www.thingelstad.com/?ref=mcp-about">the blog</a>, the <a href="https://another.thingelstad.com/?ref=mcp-about">Another Thing</a> podcast, <a href="https://thingelstad.xyz/?ref=mcp-about">Things I've built</a> and <a href="https://links.thingelstad.xyz/?ref=mcp-about">Linking Things</a>, through the Model Context Protocol.</p>
@@ -55,6 +56,7 @@ export function connectPage() {
     page({
       title: `Connect · ${SERVER_TITLE}`,
       current: '/connect/',
+      analytics: true,
       description: `How to connect Claude, ChatGPT, Claude Code, Codex or any MCP client to the ${SERVER_TITLE}.`,
       body: `<h1>Connect your AI</h1>
 <p>Every client needs only the address. It finds the sign-in on its own: you enter your Weekly Thing address, then the six-digit code from the email.</p>
@@ -106,6 +108,7 @@ export async function toolsPage(deps) {
     page({
       title: `Tools · ${SERVER_TITLE}`,
       current: '/tools/',
+      analytics: true,
       description: `Every tool, resource and prompt the ${SERVER_TITLE} offers.`,
       body: `<h1>Tools</h1>
 <p>What your AI can do with the archive: the same list it reads from the server (version ${escapeHtml(version)}).</p>

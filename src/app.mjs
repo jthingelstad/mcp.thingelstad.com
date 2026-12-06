@@ -25,10 +25,11 @@ const SITE_DIR = [path.join(here, 'site'), path.join(here, '..', 'site')].find((
 const ASSET_TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.js': 'text/javascript; charset=utf-8',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8'
 };
-const ASSET_NAME = /^\/assets\/((?:fonts\/)?[a-z0-9-]+\.(?:css|svg|woff2|txt)|fonts\/OFL-[A-Za-z]+\.txt)$/;
+const ASSET_NAME = /^\/assets\/((?:fonts\/)?[a-z0-9-]+\.(?:css|js|svg|woff2|txt)|fonts\/OFL-[A-Za-z]+\.txt)$/;
 const assetCache = new Map();
 
 function asset(request) {

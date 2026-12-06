@@ -140,5 +140,11 @@ Jamie's.
 - The pages follow the shared type (`site/tokens.css` from `../shared/`) and
   carry Jamie's h-card. They are out of the sites strip, like every site not
   listed in it.
+- Tinylytics site 3910 ("thingelstad.com MCP", created 2026-12-06) counts the
+  public pages only: home, connect and tools pass `analytics: true` to
+  `page()`, which loads `site/analytics.js`, and that loads Tinylytics' shared
+  script on the `mcp.thingelstad.com` hostname only. Never on sign-in,
+  consent or the account page. The CSP allows `https://tinylytics.app` for
+  scripts and connections.
 - No italics on sans type. No em dashes in AWS names or descriptions.
 - Write the account id as `<account>` in this repository's Markdown.
