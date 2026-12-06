@@ -10,7 +10,8 @@ import { html, formBody, redirect, sameOrigin } from '../http.mjs';
 import { escapeHtml, page, turnstileScript, turnstileWidget } from '../pages/layout.mjs';
 import { createSession, nowSeconds, randomToken, sessionAccount, sha256 } from '../records.mjs';
 import { endFlow, loadFlow, requestCode, startFlow, updateFlow, verifyCode } from '../signin.mjs';
-import { ClientError, clientDisplay, redirectMatches, resolveClient } from './clients.mjs';
+import { log } from '../log.mjs';
+import { ClientError, clientDisplay, isMetadataUrl, redirectMatches, resolveClient } from './clients.mjs';
 import { acceptableResource } from './metadata.mjs';
 
 const CHALLENGE = /^[A-Za-z0-9_-]{43,128}$/;
@@ -143,6 +144,23 @@ function fresh(account) {
   return account && nowSeconds() - (account.verified_at || 0) < MEMBERSHIP_RECHECK_SECONDS;
 }
 
+// What the log may say about a client: a metadata document's URL is public,
+// a registered id is only named by its kind.
+function clientLabel(clientId) {
+  if (isMetadataUrl(clientId)) return String(clientId).slice(0, 200);
+  if (typeof clientId === 'string' && clientId.startsWith('dcr_')) return 'dcr';
+  return clientId ? 'other' : 'none';
+}
+
+function hostOf(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.host : url.protocol;
+  } catch {
+    return 'unparsable';
+  }
+}
+
 /** GET /authorize */
 export async function authorize(deps, request) {
   const q = request.query;
@@ -150,11 +168,18 @@ export async function authorize(deps, request) {
   try {
     client = await resolveClient(deps.store, q.get('client_id'), { fetchImpl: deps.fetchImpl });
   } catch (error) {
-    if (error instanceof ClientError) return errorPage(400, 'This app cannot connect', error.message);
+    if (error instanceof ClientError) {
+      log('warn', 'authorize_client_refused', { client: clientLabel(q.get('client_id')), reason: error.message });
+      return errorPage(400, 'This app cannot connect', error.message);
+    }
     throw error;
   }
   const redirectUri = q.get('redirect_uri') || '';
   if (!redirectUri || !redirectMatches(client.redirect_uris, redirectUri)) {
+    log('warn', 'authorize_redirect_refused', {
+      client: clientLabel(client.client_id),
+      redirect_host: hostOf(redirectUri)
+    });
     return errorPage(400, 'This app cannot connect', 'The redirect_uri is not one the app registered.');
   }
   const display = clientDisplay(client, redirectUri);
