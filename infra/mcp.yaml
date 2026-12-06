@@ -443,7 +443,7 @@ Resources:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: /mcp-thingelstad-com/web-access
-      RetentionInDays: 14
+      RetentionInDays: 731
   AccessLogSource:
     Type: AWS::Logs::DeliverySource
     Properties:

@@ -86,7 +86,8 @@ run time. Follow the Secret Safety rules in `../../AGENTS.md`.
   secret, the web function (revision, `live` endpoint), the certificate
   (validated in the Route 53 zone from `dns-thingelstad-com`), CloudFront with
   the shared edge WAF (`edge-waf-WebAclArn`), and the access log
-  (`/mcp-thingelstad-com/web-access`, 14 days, no IP, no query).
+  (`/mcp-thingelstad-com/web-access`, kept 24 months like every site's, no IP,
+  no query).
 - CloudFront signs requests to the origin with OAC `always-amz-auth`. The
   reader's bearer token travels in `Authorization`, which reaches the origin
   only because it is in the dynamic cache policy's key (TTL 1 second, so it is
