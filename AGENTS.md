@@ -95,7 +95,7 @@ run time. Follow the Secret Safety rules in `../../AGENTS.md`.
   is lost, without overriding it. The account is at CloudFront's limit of 20
   response headers policies (2026-12-06), so every security header (CSP, no
   framing, HSTS, nosniff, referrer) is the server's own, set on every response
-  (`SECURITY_HEADERS` in `src/app.mjs`), never another CloudFront policy.
+  (`SECURITY_HEADERS` in `src/http.mjs`, at the HTTP boundary, errors and 413s included), never another CloudFront policy.
 - The `mcp` CNAME lives in projects-sysadmin's
   `config/dns-thingelstad-com-stack.yaml`, never in the console.
 - No CloudWatch alarms (`../../AGENTS.md`). `/health?probe=librarian` is the
