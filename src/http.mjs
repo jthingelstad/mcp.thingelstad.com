@@ -44,9 +44,43 @@ export function toResponse(request, reply) {
   return new Response(empty ? null : (reply.body ?? ''), { status: reply.status || 200, headers });
 }
 
+// Every response carries these, set at the HTTP boundary (errors and the
+// body limit's 413 included) rather than in a CloudFront policy:
+// no framing (the consent screen must never sit in another site's frame),
+// HSTS, no sniffing, and a referrer that stops at the origin. No form-action:
+// Chrome applies it to the redirect after the consent form, and a native
+// client's callback may be a private-use scheme.
+export const SECURITY_HEADERS = {
+  'content-security-policy':
+    "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' https://micro.blog https://*.micro.blog https://www.thingelstad.com data:; style-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'",
+  'x-frame-options': 'DENY',
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'strict-transport-security': 'max-age=63072000'
+};
+
+function secure(headers) {
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) headers.set(name, value);
+}
+
 export function makeApp(dispatch) {
   const app = new Hono();
-  app.use('*', bodyLimit({ maxSize: 1024 * 1024 }));
+  // First, so it wraps everything after it: routes, the body limit, errors.
+  app.use('*', async (c, next) => {
+    await next();
+    secure(c.res.headers);
+  });
+  // Answer 413 here: the default throws, and onError would make it a 500.
+  app.use(
+    '*',
+    bodyLimit({
+      maxSize: 1024 * 1024,
+      onError: (c) => {
+        c.header('cache-control', 'no-store');
+        return c.json({ error: 'too_large' }, 413);
+      }
+    })
+  );
   app.all('*', async (c) => {
     const start = Date.now();
     const request = await requestRecord(c.req.raw);
@@ -68,6 +102,7 @@ export function makeApp(dispatch) {
   app.onError((error, c) => {
     log('error', 'http_error', { error_type: errorName(error) });
     c.header('cache-control', 'no-store');
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) c.header(name, value);
     return c.json({ error: 'unavailable' }, 500);
   });
   return app;

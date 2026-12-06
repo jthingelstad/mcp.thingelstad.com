@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ISSUER, makeClient, makeDeps } from './support/harness.mjs';
 import { fakeLibrarian } from './support/fake-librarian.mjs';
+import { makeApp } from '../src/http.mjs';
+import { makeDispatch } from '../src/app.mjs';
 
 test('the public pages render with the h-card, out of the sites strip, and cache at the edge', async () => {
   const client = makeClient(makeDeps());
@@ -82,8 +84,16 @@ test('assets, robots, llms.txt, health and the not-found page', async () => {
   assert.equal((await client.request('DELETE', '/')).status, 405);
 });
 
-test('every response carries the security headers, set by the server itself', async () => {
-  const client = makeClient(makeDeps());
+function assertSecure(headers, label) {
+  assert.match(headers.get('content-security-policy') || '', /frame-ancestors 'none'/, label);
+  assert.equal(headers.get('x-frame-options'), 'DENY', label);
+  assert.equal(headers.get('x-content-type-options'), 'nosniff', label);
+  assert.equal(headers.get('referrer-policy'), 'strict-origin-when-cross-origin', label);
+  assert.match(headers.get('strict-transport-security') || '', /max-age=63072000/, label);
+}
+
+test('every response carries the security headers, set at the HTTP boundary', async () => {
+  const app = makeApp(makeDispatch(makeDeps()));
   for (const [method, path] of [
     ['GET', '/'],
     ['GET', '/account/'],
@@ -92,11 +102,25 @@ test('every response carries the security headers, set by the server itself', as
     ['GET', '/nope'],
     ['POST', '/mcp']
   ]) {
-    const reply = await client.request(method, path);
-    assert.match(reply.headers['content-security-policy'] || '', /frame-ancestors 'none'/, path);
-    assert.equal(reply.headers['x-frame-options'], 'DENY', path);
-    assert.equal(reply.headers['x-content-type-options'], 'nosniff', path);
-    assert.equal(reply.headers['referrer-policy'], 'strict-origin-when-cross-origin', path);
-    assert.match(reply.headers['strict-transport-security'] || '', /max-age=63072000/, path);
+    const response = await app.request(new URL(path, ISSUER), { method });
+    assertSecure(response.headers, `${method} ${path}`);
   }
+});
+
+test('an error and an oversized body carry the security headers too', async () => {
+  const failing = makeApp(async () => {
+    throw new Error('the table is down');
+  });
+  const broken = await failing.request(new URL('/account/', ISSUER));
+  assert.equal(broken.status, 500);
+  assertSecure(broken.headers, 'route error');
+
+  const app = makeApp(makeDispatch(makeDeps()));
+  const big = await app.request(new URL('/mcp', ISSUER), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'content-length': String(2 * 1024 * 1024) },
+    body: 'x'.repeat(2 * 1024 * 1024)
+  });
+  assert.equal(big.status, 413);
+  assertSecure(big.headers, 'body limit');
 });
