@@ -75,9 +75,39 @@ test('an app set up by hand gives its settings, and only its owner may connect i
   assert.match(step.text, /belongs to another reader/);
   assert.equal(step.headers.location, undefined);
 
+  // The owner consents, then deletes the app before it exchanges the code.
+  const own = pkce();
+  query.set('code_challenge', own.challenge);
+  const consent = await owner.request('GET', `/authorize?${query}`);
+  let ownStep = consent;
+  let ownFlow = hiddenFlow(consent.text);
+  if (/action="\/authorize\/email"/.test(consent.text)) {
+    ownStep = await owner.request('POST', '/authorize/email', { form: { flow: ownFlow, email: 'reader@example.com' } });
+    ownFlow = hiddenFlow(ownStep.text) || ownFlow;
+    ownStep = await owner.request('POST', '/authorize/code', { form: { flow: ownFlow, code: deps.sent.at(-1).code } });
+  } else {
+    ownStep = await owner.request('POST', '/authorize/allow', { form: { flow: ownFlow } });
+  }
+  const code = new URL(ownStep.headers.location).searchParams.get('code');
+  assert.ok(code, 'the owner may connect the app');
+
   const deleted = await owner.request('POST', '/account/delete-app', { form: { client: clientId } });
   assert.equal(deleted.headers.location, '/account/?notice=app-deleted');
   assert.equal(callsLeft(deps, 'client#').length, 0);
+  const late = await owner.request('POST', '/token', {
+    form: {
+      grant_type: 'authorization_code',
+      code,
+      client_id: clientId,
+      redirect_uri: redirectUri,
+      code_verifier: own.verifier,
+      resource: `${ISSUER}/mcp`
+    },
+    headers: { origin: undefined }
+  });
+  assert.equal(late.status, 400);
+  assert.equal(late.json.error, 'invalid_grant');
+  assert.equal(callsLeft(deps, 'acct#').filter((item) => item.sk.startsWith('conn#')).length, 0);
 });
 
 test('deleting the account removes everything it held and signs out', async () => {

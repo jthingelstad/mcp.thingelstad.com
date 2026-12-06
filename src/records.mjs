@@ -195,30 +195,34 @@ export function dailyQuotaFor(entitlements = []) {
 }
 
 /**
- * Spends one call of the account's day and hour. Returns { ok } or
- * { ok: false, limit, window }. The owner has no daily quota.
+ * Spends one call of the account's day and hour. Returns { ok, windows } (the
+ * counters charged, for refundCall) or { ok: false, limit, window }. The
+ * owner has no daily quota.
  */
 export async function spendCall(store, account, entitlements) {
   const at = nowSeconds();
-  const hour = new Date().toISOString().slice(0, 13);
-  const hourly = await store.increment(`count#hour#${account}`, hour, { max: HOURLY_LIMIT, ttl: at + 7200 });
+  const hour = { pk: `count#hour#${account}`, sk: new Date().toISOString().slice(0, 13), ttl: at + 7200 };
+  const hourly = await store.increment(hour.pk, hour.sk, { max: HOURLY_LIMIT, ttl: hour.ttl });
   if (hourly === null) return { ok: false, limit: HOURLY_LIMIT, window: 'hour' };
   const max = dailyQuotaFor(entitlements);
-  if (max === Infinity) return { ok: true };
-  const daily = await store.increment(`count#day#${account}`, utcDay(), { max, ttl: at + 3 * 86400 });
+  if (max === Infinity) return { ok: true, windows: [hour] };
+  const day = { pk: `count#day#${account}`, sk: utcDay(), ttl: at + 3 * 86400 };
+  const daily = await store.increment(day.pk, day.sk, { max, ttl: day.ttl });
   if (daily === null) {
-    await store.increment(`count#hour#${account}`, hour, { by: -1, ttl: at + 7200 });
+    await store.increment(hour.pk, hour.sk, { by: -1, ttl: hour.ttl });
     return { ok: false, limit: max, window: 'day' };
   }
-  return { ok: true };
+  return { ok: true, windows: [hour, day] };
 }
 
-/** Gives back a call that spent nothing (refused arguments, an outage). */
-export async function refundCall(store, account, entitlements) {
-  const at = nowSeconds();
-  await store.increment(`count#hour#${account}`, new Date().toISOString().slice(0, 13), { by: -1, ttl: at + 7200 });
-  if (dailyQuotaFor(entitlements) !== Infinity) {
-    await store.increment(`count#day#${account}`, utcDay(), { by: -1, ttl: at + 3 * 86400 });
+/**
+ * Gives back a call that spent nothing (refused arguments, an outage), to the
+ * very windows spendCall charged, even when the clock has since passed into
+ * the next hour or day.
+ */
+export async function refundCall(store, spent) {
+  for (const window of spent?.windows || []) {
+    await store.increment(window.pk, window.sk, { by: -1, ttl: window.ttl });
   }
 }
 
