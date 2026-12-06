@@ -151,17 +151,29 @@ export function dynamoStore(table, client = new DynamoDBClient({ maxAttempts: 3 
         throw error;
       }
     },
+    // DynamoDB applies Limit before this filter drops rows past their ttl, so
+    // one page can be all expired rows with more after it: read on until
+    // limit live rows are found or the partition ends.
     async query(pk, prefix, { limit = 100, newestFirst = false } = {}) {
-      const out = await client.send(
-        new QueryCommand({
-          TableName: table,
-          KeyConditionExpression: 'pk = :pk AND begins_with(sk, :prefix)',
-          ExpressionAttributeValues: { ':pk': { S: pk }, ':prefix': { S: prefix } },
-          ScanIndexForward: !newestFirst,
-          Limit: limit
-        })
-      );
-      return (out.Items || []).map(fromItem).filter(live);
+      const found = [];
+      let ExclusiveStartKey;
+      do {
+        const out = await client.send(
+          new QueryCommand({
+            TableName: table,
+            KeyConditionExpression: 'pk = :pk AND begins_with(sk, :prefix)',
+            ExpressionAttributeValues: { ':pk': { S: pk }, ':prefix': { S: prefix } },
+            ScanIndexForward: !newestFirst,
+            Limit: limit,
+            ...(ExclusiveStartKey ? { ExclusiveStartKey } : {})
+          })
+        );
+        for (const item of (out.Items || []).map(fromItem)) {
+          if (live(item) && found.length < limit) found.push(item);
+        }
+        ExclusiveStartKey = out.LastEvaluatedKey;
+      } while (ExclusiveStartKey && found.length < limit);
+      return found;
     }
   };
 }

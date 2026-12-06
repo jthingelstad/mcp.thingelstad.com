@@ -295,9 +295,10 @@ function makeSession(deps, request, token, account, protocol) {
         };
       } catch (error) {
         if (!(error instanceof ResourceNotFound)) throw error;
+        // As for tools/call: the Librarian ran, so only refused arguments are refunded.
         return {
-          outcome: 'not_found',
-          refund: true,
+          outcome: error.outcome || 'not_found',
+          refund: error.outcome === 'invalid_arguments',
           reply: { status: 200, payload: rpcError(id, -32602, error.message, { uri }) }
         };
       }

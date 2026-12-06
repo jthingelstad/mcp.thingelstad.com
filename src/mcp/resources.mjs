@@ -162,7 +162,17 @@ export function sourceMarkdown(source, { cut = false, nextOffset = 0 } = {}) {
     .join('\n\n');
 }
 
-export class ResourceNotFound extends Error {}
+/**
+ * A URI that names nothing. outcome is the Librarian's (tool_error,
+ * invalid_arguments) when a call said so, so the quota treats the read as it
+ * treats the same tools/call.
+ */
+export class ResourceNotFound extends Error {
+  constructor(message, outcome = 'not_found') {
+    super(message);
+    this.outcome = outcome;
+  }
+}
 
 function payloadOf(reply) {
   if (reply?.structured && typeof reply.structured === 'object') return reply.structured;
@@ -178,7 +188,9 @@ const MAX_PAGES = 8;
 async function readSource(resource, id, call) {
   let reply = await call('get_source', { id, format: 'text' });
   let payload = payloadOf(reply);
-  if (reply.is_error || !payload.source) throw new ResourceNotFound(`Nothing at ${resource.uri}.`);
+  if (reply.is_error || !payload.source) {
+    throw new ResourceNotFound(`Nothing at ${resource.uri}.`, reply.is_error ? reply.outcome : 'not_found');
+  }
   const source = { ...payload.source };
   let body = String(source.body || '');
   for (let page = 1; page < MAX_PAGES; page += 1) {
@@ -216,7 +228,7 @@ function fixedPage(payload, name, input) {
 
 async function readTool(resource, name, input, call, extra = {}) {
   const reply = await call(name, input);
-  if (reply.is_error) throw new ResourceNotFound(`Nothing at ${resource.uri}.`);
+  if (reply.is_error) throw new ResourceNotFound(`Nothing at ${resource.uri}.`, reply.outcome);
   return {
     uri: resource.uri,
     mimeType: 'application/json',

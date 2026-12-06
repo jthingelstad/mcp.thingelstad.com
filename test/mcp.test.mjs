@@ -236,7 +236,9 @@ test('the daily quota answers -32029 with when it resets, and refunds what faile
 });
 
 test('resources and prompts', async () => {
-  const { client, token } = await connected();
+  const { deps, client, token } = await connected();
+  const today = () =>
+    [...deps.store.items.values()].filter((item) => String(item.pk).startsWith('count#day#'))[0]?.count || 0;
   const templates = await rpc(client, token, { id: 1, method: 'resources/templates/list' });
   assert.ok(templates.json.result.resourceTemplates.every((t) => t.uriTemplate.startsWith('thingelstad://')));
   const read = await rpc(client, token, { id: 2, method: 'resources/read', params: { uri: 'thingelstad://wt/351' } });
@@ -248,8 +250,12 @@ test('resources and prompts', async () => {
     params: { uri: 'thingelstad://wt/404' }
   });
   assert.equal(missing.json.error.code, -32602);
+  // The Librarian ran get_source for both reads, so both count, as through tools/call.
+  assert.equal(today(), 2);
   const bad = await rpc(client, token, { id: 4, method: 'resources/read', params: { uri: 'librarian://wt/351' } });
   assert.equal(bad.json.error.code, -32602);
+  // A URI this server cannot parse reaches no one and costs nothing.
+  assert.equal(today(), 2);
 
   const prompts = await rpc(client, token, { id: 5, method: 'prompts/list' });
   assert.deepEqual(
