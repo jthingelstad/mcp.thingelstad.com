@@ -81,3 +81,22 @@ test('assets, robots, llms.txt, health and the not-found page', async () => {
   assert.equal(slash.headers.location, '/connect/');
   assert.equal((await client.request('DELETE', '/')).status, 405);
 });
+
+test('every response carries the security headers, set by the server itself', async () => {
+  const client = makeClient(makeDeps());
+  for (const [method, path] of [
+    ['GET', '/'],
+    ['GET', '/account/'],
+    ['GET', '/authorize?client_id=x'],
+    ['GET', '/site.css'],
+    ['GET', '/nope'],
+    ['POST', '/mcp']
+  ]) {
+    const reply = await client.request(method, path);
+    assert.match(reply.headers['content-security-policy'] || '', /frame-ancestors 'none'/, path);
+    assert.equal(reply.headers['x-frame-options'], 'DENY', path);
+    assert.equal(reply.headers['x-content-type-options'], 'nosniff', path);
+    assert.equal(reply.headers['referrer-policy'], 'strict-origin-when-cross-origin', path);
+    assert.match(reply.headers['strict-transport-security'] || '', /max-age=63072000/, path);
+  }
+});

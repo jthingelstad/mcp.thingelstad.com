@@ -112,6 +112,11 @@ async function changeSet(StackName, templateFile, Parameters, existing) {
 /** plan: print and discard. apply: execute and wait. */
 async function deployStack(StackName, templateFile, Parameters) {
   const existing = await describe(StackName);
+  // A first create that failed: nothing to update. Delete it (and any
+  // retained table or secret it left) by hand, then deploy again.
+  if (existing?.StackStatus === 'ROLLBACK_COMPLETE') {
+    throw new Error(`${StackName} is ROLLBACK_COMPLETE: its first create failed; see AGENTS.md, "Deploying"`);
+  }
   if (existing && !existing.StackStatus.endsWith('_COMPLETE')) {
     throw new Error(`${StackName} is ${existing.StackStatus}; wait for it or look at it by hand`);
   }
