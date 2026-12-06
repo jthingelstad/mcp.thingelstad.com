@@ -1,6 +1,7 @@
 // What a client is told about this server on connect (initialize, or
-// server/discover on 2026-07-28). The tools are the Librarian's and their
-// descriptions travel with them; this says how they fit together.
+// server/discover on 2026-07-28). Most tools are the Librarian's and their
+// descriptions travel with them; view_photo and the Escaping Things tools
+// are this server's own. This says how they fit together.
 export const INSTRUCTIONS = [
   "The thingelstad.com MCP reads Jamie Thingelstad's public archive: The Weekly Thing newsletter, the",
   "thingelstad.com blog, the Another Thing podcast, Things I've built (the registry of Jamie's projects",
@@ -21,6 +22,13 @@ export const INSTRUCTIONS = [
   "its Linking Things page. A saved link's title and excerpts are the saved page's words; only a note",
   "whose note_voice is jamie is Jamie's (agent marks a summary an agent wrote for Jamie's reading queue).",
   'Photos: media_search finds them, and view_photo shows up to three so you can see what they show.',
+  "Escaping Things, the log of every escape room Jamie's family team has played since 2016, is read by",
+  'escape_rooms (find rooms by player, place, year, result, award, theme or rating), escape_room (one',
+  "room whole: commentary, every player's review, links) and escape_stats (the numbers on",
+  "escape.thingelstad.com/stats/, over all rooms or a filtered set). A room's id is escape-<date>/<slug>;",
+  "its number is not an id. The reviews are each player's own words, not Jamie's: say whose they are.",
+  "A room's blog_url on www.thingelstad.com is Jamie's post about it, in the archive: pass it to",
+  'get_source as id to read it. Cite a room by its game name, linked to its url.',
   'Resources attach one thing as context: thingelstad://wt/{n}, thingelstad://blog/{id},',
   'thingelstad://page/{id} and thingelstad://link/{id} as markdown, plus thingelstad://topic/{slug},',
   'thingelstad://year/{yyyy} and thingelstad://on-this-day/{mm-dd}. The prompts (thinking_over_time,',

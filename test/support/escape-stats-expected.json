@@ -1,0 +1,2373 @@
+{
+  "note": "Computed by escape.thingelstad.com's own code (src/_data/stats.js, playerPages.js, roomDetail.js) by tools/pin-escape-rooms.mjs. Regenerate with it; never edit by hand.",
+  "escape_commit": "e02183a",
+  "stats": {
+    "totalPlayed": 115,
+    "totalWins": 97,
+    "winRate": 84,
+    "regionCount": 18,
+    "countryCount": 11,
+    "companyCount": 64,
+    "yearsActive": 11,
+    "uniquePlayerCount": 39,
+    "tripCount": 9,
+    "listCount": 4,
+    "themeCount": 33,
+    "awardCount": 35,
+    "currentWinStreak": 40,
+    "longestWinStreak": 40,
+    "averageTeamSize": 3.9,
+    "ratedRoomCount": 17,
+    "averageRating": 4.5,
+    "favoriteVoteCount": 15,
+    "roomsWithTrips": 39,
+    "roomsWithLists": 13,
+    "roomsWithAwards": 45,
+    "firstYear": "2016",
+    "lastYear": "2026",
+    "charts": {
+      "roomsPerYear": {
+        "labels": [
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "escaped": [
+          2,
+          3,
+          6,
+          5,
+          0,
+          5,
+          5,
+          9,
+          4,
+          22,
+          22
+        ],
+        "tryAgain": [
+          4,
+          1,
+          3,
+          3,
+          2,
+          0,
+          1,
+          1,
+          1,
+          2,
+          0
+        ],
+        "completed": [
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          8
+        ]
+      },
+      "monthly": [
+        12,
+        9,
+        17,
+        11,
+        4,
+        10,
+        15,
+        17,
+        1,
+        4,
+        4,
+        11
+      ],
+      "states": [
+        {
+          "label": "Minnesota",
+          "count": 52
+        },
+        {
+          "label": "Missouri",
+          "count": 7
+        },
+        {
+          "label": "Wisconsin",
+          "count": 5
+        },
+        {
+          "label": "Illinois",
+          "count": 4
+        },
+        {
+          "label": "New York",
+          "count": 3
+        },
+        {
+          "label": "Tennessee",
+          "count": 3
+        },
+        {
+          "label": "Maine",
+          "count": 2
+        },
+        {
+          "label": "North Dakota",
+          "count": 2
+        },
+        {
+          "label": "Arizona",
+          "count": 1
+        },
+        {
+          "label": "California",
+          "count": 1
+        },
+        {
+          "label": "Florida",
+          "count": 1
+        },
+        {
+          "label": "Indiana",
+          "count": 1
+        },
+        {
+          "label": "Michigan",
+          "count": 1
+        },
+        {
+          "label": "Washington",
+          "count": 1
+        }
+      ],
+      "countries": [
+        {
+          "label": "United States",
+          "count": 84
+        },
+        {
+          "label": "Canada",
+          "count": 7
+        },
+        {
+          "label": "France",
+          "count": 5
+        },
+        {
+          "label": "Netherlands",
+          "count": 5
+        },
+        {
+          "label": "Portugal",
+          "count": 5
+        },
+        {
+          "label": "Spain",
+          "count": 3
+        },
+        {
+          "label": "Italy",
+          "count": 2
+        },
+        {
+          "label": "Belgium",
+          "count": 1
+        },
+        {
+          "label": "Croatia",
+          "count": 1
+        },
+        {
+          "label": "Iceland",
+          "count": 1
+        },
+        {
+          "label": "United Kingdom",
+          "count": 1
+        }
+      ],
+      "players": [
+        {
+          "label": "Tammy",
+          "count": 107
+        },
+        {
+          "label": "Jamie",
+          "count": 105
+        },
+        {
+          "label": "Tyler",
+          "count": 98
+        },
+        {
+          "label": "Mazie",
+          "count": 74
+        },
+        {
+          "label": "Ellie",
+          "count": 5
+        },
+        {
+          "label": "Isaiah",
+          "count": 5
+        },
+        {
+          "label": "Andrew",
+          "count": 4
+        },
+        {
+          "label": "Angie",
+          "count": 4
+        },
+        {
+          "label": "Lisa",
+          "count": 4
+        },
+        {
+          "label": "Nora",
+          "count": 4
+        }
+      ],
+      "themes": [
+        {
+          "label": "Time Travel",
+          "count": 8
+        },
+        {
+          "label": "Actors",
+          "count": 6
+        },
+        {
+          "label": "Space",
+          "count": 6
+        },
+        {
+          "label": "Espionage",
+          "count": 5
+        },
+        {
+          "label": "Heist",
+          "count": 4
+        },
+        {
+          "label": "Medieval",
+          "count": 4
+        },
+        {
+          "label": "Food",
+          "count": 3
+        },
+        {
+          "label": "Magic",
+          "count": 3
+        },
+        {
+          "label": "Medical",
+          "count": 3
+        },
+        {
+          "label": "Train",
+          "count": 3
+        }
+      ],
+      "awards": [
+        {
+          "label": "Morty: Best of Morty",
+          "count": 32
+        },
+        {
+          "label": "TERPECA: Top Rooms",
+          "count": 18
+        },
+        {
+          "label": "TERPECA: Nominee",
+          "count": 17
+        },
+        {
+          "label": "Golden Lock Awards: Winners",
+          "count": 16
+        },
+        {
+          "label": "TERPECA: Finalist",
+          "count": 15
+        },
+        {
+          "label": "Escape Room Awards: Best International",
+          "count": 2
+        },
+        {
+          "label": "Escape Room Awards: Best Original Room",
+          "count": 1
+        }
+      ],
+      "ratingDistribution": {
+        "labels": [
+          "0.5",
+          "1.0",
+          "1.5",
+          "2.0",
+          "2.5",
+          "3.0",
+          "3.5",
+          "4.0",
+          "4.5",
+          "5.0"
+        ],
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          4,
+          0,
+          10
+        ]
+      },
+      "timeLeft": [
+        {
+          "x": "#9",
+          "raw": 2.83
+        },
+        {
+          "x": "#10",
+          "raw": 0.2
+        },
+        {
+          "x": "#11",
+          "raw": 6
+        },
+        {
+          "x": "#12",
+          "raw": 5
+        },
+        {
+          "x": "#18",
+          "raw": 2.12
+        },
+        {
+          "x": "#19",
+          "raw": -5
+        },
+        {
+          "x": "#25",
+          "raw": 15
+        },
+        {
+          "x": "#27",
+          "raw": 7
+        },
+        {
+          "x": "#33",
+          "raw": 15.52
+        },
+        {
+          "x": "#34",
+          "raw": 0.52
+        },
+        {
+          "x": "#35",
+          "raw": 3.73
+        },
+        {
+          "x": "#36",
+          "raw": 20
+        },
+        {
+          "x": "#37",
+          "raw": 3.33
+        },
+        {
+          "x": "#38",
+          "raw": 0.4
+        },
+        {
+          "x": "#39",
+          "raw": 3.02
+        },
+        {
+          "x": "#44",
+          "raw": 21.27
+        },
+        {
+          "x": "#45",
+          "raw": 13.6
+        },
+        {
+          "x": "#46",
+          "raw": 17.23
+        },
+        {
+          "x": "#47",
+          "raw": 14.08
+        },
+        {
+          "x": "#48",
+          "raw": 3.05
+        },
+        {
+          "x": "#49",
+          "raw": 1
+        },
+        {
+          "x": "#53",
+          "raw": 0.02
+        },
+        {
+          "x": "#56",
+          "raw": 5.62
+        },
+        {
+          "x": "#58",
+          "raw": 8.53
+        },
+        {
+          "x": "#59",
+          "raw": 12.5
+        },
+        {
+          "x": "#61",
+          "raw": 11.7
+        },
+        {
+          "x": "#62",
+          "raw": 13.13
+        },
+        {
+          "x": "#63",
+          "raw": 1.2
+        },
+        {
+          "x": "#64",
+          "raw": 0.4
+        },
+        {
+          "x": "#65",
+          "raw": 1.65
+        },
+        {
+          "x": "#66",
+          "raw": 5.22
+        },
+        {
+          "x": "#67",
+          "raw": -3.42
+        },
+        {
+          "x": "#68",
+          "raw": 0.43
+        },
+        {
+          "x": "#70",
+          "raw": -1.5
+        },
+        {
+          "x": "#71",
+          "raw": -0.15
+        },
+        {
+          "x": "#74",
+          "raw": 13.25
+        },
+        {
+          "x": "#76",
+          "raw": 6
+        },
+        {
+          "x": "#81",
+          "raw": 6.77
+        },
+        {
+          "x": "#82",
+          "raw": 6.82
+        },
+        {
+          "x": "#83",
+          "raw": 11.25
+        },
+        {
+          "x": "#84",
+          "raw": 4.8
+        },
+        {
+          "x": "#85",
+          "raw": 2.43
+        },
+        {
+          "x": "#86",
+          "raw": 10.92
+        },
+        {
+          "x": "#87",
+          "raw": 20.23
+        },
+        {
+          "x": "#88",
+          "raw": 11.12
+        },
+        {
+          "x": "#89",
+          "raw": 10
+        },
+        {
+          "x": "#90",
+          "raw": -30
+        },
+        {
+          "x": "#91",
+          "raw": 0.2
+        },
+        {
+          "x": "#92",
+          "raw": 1.25
+        },
+        {
+          "x": "#93",
+          "raw": -30
+        },
+        {
+          "x": "#94",
+          "raw": 12.25
+        },
+        {
+          "x": "#95",
+          "raw": -8
+        },
+        {
+          "x": "#96",
+          "raw": 2.68
+        },
+        {
+          "x": "#97",
+          "raw": -3
+        },
+        {
+          "x": "#98",
+          "raw": 0
+        },
+        {
+          "x": "#99",
+          "raw": 4.77
+        },
+        {
+          "x": "#100",
+          "raw": 0
+        },
+        {
+          "x": "#101",
+          "raw": 2
+        },
+        {
+          "x": "#102",
+          "raw": 0.03
+        },
+        {
+          "x": "#103",
+          "raw": -12.22
+        },
+        {
+          "x": "#104",
+          "raw": 1.73
+        },
+        {
+          "x": "#105",
+          "raw": 0.5
+        },
+        {
+          "x": "#106",
+          "raw": 1.73
+        },
+        {
+          "x": "#107",
+          "raw": 11.48
+        },
+        {
+          "x": "#108",
+          "raw": 2.55
+        },
+        {
+          "x": "#109",
+          "raw": 2.28
+        },
+        {
+          "x": "#111",
+          "raw": -7.12
+        },
+        {
+          "x": "#112",
+          "raw": 7.48
+        },
+        {
+          "x": "#113",
+          "raw": 120
+        },
+        {
+          "x": "#114",
+          "raw": 13.92
+        },
+        {
+          "x": "#115",
+          "raw": 12
+        }
+      ],
+      "cumulativeLength": 115
+    }
+  },
+  "filtered": {
+    "year 2024": {
+      "args": {
+        "year": 2024
+      },
+      "stats": {
+        "totalPlayed": 5,
+        "totalWins": 4,
+        "winRate": 80,
+        "regionCount": 4,
+        "countryCount": 2,
+        "companyCount": 4,
+        "yearsActive": 1,
+        "uniquePlayerCount": 4,
+        "tripCount": 0,
+        "listCount": 0,
+        "themeCount": 1,
+        "awardCount": 9,
+        "currentWinStreak": 3,
+        "longestWinStreak": 3,
+        "averageTeamSize": 3.6,
+        "ratedRoomCount": 0,
+        "averageRating": null,
+        "favoriteVoteCount": 0,
+        "roomsWithTrips": 0,
+        "roomsWithLists": 0,
+        "roomsWithAwards": 4,
+        "firstYear": "2024",
+        "lastYear": "2024",
+        "charts": {
+          "roomsPerYear": {
+            "labels": [
+              "2024"
+            ],
+            "escaped": [
+              4
+            ],
+            "tryAgain": [
+              1
+            ],
+            "completed": [
+              0
+            ]
+          },
+          "monthly": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "states": [
+            {
+              "label": "Minnesota",
+              "count": 2
+            },
+            {
+              "label": "Illinois",
+              "count": 1
+            },
+            {
+              "label": "Wisconsin",
+              "count": 1
+            }
+          ],
+          "countries": [
+            {
+              "label": "United States",
+              "count": 4
+            },
+            {
+              "label": "United Kingdom",
+              "count": 1
+            }
+          ],
+          "players": [
+            {
+              "label": "Jamie",
+              "count": 5
+            },
+            {
+              "label": "Tammy",
+              "count": 5
+            },
+            {
+              "label": "Tyler",
+              "count": 5
+            },
+            {
+              "label": "Mazie",
+              "count": 3
+            }
+          ],
+          "themes": [
+            {
+              "label": "Space",
+              "count": 1
+            }
+          ],
+          "awards": [
+            {
+              "label": "Morty: Best of Morty",
+              "count": 3
+            },
+            {
+              "label": "TERPECA: Nominee",
+              "count": 3
+            },
+            {
+              "label": "Golden Lock Awards: Winners",
+              "count": 1
+            }
+          ],
+          "ratingDistribution": {
+            "labels": [
+              "0.5",
+              "1.0",
+              "1.5",
+              "2.0",
+              "2.5",
+              "3.0",
+              "3.5",
+              "4.0",
+              "4.5",
+              "5.0"
+            ],
+            "counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "timeLeft": [
+            {
+              "x": "#56",
+              "raw": 5.62
+            },
+            {
+              "x": "#58",
+              "raw": 8.53
+            },
+            {
+              "x": "#59",
+              "raw": 12.5
+            }
+          ],
+          "cumulativeLength": 5
+        }
+      }
+    },
+    "player Tyler": {
+      "args": {
+        "player": "Tyler"
+      },
+      "stats": {
+        "totalPlayed": 98,
+        "totalWins": 84,
+        "winRate": 86,
+        "regionCount": 17,
+        "countryCount": 10,
+        "companyCount": 56,
+        "yearsActive": 11,
+        "uniquePlayerCount": 18,
+        "tripCount": 8,
+        "listCount": 4,
+        "themeCount": 32,
+        "awardCount": 33,
+        "currentWinStreak": 37,
+        "longestWinStreak": 37,
+        "averageTeamSize": 3.9,
+        "ratedRoomCount": 17,
+        "averageRating": 4.5,
+        "favoriteVoteCount": 15,
+        "roomsWithTrips": 36,
+        "roomsWithLists": 13,
+        "roomsWithAwards": 41,
+        "firstYear": "2016",
+        "lastYear": "2026",
+        "charts": {
+          "roomsPerYear": {
+            "labels": [
+              "2016",
+              "2017",
+              "2018",
+              "2019",
+              "2020",
+              "2021",
+              "2022",
+              "2023",
+              "2024",
+              "2025",
+              "2026"
+            ],
+            "escaped": [
+              0,
+              3,
+              3,
+              4,
+              0,
+              5,
+              5,
+              8,
+              4,
+              20,
+              20
+            ],
+            "tryAgain": [
+              2,
+              0,
+              2,
+              3,
+              2,
+              0,
+              1,
+              1,
+              1,
+              2,
+              0
+            ],
+            "completed": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              1,
+              7
+            ]
+          },
+          "monthly": [
+            11,
+            8,
+            17,
+            10,
+            3,
+            7,
+            12,
+            14,
+            1,
+            4,
+            4,
+            7
+          ],
+          "states": [
+            {
+              "label": "Minnesota",
+              "count": 41
+            },
+            {
+              "label": "Missouri",
+              "count": 7
+            },
+            {
+              "label": "Wisconsin",
+              "count": 5
+            },
+            {
+              "label": "Illinois",
+              "count": 3
+            },
+            {
+              "label": "New York",
+              "count": 3
+            },
+            {
+              "label": "Tennessee",
+              "count": 3
+            },
+            {
+              "label": "North Dakota",
+              "count": 2
+            },
+            {
+              "label": "Arizona",
+              "count": 1
+            },
+            {
+              "label": "California",
+              "count": 1
+            },
+            {
+              "label": "Florida",
+              "count": 1
+            },
+            {
+              "label": "Indiana",
+              "count": 1
+            },
+            {
+              "label": "Maine",
+              "count": 1
+            },
+            {
+              "label": "Michigan",
+              "count": 1
+            },
+            {
+              "label": "Washington",
+              "count": 1
+            }
+          ],
+          "countries": [
+            {
+              "label": "United States",
+              "count": 71
+            },
+            {
+              "label": "Canada",
+              "count": 6
+            },
+            {
+              "label": "Netherlands",
+              "count": 5
+            },
+            {
+              "label": "Portugal",
+              "count": 5
+            },
+            {
+              "label": "France",
+              "count": 3
+            },
+            {
+              "label": "Spain",
+              "count": 3
+            },
+            {
+              "label": "Italy",
+              "count": 2
+            },
+            {
+              "label": "Belgium",
+              "count": 1
+            },
+            {
+              "label": "Iceland",
+              "count": 1
+            },
+            {
+              "label": "United Kingdom",
+              "count": 1
+            }
+          ],
+          "players": [
+            {
+              "label": "Tyler",
+              "count": 98
+            },
+            {
+              "label": "Jamie",
+              "count": 94
+            },
+            {
+              "label": "Tammy",
+              "count": 94
+            },
+            {
+              "label": "Mazie",
+              "count": 66
+            },
+            {
+              "label": "Andrew",
+              "count": 4
+            },
+            {
+              "label": "Isaiah",
+              "count": 4
+            },
+            {
+              "label": "Tiffany",
+              "count": 4
+            },
+            {
+              "label": "Ellie",
+              "count": 3
+            },
+            {
+              "label": "Joe",
+              "count": 3
+            },
+            {
+              "label": "Lisa",
+              "count": 3
+            }
+          ],
+          "themes": [
+            {
+              "label": "Time Travel",
+              "count": 7
+            },
+            {
+              "label": "Actors",
+              "count": 6
+            },
+            {
+              "label": "Space",
+              "count": 5
+            },
+            {
+              "label": "Food",
+              "count": 3
+            },
+            {
+              "label": "Heist",
+              "count": 3
+            },
+            {
+              "label": "Magic",
+              "count": 3
+            },
+            {
+              "label": "Medical",
+              "count": 3
+            },
+            {
+              "label": "Medieval",
+              "count": 3
+            },
+            {
+              "label": "Train",
+              "count": 3
+            },
+            {
+              "label": "Cartoon",
+              "count": 2
+            }
+          ],
+          "awards": [
+            {
+              "label": "Morty: Best of Morty",
+              "count": 30
+            },
+            {
+              "label": "TERPECA: Top Rooms",
+              "count": 17
+            },
+            {
+              "label": "TERPECA: Nominee",
+              "count": 16
+            },
+            {
+              "label": "TERPECA: Finalist",
+              "count": 15
+            },
+            {
+              "label": "Golden Lock Awards: Winners",
+              "count": 14
+            },
+            {
+              "label": "Escape Room Awards: Best International",
+              "count": 2
+            },
+            {
+              "label": "Escape Room Awards: Best Original Room",
+              "count": 1
+            }
+          ],
+          "ratingDistribution": {
+            "labels": [
+              "0.5",
+              "1.0",
+              "1.5",
+              "2.0",
+              "2.5",
+              "3.0",
+              "3.5",
+              "4.0",
+              "4.5",
+              "5.0"
+            ],
+            "counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              1,
+              4,
+              0,
+              10
+            ]
+          },
+          "timeLeft": [
+            {
+              "x": "#9",
+              "raw": 2.83
+            },
+            {
+              "x": "#10",
+              "raw": 0.2
+            },
+            {
+              "x": "#11",
+              "raw": 6
+            },
+            {
+              "x": "#12",
+              "raw": 5
+            },
+            {
+              "x": "#18",
+              "raw": 2.12
+            },
+            {
+              "x": "#19",
+              "raw": -5
+            },
+            {
+              "x": "#27",
+              "raw": 7
+            },
+            {
+              "x": "#33",
+              "raw": 15.52
+            },
+            {
+              "x": "#34",
+              "raw": 0.52
+            },
+            {
+              "x": "#35",
+              "raw": 3.73
+            },
+            {
+              "x": "#36",
+              "raw": 20
+            },
+            {
+              "x": "#37",
+              "raw": 3.33
+            },
+            {
+              "x": "#38",
+              "raw": 0.4
+            },
+            {
+              "x": "#39",
+              "raw": 3.02
+            },
+            {
+              "x": "#44",
+              "raw": 21.27
+            },
+            {
+              "x": "#45",
+              "raw": 13.6
+            },
+            {
+              "x": "#46",
+              "raw": 17.23
+            },
+            {
+              "x": "#47",
+              "raw": 14.08
+            },
+            {
+              "x": "#48",
+              "raw": 3.05
+            },
+            {
+              "x": "#49",
+              "raw": 1
+            },
+            {
+              "x": "#53",
+              "raw": 0.02
+            },
+            {
+              "x": "#56",
+              "raw": 5.62
+            },
+            {
+              "x": "#58",
+              "raw": 8.53
+            },
+            {
+              "x": "#59",
+              "raw": 12.5
+            },
+            {
+              "x": "#61",
+              "raw": 11.7
+            },
+            {
+              "x": "#62",
+              "raw": 13.13
+            },
+            {
+              "x": "#63",
+              "raw": 1.2
+            },
+            {
+              "x": "#65",
+              "raw": 1.65
+            },
+            {
+              "x": "#66",
+              "raw": 5.22
+            },
+            {
+              "x": "#67",
+              "raw": -3.42
+            },
+            {
+              "x": "#68",
+              "raw": 0.43
+            },
+            {
+              "x": "#70",
+              "raw": -1.5
+            },
+            {
+              "x": "#74",
+              "raw": 13.25
+            },
+            {
+              "x": "#76",
+              "raw": 6
+            },
+            {
+              "x": "#81",
+              "raw": 6.77
+            },
+            {
+              "x": "#82",
+              "raw": 6.82
+            },
+            {
+              "x": "#83",
+              "raw": 11.25
+            },
+            {
+              "x": "#84",
+              "raw": 4.8
+            },
+            {
+              "x": "#85",
+              "raw": 2.43
+            },
+            {
+              "x": "#86",
+              "raw": 10.92
+            },
+            {
+              "x": "#87",
+              "raw": 20.23
+            },
+            {
+              "x": "#88",
+              "raw": 11.12
+            },
+            {
+              "x": "#89",
+              "raw": 10
+            },
+            {
+              "x": "#90",
+              "raw": -30
+            },
+            {
+              "x": "#91",
+              "raw": 0.2
+            },
+            {
+              "x": "#92",
+              "raw": 1.25
+            },
+            {
+              "x": "#93",
+              "raw": -30
+            },
+            {
+              "x": "#94",
+              "raw": 12.25
+            },
+            {
+              "x": "#95",
+              "raw": -8
+            },
+            {
+              "x": "#96",
+              "raw": 2.68
+            },
+            {
+              "x": "#97",
+              "raw": -3
+            },
+            {
+              "x": "#98",
+              "raw": 0
+            },
+            {
+              "x": "#99",
+              "raw": 4.77
+            },
+            {
+              "x": "#100",
+              "raw": 0
+            },
+            {
+              "x": "#101",
+              "raw": 2
+            },
+            {
+              "x": "#103",
+              "raw": -12.22
+            },
+            {
+              "x": "#104",
+              "raw": 1.73
+            },
+            {
+              "x": "#105",
+              "raw": 0.5
+            },
+            {
+              "x": "#106",
+              "raw": 1.73
+            },
+            {
+              "x": "#107",
+              "raw": 11.48
+            },
+            {
+              "x": "#108",
+              "raw": 2.55
+            },
+            {
+              "x": "#109",
+              "raw": 2.28
+            },
+            {
+              "x": "#111",
+              "raw": -7.12
+            },
+            {
+              "x": "#112",
+              "raw": 7.48
+            },
+            {
+              "x": "#114",
+              "raw": 13.92
+            },
+            {
+              "x": "#115",
+              "raw": 12
+            }
+          ],
+          "cumulativeLength": 98
+        }
+      }
+    },
+    "country United States, status Escaped": {
+      "args": {
+        "country": "United States",
+        "status": "Escaped"
+      },
+      "stats": {
+        "totalPlayed": 60,
+        "totalWins": 60,
+        "winRate": 100,
+        "regionCount": 14,
+        "countryCount": 1,
+        "companyCount": 36,
+        "yearsActive": 10,
+        "uniquePlayerCount": 21,
+        "tripCount": 5,
+        "listCount": 1,
+        "themeCount": 16,
+        "awardCount": 25,
+        "currentWinStreak": 60,
+        "longestWinStreak": 60,
+        "averageTeamSize": 3.9,
+        "ratedRoomCount": 3,
+        "averageRating": 3.5,
+        "favoriteVoteCount": 0,
+        "roomsWithTrips": 8,
+        "roomsWithLists": 3,
+        "roomsWithAwards": 17,
+        "firstYear": "2016",
+        "lastYear": "2026",
+        "charts": {
+          "roomsPerYear": {
+            "labels": [
+              "2016",
+              "2017",
+              "2018",
+              "2019",
+              "2021",
+              "2022",
+              "2023",
+              "2024",
+              "2025",
+              "2026"
+            ],
+            "escaped": [
+              2,
+              3,
+              6,
+              5,
+              5,
+              4,
+              7,
+              3,
+              16,
+              9
+            ],
+            "tryAgain": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "completed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "monthly": [
+            9,
+            7,
+            4,
+            6,
+            3,
+            4,
+            6,
+            8,
+            0,
+            3,
+            3,
+            7
+          ],
+          "states": [
+            {
+              "label": "Minnesota",
+              "count": 36
+            },
+            {
+              "label": "Missouri",
+              "count": 4
+            },
+            {
+              "label": "Wisconsin",
+              "count": 4
+            },
+            {
+              "label": "New York",
+              "count": 3
+            },
+            {
+              "label": "Illinois",
+              "count": 2
+            },
+            {
+              "label": "North Dakota",
+              "count": 2
+            },
+            {
+              "label": "Tennessee",
+              "count": 2
+            },
+            {
+              "label": "Arizona",
+              "count": 1
+            },
+            {
+              "label": "California",
+              "count": 1
+            },
+            {
+              "label": "Florida",
+              "count": 1
+            },
+            {
+              "label": "Indiana",
+              "count": 1
+            },
+            {
+              "label": "Maine",
+              "count": 1
+            },
+            {
+              "label": "Michigan",
+              "count": 1
+            },
+            {
+              "label": "Washington",
+              "count": 1
+            }
+          ],
+          "countries": [
+            {
+              "label": "United States",
+              "count": 60
+            }
+          ],
+          "players": [
+            {
+              "label": "Jamie",
+              "count": 57
+            },
+            {
+              "label": "Tammy",
+              "count": 57
+            },
+            {
+              "label": "Tyler",
+              "count": 52
+            },
+            {
+              "label": "Mazie",
+              "count": 38
+            },
+            {
+              "label": "Ellie",
+              "count": 3
+            },
+            {
+              "label": "Isaiah",
+              "count": 3
+            },
+            {
+              "label": "Lisa",
+              "count": 3
+            },
+            {
+              "label": "Andrew",
+              "count": 2
+            },
+            {
+              "label": "Joe",
+              "count": 2
+            },
+            {
+              "label": "Nora",
+              "count": 2
+            }
+          ],
+          "themes": [
+            {
+              "label": "Space",
+              "count": 3
+            },
+            {
+              "label": "Time Travel",
+              "count": 3
+            },
+            {
+              "label": "Cartoon",
+              "count": 2
+            },
+            {
+              "label": "Espionage",
+              "count": 2
+            },
+            {
+              "label": "Heist",
+              "count": 2
+            },
+            {
+              "label": "Medieval",
+              "count": 2
+            },
+            {
+              "label": "Robots",
+              "count": 2
+            },
+            {
+              "label": "Video Game",
+              "count": 2
+            },
+            {
+              "label": "Adventure",
+              "count": 1
+            },
+            {
+              "label": "Circus",
+              "count": 1
+            }
+          ],
+          "awards": [
+            {
+              "label": "Morty: Best of Morty",
+              "count": 12
+            },
+            {
+              "label": "TERPECA: Nominee",
+              "count": 8
+            },
+            {
+              "label": "TERPECA: Finalist",
+              "count": 6
+            },
+            {
+              "label": "Golden Lock Awards: Winners",
+              "count": 4
+            },
+            {
+              "label": "TERPECA: Top Rooms",
+              "count": 3
+            }
+          ],
+          "ratingDistribution": {
+            "labels": [
+              "0.5",
+              "1.0",
+              "1.5",
+              "2.0",
+              "2.5",
+              "3.0",
+              "3.5",
+              "4.0",
+              "4.5",
+              "5.0"
+            ],
+            "counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          "timeLeft": [
+            {
+              "x": "#9",
+              "raw": 2.83
+            },
+            {
+              "x": "#10",
+              "raw": 0.2
+            },
+            {
+              "x": "#11",
+              "raw": 6
+            },
+            {
+              "x": "#12",
+              "raw": 5
+            },
+            {
+              "x": "#18",
+              "raw": 2.12
+            },
+            {
+              "x": "#25",
+              "raw": 15
+            },
+            {
+              "x": "#27",
+              "raw": 7
+            },
+            {
+              "x": "#33",
+              "raw": 15.52
+            },
+            {
+              "x": "#34",
+              "raw": 0.52
+            },
+            {
+              "x": "#35",
+              "raw": 3.73
+            },
+            {
+              "x": "#36",
+              "raw": 20
+            },
+            {
+              "x": "#37",
+              "raw": 3.33
+            },
+            {
+              "x": "#38",
+              "raw": 0.4
+            },
+            {
+              "x": "#39",
+              "raw": 3.02
+            },
+            {
+              "x": "#45",
+              "raw": 13.6
+            },
+            {
+              "x": "#46",
+              "raw": 17.23
+            },
+            {
+              "x": "#47",
+              "raw": 14.08
+            },
+            {
+              "x": "#48",
+              "raw": 3.05
+            },
+            {
+              "x": "#49",
+              "raw": 1
+            },
+            {
+              "x": "#53",
+              "raw": 0.02
+            },
+            {
+              "x": "#56",
+              "raw": 5.62
+            },
+            {
+              "x": "#59",
+              "raw": 12.5
+            },
+            {
+              "x": "#61",
+              "raw": 11.7
+            },
+            {
+              "x": "#62",
+              "raw": 13.13
+            },
+            {
+              "x": "#63",
+              "raw": 1.2
+            },
+            {
+              "x": "#64",
+              "raw": 0.4
+            },
+            {
+              "x": "#65",
+              "raw": 1.65
+            },
+            {
+              "x": "#66",
+              "raw": 5.22
+            },
+            {
+              "x": "#67",
+              "raw": -3.42
+            },
+            {
+              "x": "#68",
+              "raw": 0.43
+            },
+            {
+              "x": "#74",
+              "raw": 13.25
+            },
+            {
+              "x": "#81",
+              "raw": 6.77
+            },
+            {
+              "x": "#82",
+              "raw": 6.82
+            },
+            {
+              "x": "#83",
+              "raw": 11.25
+            },
+            {
+              "x": "#84",
+              "raw": 4.8
+            },
+            {
+              "x": "#85",
+              "raw": 2.43
+            },
+            {
+              "x": "#86",
+              "raw": 10.92
+            },
+            {
+              "x": "#87",
+              "raw": 20.23
+            },
+            {
+              "x": "#88",
+              "raw": 11.12
+            },
+            {
+              "x": "#89",
+              "raw": 10
+            },
+            {
+              "x": "#104",
+              "raw": 1.73
+            },
+            {
+              "x": "#105",
+              "raw": 0.5
+            },
+            {
+              "x": "#106",
+              "raw": 1.73
+            },
+            {
+              "x": "#114",
+              "raw": 13.92
+            },
+            {
+              "x": "#115",
+              "raw": 12
+            }
+          ],
+          "cumulativeLength": 60
+        }
+      }
+    }
+  },
+  "players": [
+    {
+      "name": "Amy",
+      "rooms": 1,
+      "wins": 1,
+      "winRate": 100
+    },
+    {
+      "name": "Andrew",
+      "rooms": 4,
+      "wins": 4,
+      "winRate": 100
+    },
+    {
+      "name": "Andy",
+      "rooms": 1,
+      "wins": 1,
+      "winRate": 100
+    },
+    {
+      "name": "Angie",
+      "rooms": 4,
+      "wins": 3,
+      "winRate": 75
+    },
+    {
+      "name": "Anna",
+      "rooms": 1,
+      "wins": 0,
+      "winRate": 0
+    },
+    {
+      "name": "Ava",
+      "rooms": 1,
+      "wins": 0,
+      "winRate": 0
+    },
+    {
+      "name": "Briana",
+      "rooms": 1,
+      "wins": 1,
+      "winRate": 100
+    },
+    {
+      "name": "Chad",
+      "rooms": 1,
+      "wins": 1,
+      "winRate": 100
+    },
+    {
+      "name": "Corinne",
+      "rooms": 2,
+      "wins": 1,
+      "winRate": 50
+    },
+    {
+      "name": "Dan",
+      "rooms": 1,
+      "wins": 1,
+      "winRate": 100
+    },
+    {
+      "name": "Denny",
+      "rooms": 2,
+      "wins": 1,
+      "winRate": 50
+    },
+    {
+      "name": "Ellie",
+      "rooms": 5,
+      "wins": 3,
+      "winRate": 60
+    },
+    {
+      "name": "Eric",
+      "rooms": 1,
+      "wins": 0,
+      "winRate": 0
+    },
+    {
+      "name": "Gigi",
+      "rooms": 2,
+      "wins": 0,
+      "winRate": 0
+    },
+    {
+      "name": "Hector",
+      "rooms": 2,
+      "wins": 1,
+      "winRate": 50
+    },
+    {
+      "name": "Ian",
+      "rooms": 1,
+      "wins": 1,
+      "winRate": 100
+    },
+    {
+      "name": "Isaiah",
+      "rooms": 5,
+      "wins": 5,
+      "winRate": 100
+    },
+    {
+      "name": "Jake",
+      "rooms": 2,
+      "wins": 1,
+      "winRate": 50
+    },
+    {
+      "name": "Jamie",
+      "rooms": 105,
+      "wins": 90,
+      "winRate": 86
+    },
+    {
+      "name": "Joe",
+      "rooms": 3,
+      "wins": 2,
+      "winRate": 67
+    },
+    {
+      "name": "Kathy",
+      "rooms": 1,
+      "wins": 1,
+      "winRate": 100
+    },
+    {
+      "name": "Kaye",
+      "rooms": 1,
+      "wins": 0,
+      "winRate": 0
+    },
+    {
+      "name": "Levi",
+      "rooms": 1,
+      "wins": 1,
+      "winRate": 100
+    },
+    {
+      "name": "Liam",
+      "rooms": 1,
+      "wins": 1,
+      "winRate": 100
+    },
+    {
+      "name": "Lisa",
+      "rooms": 4,
+      "wins": 3,
+      "winRate": 75
+    },
+    {
+      "name": "Lisa L",
+      "rooms": 1,
+      "wins": 0,
+      "winRate": 0
+    },
+    {
+      "name": "Max",
+      "rooms": 2,
+      "wins": 1,
+      "winRate": 50
+    },
+    {
+      "name": "Mazie",
+      "rooms": 74,
+      "wins": 60,
+      "winRate": 81
+    },
+    {
+      "name": "Michelle",
+      "rooms": 2,
+      "wins": 1,
+      "winRate": 50
+    },
+    {
+      "name": "Nathaniel",
+      "rooms": 1,
+      "wins": 1,
+      "winRate": 100
+    },
+    {
+      "name": "Nora",
+      "rooms": 4,
+      "wins": 4,
+      "winRate": 100
+    },
+    {
+      "name": "Quinn",
+      "rooms": 1,
+      "wins": 1,
+      "winRate": 100
+    },
+    {
+      "name": "Rachel",
+      "rooms": 1,
+      "wins": 0,
+      "winRate": 0
+    },
+    {
+      "name": "Sam",
+      "rooms": 1,
+      "wins": 1,
+      "winRate": 100
+    },
+    {
+      "name": "Samantha",
+      "rooms": 3,
+      "wins": 2,
+      "winRate": 67
+    },
+    {
+      "name": "Tammy",
+      "rooms": 107,
+      "wins": 91,
+      "winRate": 85
+    },
+    {
+      "name": "Tiffany",
+      "rooms": 4,
+      "wins": 4,
+      "winRate": 100
+    },
+    {
+      "name": "Tor",
+      "rooms": 1,
+      "wins": 1,
+      "winRate": 100
+    },
+    {
+      "name": "Tyler",
+      "rooms": 98,
+      "wins": 84,
+      "winRate": 86
+    }
+  ],
+  "companies": {
+    "Trapped Puzzle Rooms": {
+      "rooms": 12,
+      "wins": 9
+    },
+    "Maine Escape Games": {
+      "rooms": 1,
+      "wins": 0
+    },
+    "Escape MSP": {
+      "rooms": 2,
+      "wins": 1
+    },
+    "Fox in a Box": {
+      "rooms": 1,
+      "wins": 0
+    },
+    "Escape the Room": {
+      "rooms": 1,
+      "wins": 0
+    },
+    "Clue Pursuit": {
+      "rooms": 1,
+      "wins": 0
+    },
+    "Kato Escape": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Zero Hour Escape Rooms": {
+      "rooms": 3,
+      "wins": 1
+    },
+    "Grand Haven Room Escape": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Red Herring Escape Room": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "D.O.A. Escape Rooms": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "The Escape Game": {
+      "rooms": 7,
+      "wins": 5
+    },
+    "Escape Frenzy": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Missing Pieces Escape Games": {
+      "rooms": 5,
+      "wins": 4
+    },
+    "Enigma Escape Rooms": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Breakout Games": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Escape Artists KC": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Tick Tock Escape Rooms": {
+      "rooms": 1,
+      "wins": 0
+    },
+    "Puzzleworks": {
+      "rooms": 7,
+      "wins": 6
+    },
+    "Escape Room Palm Springs": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Nemesis Club": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Greatest Caper": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Itasca Historical Society": {
+      "rooms": 3,
+      "wins": 3
+    },
+    "Twisted Room Escapes": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Cryptex Branson Escape Rooms": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Escape Code": {
+      "rooms": 2,
+      "wins": 2
+    },
+    "Reykjavik Escape": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Mission Manor": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Exit Escape Room NYC": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Mad Machines": {
+      "rooms": 2,
+      "wins": 2
+    },
+    "The Lodge of Lazarus Crowe": {
+      "rooms": 3,
+      "wins": 3
+    },
+    "60 to Escape": {
+      "rooms": 2,
+      "wins": 2
+    },
+    "Lock & Key Escape Rooms": {
+      "rooms": 4,
+      "wins": 3
+    },
+    "Timescape": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Copper Cat Escape": {
+      "rooms": 2,
+      "wins": 2
+    },
+    "No Esc Puzzle Collective": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Enigma Adventures": {
+      "rooms": 2,
+      "wins": 2
+    },
+    "Doldrick’s Escape Room": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Escape City": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Solve Escape Rooms": {
+      "rooms": 2,
+      "wins": 1
+    },
+    "Escape in Time": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Cabinet Mysteriis": {
+      "rooms": 3,
+      "wins": 2
+    },
+    "Escaparium": {
+      "rooms": 3,
+      "wins": 3
+    },
+    "Escape Room Alexandria": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Puzzled Escape Rooms": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Breakout ND": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Escapology": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Untold Stories Experiences": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Escape World": {
+      "rooms": 2,
+      "wins": 2
+    },
+    "Escape Rush": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Sherlocked": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "The Escape Cafe": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Lock Academy": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Majestic Escape Game": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Deep Inside Paris": {
+      "rooms": 2,
+      "wins": 2
+    },
+    "Enigmik": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Golden Pop": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Londium": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Puzzle Punks": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Locurio": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "Cubus": {
+      "rooms": 1,
+      "wins": 1
+    },
+    "D3 Escape Rooms": {
+      "rooms": 2,
+      "wins": 2
+    },
+    "Occultus Room Escape": {
+      "rooms": 2,
+      "wins": 2
+    },
+    "Live Cinema": {
+      "rooms": 1,
+      "wins": 1
+    }
+  },
+  "avgTimeLeft": 5.85
+}

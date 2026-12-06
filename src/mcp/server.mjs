@@ -26,6 +26,7 @@ import { authenticate, getAccount, recordCall, refundCall, spendCall, touchConne
 import { INSTRUCTIONS } from './instructions.mjs';
 import { getPrompt, listPrompts, PromptArgumentError } from './prompts.mjs';
 import { fetchPhotos, VIEW_PHOTO_DECLARATION } from './photos.mjs';
+import { ESCAPE_DECLARATIONS, isEscapeTool, runEscapeTool } from './escape.mjs';
 import { listResources, parseResourceUri, readResource, RESOURCE_TEMPLATES, ResourceNotFound } from './resources.mjs';
 
 export const MODERN_VERSION = '2026-07-28';
@@ -114,7 +115,7 @@ function serverInfo(version) {
     title: SERVER_TITLE,
     version,
     description:
-      "Jamie Thingelstad's archive: The Weekly Thing, the blog, the Another Thing podcast, Things I've built and Linking Things.",
+      "Jamie Thingelstad's archive: The Weekly Thing, the blog, the Another Thing podcast, Things I've built and Linking Things, with Escaping Things, the family escape room team's log.",
     websiteUrl: `${ISSUER}/`,
     icons: [{ src: `${ISSUER}/assets/icon.svg`, mimeType: 'image/svg+xml', sizes: ['any'] }]
   };
@@ -215,6 +216,32 @@ function makeSession(deps, request, token, account, protocol) {
     if (typeof name !== 'string' || !name) return { status: 200, payload: rpcError(id, -32602, 'name is required.') };
     if (!args || typeof args !== 'object' || Array.isArray(args)) {
       return { status: 200, payload: rpcError(id, -32602, 'arguments must be an object.') };
+    }
+    // Escaping Things is this server's own, read from escape.thingelstad.com,
+    // so it answers even when the Librarian cannot.
+    if (isEscapeTool(name)) {
+      return metered(id, 'tool', name, args, async () => {
+        const result = await runEscapeTool(name, args, {
+          fetchImpl: deps.fetchImpl,
+          deadline,
+          serverVersion: await version().catch(() => PACKAGE_VERSION)
+        });
+        return {
+          outcome: result.outcome,
+          // As with view_photo: refused arguments and escape out of reach are not charged.
+          refund: result.outcome === 'invalid_arguments' || result.outcome === 'unavailable',
+          resultChars: result.text.length,
+          truncated: result.truncated,
+          reply: {
+            status: 200,
+            payload: rpcResult(id, {
+              content: [{ type: 'text', text: result.text }],
+              ...(result.structured && !result.isError ? { structuredContent: result.structured } : {}),
+              isError: result.isError
+            })
+          }
+        };
+      });
     }
     const listed = await tools();
     if (name === VIEW_PHOTO_DECLARATION.name) {
@@ -379,7 +406,10 @@ function makeSession(deps, request, token, account, protocol) {
             ...tool,
             annotations: { ...tool.annotations, readOnlyHint: true, idempotentHint: true }
           }));
-          return { status: 200, payload: rpcResult(id, { tools: [...declared, VIEW_PHOTO_DECLARATION] }) };
+          return {
+            status: 200,
+            payload: rpcResult(id, { tools: [...declared, VIEW_PHOTO_DECLARATION, ...ESCAPE_DECLARATIONS] })
+          };
         }
         case 'tools/call':
           return callTool(id, params);

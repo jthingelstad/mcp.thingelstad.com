@@ -14,11 +14,17 @@ mail, quotas, call record and pages. It moved out of the Librarian on
 have, it's own project… and that means I can enhance and improve it easier").
 This repository is public.
 
-**The boundary.** The Librarian owns the tools: what each does, its schema, its
+**The boundary.** The Librarian owns its tools: what each does, its schema, its
 limits, its errors. This server owns how they are served: the protocol, who may
-call, how often, and what is kept. A tool change is a `librarian-thing` change
-and appears here with no deploy (the tools list is read live and cached five
-minutes). Never re-describe or re-validate a tool here.
+call, how often, and what is kept. A Librarian tool change is a `librarian-thing`
+change and appears here with no deploy (the tools list is read live and cached
+five minutes). Never re-describe or re-validate a Librarian tool here.
+
+This server has tools of its own too, listed after the Librarian's and spending
+the same quota: `view_photo`, and since 2026-12-06 the Escaping Things tools
+(`escape_rooms`, `escape_room`, `escape_stats`), which front a second backend
+through its own contract (below). Those are this repository's to describe and
+validate, and a change to one is a deploy here with a minor `version` bump.
 
 ## The tools/v1 contract
 
@@ -35,12 +41,53 @@ grants `lambda:InvokeWebFunctionEndpoint` on it. The contract is
   server sent something the contract refuses; the error names its code
   (`status_400_bad_request`). It is a bug here, never an outage.
 - `outcome` `invalid_arguments` and outages are refunded from the quota;
-  `tool_error` is not. `view_photo`, this server's own tool, follows the same
-  rule: no usable addresses is `invalid_arguments`, photo hosts that cannot
-  answer is `unavailable`, and a photo that could not be shown is `tool_error`.
+  `tool_error` is not. `view_photo` and the Escaping Things tools, this
+  server's own, follow the same rule (Escaping Things below). For
+  `view_photo`: no usable addresses is `invalid_arguments`, photo hosts that
+  cannot answer is `unavailable`, and a photo that could not be shown is
+  `tool_error`.
 
 `test/support/fake-librarian.mjs` mirrors the live shapes (probed 2026-12-06).
 When the contract changes, re-probe read-only and update the fake with it.
+
+## The second backend: Escaping Things
+
+`src/mcp/escape.mjs` reads `https://escape.thingelstad.com/rooms.json`, the open
+data file `../escape.thingelstad.com` builds (`lib/open-data.js`): every played
+room, newest first, with its players, place, result, awards, ratings and every
+player's review. Public, CC BY-SA 4.0, no sign-in on escape's side; here the
+tools sit behind the same Weekly Thing sign-in and quota as every other tool
+(Jamie, 2026-12-06). The plan and Jamie's decisions are
+`docs/PLAN-2026-12-06-escaping-things.md`.
+
+- **The contract.** The file carries `version`; this server reads version 1
+  (`ESCAPE_VERSIONS`) and refuses any other, saying so in the result
+  (`unavailable`, refunded), never guessing. escape's `tests/open-data.test.cjs`
+  pins every field read here and its `AGENTS.md` says the rule: adding a field
+  is free, a rename, removal, retype or reorder is a new version. A new version
+  is made in step: teach this server first, deploy, then move escape.
+- **Fetching.** Kept in memory 15 minutes (one cache per warm function), so a
+  room reaches the tools up to 15 minutes after escape deploys. Escape out of
+  reach, a non-JSON body or an unknown version is `unavailable`; refused
+  arguments are `invalid_arguments`; both are refunded, as for `view_photo`. A
+  room that is not there is `tool_error` (`not_found`), charged. The escape
+  tools do not need the Librarian, and answer while it is down.
+- **Ids.** A room is `escape-<date>/<slug>`, from its page address
+  (`/room/2026-08-18/zone-51/`). The public room number is shown but never an
+  id: it is chronological order, so an earlier room added renumbers the rest.
+- **escape_stats is the stats page.** It ports escape's `src/_data/stats.js`
+  (and the player and room pages' win rates and average time left) to the
+  file's shape. `tools/pin-escape-rooms.mjs`, run with the escape checkout
+  beside this one, writes `test/support/escape-rooms.json` from escape's own
+  code and `test/support/escape-stats-expected.json` from escape's own stats
+  code over the same catalog, and refuses when the file alone cannot reproduce
+  the stats page. `test/escape.test.mjs` holds the tool to those numbers. When
+  escape changes how it counts, re-pin, and change `computeStats` to match.
+- **Conventions.** Argument names and errors follow the Librarian's tools
+  (`year`, `year_range`, `limit`, `offset`, `sort`; `{error, code, next}` with
+  `bad_request`, `not_found`, `upstream_error`), so an agent reads one set. A
+  `blog_url` on www.thingelstad.com is a post the Librarian holds, and
+  `get_source` takes it as `id`: the server instructions say so.
 
 ## What is kept
 

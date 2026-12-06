@@ -3,8 +3,9 @@
 The thingelstad.com MCP: Jamie Thingelstad's archive for AI clients, through
 the [Model Context Protocol](https://modelcontextprotocol.io). The Weekly
 Thing, the blog, the Another Thing podcast, Things I've built and Linking
-Things, searched, read and cited by Claude, ChatGPT, Claude Code, Codex or any
-MCP client.
+Things, with the [Escaping Things](https://escape.thingelstad.com/) escape room
+log, searched, read and cited by Claude, ChatGPT, Claude Code, Codex or any MCP
+client.
 
 ```
 https://mcp.thingelstad.com/mcp
@@ -22,11 +23,13 @@ server, the accounts, the sign-in mail, quotas, the call record, the pages and
 the server card. The tools themselves (their behaviour, arguments and limits)
 belong to the Librarian in
 [`librarian-thing`](https://github.com/jthingelstad/librarian-thing), which
-this server calls over its IAM-signed `tools/v1` contract.
+this server calls over its IAM-signed `tools/v1` contract. The Escaping Things
+tools are this server's own, over escape's public
+[`/rooms.json`](https://escape.thingelstad.com/rooms.json) (version 1).
 
 | Path | What |
 | --- | --- |
-| `src/mcp/` | The MCP endpoint: both protocol eras, tools, resources, prompts, `view_photo` |
+| `src/mcp/` | The MCP endpoint: both protocol eras, tools, resources, prompts, `view_photo`, the Escaping Things tools (`escape.mjs`) |
 | `src/oauth/` | Authorization server: metadata, `/authorize`, `/token`, client registration and metadata documents |
 | `src/signin.mjs`, `src/account.mjs` | Sign-in by emailed code, the account page |
 | `src/records.mjs`, `src/store.mjs` | Everything kept, in one DynamoDB table |
@@ -34,7 +37,7 @@ this server calls over its IAM-signed `tools/v1` contract.
 | `src/pages/` | The public pages |
 | `site/` | CSS, the shared type and the sites list (vendored, see below) |
 | `infra/` | CloudFormation: the code bucket, then the app stack |
-| `tools/` | Build, deploy, dev server, shared-file sync |
+| `tools/` | Build, deploy, dev server, shared-file sync, the Escaping Things test pin |
 
 ## Protocol
 
