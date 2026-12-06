@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LibrarianUnavailable, makeLibrarian } from '../src/librarian.mjs';
+import { LibrarianRejected, LibrarianUnavailable, makeLibrarian } from '../src/librarian.mjs';
 import { fetchPhotos } from '../src/mcp/photos.mjs';
 import { FLOW_COOKIE, startFlow } from '../src/signin.mjs';
 import { memoryStore } from '../src/store.mjs';
@@ -73,4 +73,19 @@ test('starting another sign-in renews the flow cookie with the same value', asyn
   const second = await startFlow(store, { cookies: { [FLOW_COOKIE]: value } }, { kind: 'account' });
   assert.equal(second.cookies.length, 1);
   assert.match(second.cookies[0], new RegExp(`^${FLOW_COOKIE}=${value};.*Max-Age=1800`));
+});
+
+test('a 400 from tools/v1 is a rejection, not an outage', async () => {
+  const answer = (status, body) => async () => new Response(JSON.stringify(body), { status });
+  const rejecting = makeLibrarian({
+    endpoint: 'https://librarian.example',
+    credentials,
+    fetchImpl: answer(400, { error: { code: 'bad_request', message: 'max_chars' } })
+  });
+  await assert.rejects(
+    rejecting.call('search_archive', {}, call),
+    (error) => error instanceof LibrarianRejected && error.message === 'status_400_bad_request'
+  );
+  const failing = makeLibrarian({ endpoint: 'https://librarian.example', credentials, fetchImpl: answer(502, {}) });
+  await assert.rejects(failing.call('search_archive', {}, call), (error) => error instanceof LibrarianUnavailable);
 });

@@ -9,6 +9,9 @@ import { defaultProvider } from '@aws-sdk/credential-provider-node';
 
 export class LibrarianUnavailable extends Error {}
 
+// A 400: tools/v1 refused what this server sent. A bug here, never an outage.
+export class LibrarianRejected extends Error {}
+
 // The time left before deadline (an epoch ms), capped at capMs; throws when
 // too little is left to be worth asking.
 function timeLeft(deadline, capMs) {
@@ -92,12 +95,10 @@ export function makeLibrarian({
         timeLeft(deadline, 55_000)
       );
       if (status === 404 && reply?.error?.code === 'unknown_tool') return { unknown: reply.error.message };
-      // A 400 is this server's bug (a request tools/v1 refuses), not an outage:
-      // name the Librarian's code so the log says which.
-      if (status !== 200 || typeof reply?.text !== 'string') {
-        const code = typeof reply?.error?.code === 'string' ? `_${reply.error.code.slice(0, 40)}` : '';
-        throw new LibrarianUnavailable(`status_${status}${code}`);
-      }
+      // Name the Librarian's code so the log says which.
+      const code = typeof reply?.error?.code === 'string' ? `_${reply.error.code.slice(0, 40)}` : '';
+      if (status === 400) throw new LibrarianRejected(`status_400${code}`);
+      if (status !== 200 || typeof reply?.text !== 'string') throw new LibrarianUnavailable(`status_${status}${code}`);
       return reply;
     }
   };

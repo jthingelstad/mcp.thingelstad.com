@@ -20,7 +20,7 @@ import {
 } from '../config.mjs';
 import { json, jsonBody } from '../http.mjs';
 import { log, errorName } from '../log.mjs';
-import { LibrarianUnavailable } from '../librarian.mjs';
+import { LibrarianRejected, LibrarianUnavailable } from '../librarian.mjs';
 import { challenge } from '../oauth/metadata.mjs';
 import { authenticate, getAccount, recordCall, refundCall, spendCall, touchConnection, utcDay } from '../records.mjs';
 import { INSTRUCTIONS } from './instructions.mjs';
@@ -264,6 +264,20 @@ function makeSession(deps, request, token, account, protocol) {
       try {
         reply = await runTool(name, args);
       } catch (error) {
+        if (error instanceof LibrarianRejected) {
+          log('error', 'librarian_rejected', { name: String(name).slice(0, 80), reason: error.message?.slice(0, 80) });
+          const text = JSON.stringify({
+            error:
+              'This server sent the archive a request it refused. That is a bug in this server, not an outage, and it is logged. Nothing was counted against your allowance.',
+            code: 'server_error',
+            server_version: await version()
+          });
+          return {
+            outcome: 'failed',
+            refund: true,
+            reply: { status: 200, payload: rpcResult(id, { content: [{ type: 'text', text }], isError: true }) }
+          };
+        }
         if (!(error instanceof LibrarianUnavailable) && !(error instanceof ResourceNotFound)) throw error;
         log('error', 'librarian_unavailable', { reason: error.message?.slice(0, 80) });
         const text = JSON.stringify({
@@ -474,12 +488,23 @@ export async function handleMcp(deps, request) {
   try {
     answer = await session.dispatch(message, modern);
   } catch (error) {
-    if (!(error instanceof LibrarianUnavailable)) throw error;
-    log('error', 'librarian_unavailable', { reason: error.message?.slice(0, 80) });
-    answer = {
-      status: 200,
-      payload: rpcError(message.id, -32603, 'The archive is unavailable right now; try again shortly.')
-    };
+    if (error instanceof LibrarianRejected) {
+      log('error', 'librarian_rejected', {
+        method: String(message.method).slice(0, 40),
+        reason: error.message?.slice(0, 80)
+      });
+      answer = {
+        status: 200,
+        payload: rpcError(message.id, -32603, 'This server sent the archive a request it refused: a bug here, logged.')
+      };
+    } else {
+      if (!(error instanceof LibrarianUnavailable)) throw error;
+      log('error', 'librarian_unavailable', { reason: error.message?.slice(0, 80) });
+      answer = {
+        status: 200,
+        payload: rpcError(message.id, -32603, 'The archive is unavailable right now; try again shortly.')
+      };
+    }
   }
   if (modern) answer = modernReply(answer, message.method);
   await touchConnection(deps.store, token.connectionRecord).catch(() => {});
