@@ -114,8 +114,30 @@ async function health(deps, request) {
 const STEP = /^\/(authorize|account)\/([a-z-]{2,20})$/;
 
 /** The dispatch function the HTTP server calls with each request record. */
+// Every response carries these, set here rather than in a CloudFront policy:
+// no framing (the consent screen must never sit in another site's frame),
+// HSTS, no sniffing, and a referrer that stops at the origin. No form-action:
+// Chrome applies it to the redirect after the consent form, and a native
+// client's callback may be a private-use scheme.
+export const SECURITY_HEADERS = {
+  'content-security-policy':
+    "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' https://micro.blog https://*.micro.blog https://www.thingelstad.com data:; style-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'",
+  'x-frame-options': 'DENY',
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'strict-transport-security': 'max-age=63072000'
+};
+
 export function makeDispatch(deps) {
+  const route = makeRoute(deps);
   return async function dispatch(request) {
+    const reply = await route(request);
+    return { ...reply, headers: { ...reply.headers, ...SECURITY_HEADERS } };
+  };
+}
+
+function makeRoute(deps) {
+  return async function route(request) {
     const { method, path: pathname } = request;
     if (method === 'OPTIONS') {
       return corsOpen(pathname)

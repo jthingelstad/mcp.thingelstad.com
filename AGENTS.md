@@ -90,8 +90,12 @@ run time. Follow the Secret Safety rules in `../../AGENTS.md`.
   reader's bearer token travels in `Authorization`, which reaches the origin
   only because it is in the dynamic cache policy's key (TTL 1 second, so it is
   never shared). A CloudFront Function rewrites `+` to `%20` in the query
-  before signing. A response headers policy puts the `WWW-Authenticate`
-  challenge back on 401s, without overriding the origin's.
+  before signing. One response headers policy, on `/mcp`, `/token` and
+  `/register`, puts the `WWW-Authenticate` challenge back when the origin's
+  is lost, without overriding it. The account is at CloudFront's limit of 20
+  response headers policies (2026-12-06), so every security header (CSP, no
+  framing, HSTS, nosniff, referrer) is the server's own, set on every response
+  (`SECURITY_HEADERS` in `src/app.mjs`), never another CloudFront policy.
 - The `mcp` CNAME lives in projects-sysadmin's
   `config/dns-thingelstad-com-stack.yaml`, never in the console.
 - No CloudWatch alarms (`../../AGENTS.md`). `/health?probe=librarian` is the
@@ -105,6 +109,13 @@ From Otto, as the `cloud-engineer` identity, on a clean `main`:
 npm run deploy:plan    # change sets, printed and deleted
 npm run deploy:apply   # both stacks, the CloudFront grant, the smoke test
 ```
+
+If a first create fails, the stack sits in `ROLLBACK_COMPLETE` and the deploy
+refuses it. The table and the runtime secret are `Retain`, so a failed create
+can leave them behind under their fixed names: check that each is empty (the
+secret's only version is the stack's `{}`), delete them (the secret with
+`ForceDeleteWithoutRecovery`, so its name is free), delete the stack, and
+deploy again.
 
 The BuildId is the commit; the code object is `native/app/<sha256>.zip` and
 the zip is deterministic, so the same tree uploads nothing new. After the

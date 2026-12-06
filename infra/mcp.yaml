@@ -324,30 +324,12 @@ Resources:
           return request;
         }
 
-  # Every page: no framing (the consent screen must never sit in another
-  # site's frame), HSTS, no sniffing, and a referrer that stops at the origin.
-  # No form-action: Chrome applies it to the redirect after the consent form,
-  # and a native client's callback may be a private-use scheme.
-  PageHeaders:
-    Type: AWS::CloudFront::ResponseHeadersPolicy
-    Properties:
-      ResponseHeadersPolicyConfig:
-        Name: !Sub "${AWS::StackName}-pages"
-        SecurityHeadersConfig:
-          FrameOptions: { FrameOption: DENY, Override: true }
-          ContentTypeOptions: { Override: true }
-          ReferrerPolicy: { ReferrerPolicy: strict-origin-when-cross-origin, Override: true }
-          StrictTransportSecurity:
-            AccessControlMaxAgeSec: 63072000
-            IncludeSubdomains: false
-            Preload: false
-            Override: true
-          ContentSecurityPolicy:
-            ContentSecurityPolicy: "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' https://micro.blog https://*.micro.blog https://www.thingelstad.com data:; style-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"
-            Override: true
+  # The pages' security headers (CSP, no framing, HSTS, nosniff, referrer)
+  # come from the server itself (src/app.mjs SECURITY_HEADERS): the account
+  # holds CloudFront's 20 response headers policies, so this stack uses one.
 
-  # /mcp: the same security headers, plus a WWW-Authenticate challenge when
-  # the origin's own is lost on the way (Override false, so the server's wins).
+  # /mcp, /token and /register: a WWW-Authenticate challenge when the
+  # origin's own is lost on the way (Override false, so the server's wins).
   McpHeaders:
     Type: AWS::CloudFront::ResponseHeadersPolicy
     Properties:
@@ -401,7 +383,6 @@ Resources:
           Compress: true
           CachePolicyId: !Ref PagesCachePolicy
           OriginRequestPolicyId: !Ref RequestPolicy
-          ResponseHeadersPolicyId: !Ref PageHeaders
           FunctionAssociations:
             - EventType: viewer-request
               FunctionARN: !GetAtt QueryFunction.FunctionMetadata.FunctionARN
@@ -441,7 +422,6 @@ Resources:
             Compress: true
             CachePolicyId: !Ref DynamicCachePolicy
             OriginRequestPolicyId: !Ref RequestPolicy
-            ResponseHeadersPolicyId: !Ref PageHeaders
             FunctionAssociations:
               - EventType: viewer-request
                 FunctionARN: !GetAtt QueryFunction.FunctionMetadata.FunctionARN
@@ -453,7 +433,6 @@ Resources:
             Compress: true
             CachePolicyId: !Ref DynamicCachePolicy
             OriginRequestPolicyId: !Ref RequestPolicy
-            ResponseHeadersPolicyId: !Ref PageHeaders
             FunctionAssociations:
               - EventType: viewer-request
                 FunctionARN: !GetAtt QueryFunction.FunctionMetadata.FunctionARN
