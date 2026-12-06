@@ -1,0 +1,127 @@
+# AGENTS.md: mcp.thingelstad.com
+
+`CLAUDE.md` is a symlink to this file. The rules for the whole
+`thingelstad.com/` tree are one level up in `../AGENTS.md`, and the AWS and
+secret rules two levels up in `../../AGENTS.md`. The plan this server was
+built from is `../librarian-thing/docs/PLAN-2026-12-06-mcp-thingelstad-com.md`.
+
+## What it is
+
+The thingelstad.com MCP: the public MCP server for Jamie's archive at
+`https://mcp.thingelstad.com/mcp`, with its own OAuth server, accounts, sign-in
+mail, quotas, call record and pages. It moved out of the Librarian on
+2026-12-06 (Jamie: "it makes the MCP endpoint independent of ANY project I
+have, it's own project… and that means I can enhance and improve it easier").
+This repository is public.
+
+**The boundary.** The Librarian owns the tools: what each does, its schema, its
+limits, its errors. This server owns how they are served: the protocol, who may
+call, how often, and what is kept. A tool change is a `librarian-thing` change
+and appears here with no deploy (the tools list is read live and cached five
+minutes). Never re-describe or re-validate a tool here.
+
+## The tools/v1 contract
+
+`src/librarian.mjs` posts JSON to the Librarian's web function endpoint
+(`weekly-thing-librarian-web-archive`, endpoint `live`), signed with SigV4 for
+the `lambda` service. The endpoint is IamAuth: the web role's identity policy
+grants `lambda:InvokeWebFunctionEndpoint` on it. The contract is
+`librarian-thing/apps/librarian/lambda/shared/tools-v1.mts`:
+
+- `{action: 'list'}` gives `{contract, tools, retired_tools, fingerprint, librarian_version}`.
+- `{action: 'call', name, arguments, caller: {account, client, entitlements}, render: {max_chars, server_version}}`
+  gives `{outcome, is_error, truncated, text, structured?}`. `max_chars` must be
+  4000 to the Librarian's maximum (this server sends 48000). A 400 means this
+  server sent something the contract refuses; the error names its code
+  (`status_400_bad_request`). It is a bug here, never an outage.
+- `outcome` `invalid_arguments` and outages are refunded from the quota;
+  `tool_error` is not.
+
+`test/support/fake-librarian.mjs` mirrors the live shapes (probed 2026-12-06).
+When the contract changes, re-probe read-only and update the fake with it.
+
+## What is kept
+
+One DynamoDB table, `mcp-thingelstad-com` (pk, sk, ttl). The key map is at the
+top of `src/records.mjs`. Tokens, codes and sessions are stored only as their
+SHA-256. A call's record keeps the tool, the **names** of its arguments (never
+their values), the outcome and the app, for 45 days. The reader sees it on
+`/account/`. Deleting an account removes every `acct#` row, its sessions and
+the apps it set up; its tokens die with its connections.
+
+## Sign-in and membership
+
+- A Weekly Thing subscriber (Buttondown `active` or `premium`) is sent a code;
+  anyone else gets the same page and no code. `jamie@thingelstad.com` is the
+  owner and exempt from the gate and the daily quota.
+- Codes come from `mcp@thingelstad.com` through SES. The SES identity, DKIM and
+  `bounce.thingelstad.com` MAIL FROM are in projects-sysadmin's
+  `dns-thingelstad-com` stack, not here. The role may send only as that address.
+- Membership is checked again at the nine-day refresh; a lapsed reader's
+  connection ends there.
+- Turnstile (`mcp-signin`, `mcp-account`) is the stack parameter
+  `TurnstileMode`, `off` until the site key lists mcp.thingelstad.com. Deploy
+  with `TURNSTILE_MODE=enforce` to turn it on; later deploys keep the last value.
+- Quotas: 500 calls a day (twice that for supporting members) and 300 an hour.
+
+## Secrets
+
+`mcp-thingelstad-com-runtime` holds `buttondown_api_key` and
+`turnstile_secret_key`. The stack creates it as `{}` and never writes it again;
+Jamie places the values in the console. Never read it: the function reads it at
+run time. Follow the Secret Safety rules in `../../AGENTS.md`.
+
+## Infrastructure
+
+- `infra/code.yaml` (stack `mcp-thingelstad-com-code`): the code bucket.
+  Lambda may read `native/*` only for this server's web function.
+- `infra/mcp.yaml` (stack `mcp-thingelstad-com`): the table, the runtime
+  secret, the web function (revision, `live` endpoint), the certificate
+  (validated in the Route 53 zone from `dns-thingelstad-com`), CloudFront with
+  the shared edge WAF (`edge-waf-WebAclArn`), and the access log
+  (`/mcp-thingelstad-com/web-access`, 14 days, no IP, no query).
+- CloudFront signs requests to the origin with OAC `always-amz-auth`. The
+  reader's bearer token travels in `Authorization`, which reaches the origin
+  only because it is in the dynamic cache policy's key (TTL 1 second, so it is
+  never shared). A CloudFront Function rewrites `+` to `%20` in the query
+  before signing. A response headers policy puts the `WWW-Authenticate`
+  challenge back on 401s, without overriding the origin's.
+- The `mcp` CNAME lives in projects-sysadmin's
+  `config/dns-thingelstad-com-stack.yaml`, never in the console.
+- No CloudWatch alarms (`../../AGENTS.md`). `/health?probe=librarian` is the
+  check a Dagu job can call.
+
+## Deploying
+
+From Otto, as the `cloud-engineer` identity, on a clean `main`:
+
+```sh
+npm run deploy:plan    # change sets, printed and deleted
+npm run deploy:apply   # both stacks, the CloudFront grant, the smoke test
+```
+
+The BuildId is the commit; the code object is `native/app/<sha256>.zip` and
+the zip is deterministic, so the same tree uploads nothing new. After the
+stack, the deploy writes the web function's resource policy (CloudFront may
+invoke `live` from this distribution only) and refuses to replace a policy it
+did not write.
+
+## Checks
+
+`npm run check` runs sites:check, Prettier, oxlint, the tests and the build.
+CI also runs `npm audit` and cfn-lint. The tests drive the router as a client
+does (`test/support/harness.mjs`): OAuth end to end, both protocol eras,
+quotas, the account page and the pages, all in memory.
+
+Verify a deploy with reads only: the pages, the metadata documents, the 401
+challenge, `/health?probe=librarian`. Never sign in, send a code or create an
+account as production QA (`../../AGENTS.md`); the real-client connects are
+Jamie's.
+
+## Conventions
+
+- The pages follow the shared type (`site/tokens.css` from `../shared/`) and
+  carry Jamie's h-card. They are out of the sites strip, like every site not
+  listed in it.
+- No italics on sans type. No em dashes in AWS names or descriptions.
+- Write the account id as `<account>` in this repository's Markdown.
