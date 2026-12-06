@@ -100,7 +100,10 @@ async function fetchImage(url, { fetchImpl, timeoutMs, allow = photoUrl }) {
       next = target;
       continue;
     }
-    if (!response.ok) return { reason: `fetch failed (${response.status})` };
+    if (!response.ok) {
+      const outage = response.status >= 500 || response.status === 429;
+      return { reason: `fetch failed (${response.status})`, ...(outage ? { outage: true } : {}) };
+    }
     const buffer = await readBounded(response, 20_000_000);
     if (!buffer) return { reason: 'too large', large: true };
     const mimeType = sniffImage(buffer);
@@ -119,20 +122,31 @@ const resizerAllows = (value) => {
   return photoUrl(value);
 };
 
-/** Fetches the photos: { photos: [{url, mimeType, data, bytes}], refused: [{url, reason}] }. */
+/**
+ * Fetches the photos: { photos: [{url, mimeType, data, bytes}], refused:
+ * [{url, reason}], failure }. When none is shown, failure says why, for the
+ * quota: 'invalid_arguments' (no usable list, or every address refused before
+ * a fetch), 'unavailable' (every fetch failed at the network or the host's
+ * end), or 'tool_error' (what was fetched could not be shown).
+ */
 export async function fetchPhotos(urls, { fetchImpl = fetch } = {}) {
   const list = (Array.isArray(urls) ? urls : []).map((value) => String(value ?? '').trim()).filter(Boolean);
   const photos = [];
   const refused = [];
+  const causes = [];
+  const refuse = (url, reason, cause) => {
+    refused.push({ url, reason });
+    causes.push(cause);
+  };
   let budget = BYTE_BUDGET;
   for (const [index, raw] of list.entries()) {
     if (index >= MAX_IMAGES) {
-      refused.push({ url: raw.slice(0, 300), reason: `over the ${MAX_IMAGES}-photo limit for one call` });
+      refuse(raw.slice(0, 300), `over the ${MAX_IMAGES}-photo limit for one call`, 'argument');
       continue;
     }
     const url = photoUrl(raw);
     if (!url) {
-      refused.push({ url: raw.slice(0, 300), reason: refusal(raw) });
+      refuse(raw.slice(0, 300), refusal(raw), 'argument');
       continue;
     }
     try {
@@ -146,19 +160,25 @@ export async function fetchPhotos(urls, { fetchImpl = fetch } = {}) {
           allow: resizerAllows
         });
         if (!image.buffer || !fits(image)) {
-          refused.push({ url, reason: 'too large to show; link to it instead' });
+          refuse(url, 'too large to show; link to it instead', image.outage ? 'outage' : 'content');
           continue;
         }
       }
       if (!image.buffer) {
-        refused.push({ url, reason: image.reason });
+        refuse(url, image.reason, image.outage ? 'outage' : 'content');
         continue;
       }
       budget -= image.buffer.length;
       photos.push({ url, mimeType: image.mimeType, data: image.buffer.toString('base64'), bytes: image.buffer.length });
     } catch {
-      refused.push({ url, reason: 'fetch failed' });
+      refuse(url, 'fetch failed', 'outage');
     }
   }
-  return { photos, refused };
+  let failure = null;
+  if (!photos.length) {
+    if (causes.every((cause) => cause === 'argument')) failure = 'invalid_arguments';
+    else if (causes.every((cause) => cause !== 'content')) failure = 'unavailable';
+    else failure = 'tool_error';
+  }
+  return { photos, refused, failure };
 }

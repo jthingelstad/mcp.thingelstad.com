@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { connect, makeClient, makeDeps, rpc } from './support/harness.mjs';
 import { parseResourceUri, readResource } from '../src/mcp/resources.mjs';
+import { fetchPhotos } from '../src/mcp/photos.mjs';
 
 const MODERN = '2026-07-28';
 const META = 'io.modelcontextprotocol/';
@@ -300,4 +301,39 @@ test('a source whose continuation fails keeps the cut notice and the offset to r
   const read = await readResource(parseResourceUri('thingelstad://wt/9'), call);
   assert.match(read.text, /first half second part/);
   assert.match(read.text, /Cut to fit\. get_source with id wt-9 and offset 200 reads the rest\./);
+});
+
+test('view_photo says why nothing was shown, so the quota refunds only what was not the archive', async () => {
+  const photo = 'https://www.thingelstad.com/uploads/2026/a.jpg';
+  const answer = (status) => async () => new Response('nope', { status });
+  assert.equal((await fetchPhotos(undefined)).failure, 'invalid_arguments');
+  assert.equal((await fetchPhotos(['https://evil.example/a.jpg'])).failure, 'invalid_arguments');
+  const offline = async () => {
+    throw new TypeError('fetch failed');
+  };
+  assert.equal((await fetchPhotos([photo], { fetchImpl: offline })).failure, 'unavailable');
+  assert.equal((await fetchPhotos([photo], { fetchImpl: answer(503) })).failure, 'unavailable');
+  assert.equal((await fetchPhotos([photo], { fetchImpl: answer(404) })).failure, 'tool_error');
+  assert.equal((await fetchPhotos([photo], { fetchImpl: answer(200) })).failure, 'tool_error');
+  const gif = Buffer.from('GIF89a' + '\0'.repeat(20), 'latin1');
+  const shown = await fetchPhotos([photo], { fetchImpl: async () => new Response(gif, { status: 200 }) });
+  assert.equal(shown.failure, null);
+  assert.equal(shown.photos.length, 1);
+});
+
+test('a view_photo call with no usable addresses is refunded', async () => {
+  const { deps, client, token } = await connected();
+  for (let id = 1; id <= 2; id += 1) {
+    await rpc(client, token, {
+      id,
+      method: 'tools/call',
+      params: { name: 'view_photo', arguments: { image_urls: ['https://evil.example/a.jpg'] } }
+    });
+  }
+  const counters = [...deps.store.items.values()].filter((item) => /^count#(hour|day)#/.test(String(item.pk)));
+  assert.equal(counters.length, 2, 'both windows were charged before the refund');
+  assert.deepEqual(
+    counters.map((item) => item.count),
+    counters.map(() => 0)
+  );
 });
