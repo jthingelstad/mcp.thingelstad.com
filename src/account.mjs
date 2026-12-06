@@ -198,7 +198,7 @@ ${
 <h2>Leave</h2>
 <form method="post" action="/account/signout" class="quiet"><button type="submit" class="link">Sign out</button></form>
 <form method="post" action="/account/delete" class="stack">
-  <p>Deleting your account disconnects every app, deletes the apps you set up and the record of your calls, and signs you out. Your Weekly Thing subscription is not touched.</p>
+  <p>Deleting your account disconnects every app, deletes the apps you set up and the record of your calls, and signs you out. If your record is very long, any calls left over are hidden at once and expire within 45 days. Your Weekly Thing subscription is not touched.</p>
   <label><input type="checkbox" name="confirm" value="yes" required> Yes, delete my thingelstad.com MCP account</label>
   <button type="submit" class="danger">Delete my account</button>
 </form>`
