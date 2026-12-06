@@ -71,7 +71,8 @@ tools sit behind the same Weekly Thing sign-in and quota as every other tool
   reach, a non-JSON body or an unknown version is `unavailable`; refused
   arguments are `invalid_arguments`; both are refunded, as for `view_photo`. A
   room that is not there is `tool_error` (`not_found`), charged. The escape
-  tools do not need the Librarian, and answer while it is down.
+  tools do not need the Librarian, and answer while it is down; `tools/list`
+  then lists them alone, and the full list returns with the Librarian.
 - **Ids.** A room is `escape-<date>/<slug>`, from its page address
   (`/room/2026-08-18/zone-51/`). The public room number is shown but never an
   id: it is chronological order, so an earlier room added renumbers the rest.

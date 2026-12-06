@@ -400,7 +400,18 @@ function makeSession(deps, request, token, account, protocol) {
         case 'ping':
           return { status: 200, payload: rpcResult(id, {}) };
         case 'tools/list': {
-          const listed = await tools();
+          let listed;
+          try {
+            listed = await tools();
+          } catch (error) {
+            if (!(error instanceof LibrarianUnavailable)) throw error;
+            // The Escaping Things tools do not need the Librarian, so a client
+            // connecting in an outage still finds them. serverInfo.version is
+            // the bare package version until the Librarian answers, then gains
+            // its +tools fingerprint, and that change tells a client to list again.
+            log('error', 'librarian_unavailable', { reason: error.message?.slice(0, 80) });
+            return { status: 200, payload: rpcResult(id, { tools: ESCAPE_DECLARATIONS }) };
+          }
           // Every tool reads a closed archive: the same call reads the same.
           const declared = listed.tools.map((tool) => ({
             ...tool,
