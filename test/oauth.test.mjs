@@ -290,6 +290,43 @@ test('a client ID metadata document is fetched, checked and cached', async () =>
   }
 });
 
+test('a metadata document that prefers private_key_jwt but supports none connects as public', async () => {
+  const documentUrl = 'https://chatgpt.example.com/oauth/client.json';
+  const documentFor = (extra) => ({
+    client_id: documentUrl,
+    client_name: 'ChatGPT',
+    redirect_uris: ['https://chatgpt.example.com/connector_platform_oauth_redirect'],
+    token_endpoint_auth_method: 'private_key_jwt',
+    ...extra
+  });
+  const query = new URLSearchParams({
+    response_type: 'code',
+    client_id: documentUrl,
+    redirect_uri: 'https://chatgpt.example.com/connector_platform_oauth_redirect',
+    code_challenge: pkce().challenge,
+    code_challenge_method: 'S256'
+  });
+  // The shape chatgpt.com/oauth/client.json served on 2026-12-06.
+  const accepting = makeClient(
+    makeDeps({
+      fetchImpl: async () =>
+        Response.json(documentFor({ token_endpoint_auth_methods_supported: ['none', 'private_key_jwt'] }))
+    })
+  );
+  const page = await accepting.request('GET', `/authorize?${query}`);
+  assert.equal(page.status, 200);
+  assert.match(page.text, /ChatGPT/);
+
+  const refusing = makeClient(
+    makeDeps({
+      fetchImpl: async () => Response.json(documentFor({ token_endpoint_auth_methods_supported: ['private_key_jwt'] }))
+    })
+  );
+  const refused = await refusing.request('GET', `/authorize?${query}`);
+  assert.equal(refused.status, 400);
+  assert.match(refused.text, /Only public clients/);
+});
+
 test('the forms refuse a post from another site', async () => {
   const deps = makeDeps();
   const client = makeClient(deps);

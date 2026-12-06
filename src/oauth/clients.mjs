@@ -131,8 +131,16 @@ async function fetchMetadata(clientId, fetchImpl) {
   if (!redirects.length || !redirects.every(acceptableRedirectUri)) {
     throw new ClientError('The metadata document has no usable redirect_uris.');
   }
+  // A document may prefer another method yet list none among those it
+  // supports (ChatGPT prefers private_key_jwt): this server advertises only
+  // none, so such a client connects as a public one, held by PKCE.
   const method = document.token_endpoint_auth_method || 'none';
-  if (method !== 'none') throw new ClientError('Only public clients (token_endpoint_auth_method none) are supported.');
+  const supported = Array.isArray(document.token_endpoint_auth_methods_supported)
+    ? document.token_endpoint_auth_methods_supported
+    : [];
+  if (method !== 'none' && !supported.includes('none')) {
+    throw new ClientError('Only public clients (token_endpoint_auth_method none) are supported.');
+  }
   return {
     client_id: clientId,
     client_name: cleanName(document.client_name, new URL(clientId).hostname),
