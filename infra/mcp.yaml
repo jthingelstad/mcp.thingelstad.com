@@ -132,6 +132,8 @@ Resources:
                   - dynamodb:UpdateItem
                   - dynamodb:DeleteItem
                   - dynamodb:Query
+                  # Deleting an account's call record, 25 rows a request.
+                  - dynamodb:BatchWriteItem
                 Resource: !GetAtt Table.Arn
               - Effect: Allow
                 # The tools: the Librarian's tools/v1, signed with this role.

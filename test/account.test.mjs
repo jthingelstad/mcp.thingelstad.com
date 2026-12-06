@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { connect, hiddenFlow, ISSUER, makeClient, makeDeps, pkce, rpc } from './support/harness.mjs';
+import { deleteAccount } from '../src/account.mjs';
+import { accountId } from '../src/records.mjs';
 
 async function signIn(deps, client, email) {
   const start = await client.request('GET', '/account/');
@@ -138,6 +140,30 @@ test('deleting the account removes everything it held and signs out', async () =
   assert.equal(callsLeft(deps, 'session#').length, 0);
   assert.match((await browser.request('GET', '/account/?notice=deleted')).text, /Your account is deleted/);
   assert.equal((await rpc(client, tokens.access_token, { id: 2, method: 'tools/list' })).status, 401);
+});
+
+test('a call record too long for one request: access goes first, what is left stays hidden', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const { tokens } = await connect(deps, client, { email: 'heavy@example.com' });
+  const browser = makeClient(deps);
+  await signIn(deps, browser, 'heavy@example.com');
+  const account = accountId('heavy@example.com');
+  const old = '2026-11-01T12:00:00.000Z';
+  await deps.store.put({ pk: `acct#${account}`, sk: `call#${old}#r1`, name: 'leftover_tool', argument_keys: [] });
+
+  // No time for the call record at all: everything that grants access is gone anyway.
+  assert.equal(await deleteAccount(deps.store, account, { budgetMs: 0 }), false);
+  assert.deepEqual(
+    callsLeft(deps, `acct#${account}`).map((item) => item.sk),
+    [`call#${old}#r1`]
+  );
+  assert.equal(callsLeft(deps, 'session#').length, 0);
+  assert.equal((await rpc(client, tokens.access_token, { id: 1, method: 'tools/list' })).status, 401);
+
+  // The same address signs up again: the old account's calls are not its own.
+  const again = await signIn(deps, makeClient(deps), 'heavy@example.com');
+  assert.doesNotMatch(again.text, /leftover_tool/);
 });
 
 test('the account forms refuse a post from another site and an unknown step', async () => {

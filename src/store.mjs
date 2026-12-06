@@ -7,7 +7,8 @@ import {
   PutItemCommand,
   DeleteItemCommand,
   UpdateItemCommand,
-  QueryCommand
+  QueryCommand,
+  BatchWriteItemCommand
 } from '@aws-sdk/client-dynamodb';
 
 export class ConditionFailed extends Error {}
@@ -93,6 +94,19 @@ export function dynamoStore(table, client = new DynamoDBClient({ maxAttempts: 3 
     },
     async delete(pk, sk) {
       await client.send(new DeleteItemCommand({ TableName: table, Key: key(pk, sk) }));
+    },
+    // Deletes many rows, 25 to a request, retrying what DynamoDB hands back
+    // unprocessed (one partition takes about 1,000 writes a second).
+    async deleteMany(keys) {
+      for (let start = 0; start < keys.length; start += 25) {
+        let requests = keys.slice(start, start + 25).map(({ pk, sk }) => ({ DeleteRequest: { Key: key(pk, sk) } }));
+        for (let attempt = 0; requests.length; attempt += 1) {
+          if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, Math.min(1000, 50 * 2 ** attempt)));
+          if (attempt > 6) throw new Error('deleteMany: rows left unprocessed');
+          const out = await client.send(new BatchWriteItemCommand({ RequestItems: { [table]: requests } }));
+          requests = out.UnprocessedItems?.[table] || [];
+        }
+      }
     },
     // Sets fields; with ifMissing, only when that field is not set yet.
     async update(pk, sk, fields, { ifMissing, ifExists = true } = {}) {
@@ -200,6 +214,9 @@ export function memoryStore() {
     },
     async delete(pk, sk) {
       items.delete(k(pk, sk));
+    },
+    async deleteMany(keys) {
+      for (const { pk, sk } of keys) items.delete(k(pk, sk));
     },
     async update(pk, sk, fields, { ifMissing, ifExists = true } = {}) {
       const item = live(items.get(k(pk, sk)));
