@@ -5,6 +5,7 @@
 //     kept a day.
 //   - Dynamic Client Registration (RFC 7591), for clients that have no such
 //     document. Public clients only: no secret is issued or accepted.
+import { readBounded } from '../bounded.mjs';
 import { nowSeconds, randomToken, sha256 } from '../records.mjs';
 
 export class ClientError extends Error {}
@@ -93,6 +94,19 @@ function cleanName(value, fallback) {
   return name || fallback;
 }
 
+// The document's host is whoever wrote the client_id: read at most
+// MAX_DOCUMENT_BYTES and stop, never buffer what it sends.
+async function boundedText(response) {
+  let buffer;
+  try {
+    buffer = await readBounded(response, MAX_DOCUMENT_BYTES);
+  } catch {
+    throw new ClientError("The client's metadata document could not be read.");
+  }
+  if (!buffer) throw new ClientError("The client's metadata document is too large.");
+  return buffer.toString('utf8');
+}
+
 async function fetchMetadata(clientId, fetchImpl) {
   let response;
   try {
@@ -105,8 +119,7 @@ async function fetchMetadata(clientId, fetchImpl) {
     throw new ClientError("The client's metadata document could not be fetched.");
   }
   if (!response.ok) throw new ClientError(`The client's metadata document answered ${response.status}.`);
-  const text = await response.text();
-  if (text.length > MAX_DOCUMENT_BYTES) throw new ClientError("The client's metadata document is too large.");
+  const text = await boundedText(response);
   let document;
   try {
     document = JSON.parse(text);

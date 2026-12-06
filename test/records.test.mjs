@@ -1,7 +1,8 @@
 import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { memoryStore } from '../src/store.mjs';
-import { refundCall, spendCall } from '../src/records.mjs';
+import { listConnections, refundCall, spendCall } from '../src/records.mjs';
+import { ClientError, resolveClient } from '../src/oauth/clients.mjs';
 
 test('a refund after midnight goes back to the hour and day that were charged', async () => {
   mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-06T23:59:59Z') });
@@ -28,4 +29,30 @@ test('the owner spends only the hour, and a refused spend charges nothing to ref
   await refundCall(store, { ok: false });
   await refundCall(store, undefined);
   assert.equal([...store.items.values()].length, 1);
+});
+
+test('every connection is listed, past a hundred', async () => {
+  const store = memoryStore();
+  for (let index = 0; index < 150; index += 1) {
+    await store.put({ pk: 'acct#a', sk: `conn#${String(index).padStart(3, '0')}`, connection: String(index) });
+  }
+  assert.equal((await listConnections(store, 'a')).length, 150);
+});
+
+test('a metadata document is read only up to its limit, and the rest is never pulled', async () => {
+  let pulls = 0;
+  const endless = new ReadableStream({
+    pull(controller) {
+      pulls += 1;
+      controller.enqueue(new Uint8Array(4096).fill(32));
+    }
+  });
+  const url = 'https://big.example.com/client.json';
+  await assert.rejects(
+    resolveClient(memoryStore(), url, { fetchImpl: async () => new Response(endless) }),
+    (error) => error instanceof ClientError && /too large/.test(error.message)
+  );
+  assert.ok(pulls <= 8, `pulled ${pulls} chunks`);
+  const declared = new Response('{}', { headers: { 'content-length': String(10 * 1024 * 1024) } });
+  await assert.rejects(resolveClient(memoryStore(), url, { fetchImpl: async () => declared }), /too large/);
 });
