@@ -129,7 +129,8 @@ const resizerAllows = (value) => {
  * a fetch), 'unavailable' (every fetch failed at the network or the host's
  * end), or 'tool_error' (what was fetched could not be shown).
  */
-export async function fetchPhotos(urls, { fetchImpl = fetch } = {}) {
+export async function fetchPhotos(urls, { fetchImpl = fetch, deadline = Infinity } = {}) {
+  const within = (capMs) => Math.max(0, Math.min(capMs, deadline - Date.now()));
   const list = (Array.isArray(urls) ? urls : []).map((value) => String(value ?? '').trim()).filter(Boolean);
   const photos = [];
   const refused = [];
@@ -149,14 +150,18 @@ export async function fetchPhotos(urls, { fetchImpl = fetch } = {}) {
       refuse(raw.slice(0, 300), refusal(raw), 'argument');
       continue;
     }
+    if (within(10_000) < 1000) {
+      refuse(url, 'out of time for this call; ask for it again', 'outage');
+      continue;
+    }
     try {
-      let image = await fetchImage(url, { fetchImpl, timeoutMs: 10_000 });
+      let image = await fetchImage(url, { fetchImpl, timeoutMs: within(10_000) });
       const fits = (candidate) => candidate.buffer && candidate.buffer.length <= Math.min(MAX_IMAGE_BYTES, budget);
       if (image.large || (image.buffer && !fits(image))) {
         // One more try at viewing size, through micro.blog's resizer.
         image = await fetchImage(`https://micro.blog/photos/1024/${url}`, {
           fetchImpl,
-          timeoutMs: 15_000,
+          timeoutMs: within(15_000),
           allow: resizerAllows
         });
         if (!image.buffer || !fits(image)) {

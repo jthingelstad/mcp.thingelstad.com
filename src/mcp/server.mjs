@@ -9,7 +9,15 @@
 // Every request needs a bearer token this server issued for this resource.
 // tools/call and resources/read spend the reader's quota; a call that never
 // ran (refused arguments, the Librarian unreachable) is given back.
-import { ISSUER, PACKAGE_VERSION, RESOURCE, RESULT_MAX_CHARS, SERVER_NAME, SERVER_TITLE } from '../config.mjs';
+import {
+  ISSUER,
+  PACKAGE_VERSION,
+  RESOURCE,
+  RESULT_MAX_CHARS,
+  SERVER_NAME,
+  SERVER_TITLE,
+  UPSTREAM_BUDGET_MS
+} from '../config.mjs';
 import { json, jsonBody } from '../http.mjs';
 import { log, errorName } from '../log.mjs';
 import { LibrarianUnavailable } from '../librarian.mjs';
@@ -127,14 +135,18 @@ function makeSession(deps, request, token, account, protocol) {
     client: String(token.connectionRecord.client_name || token.client_id || '').slice(0, 120),
     entitlements: account.entitlements || []
   };
+  // One budget for every upstream wait in this request: a resource read's
+  // continuations and view_photo's fetches share it.
+  const deadline = Date.now() + UPSTREAM_BUDGET_MS;
   let listing = null;
-  const tools = async () => (listing ||= await deps.librarian.list());
+  const tools = async () => (listing ||= await deps.librarian.list({ deadline }));
   const version = async () => `${PACKAGE_VERSION}+tools.${String((await tools()).fingerprint || '').slice(0, 8)}`;
   const runTool = async (name, args) => {
     const reply = await deps.librarian.call(name, args, {
       caller,
       maxChars: RESULT_MAX_CHARS,
-      serverVersion: await version()
+      serverVersion: await version(),
+      deadline
     });
     if (reply.unknown) throw new ResourceNotFound(reply.unknown);
     return reply;
@@ -207,7 +219,10 @@ function makeSession(deps, request, token, account, protocol) {
     const listed = await tools();
     if (name === VIEW_PHOTO_DECLARATION.name) {
       return metered(id, 'tool', name, args, async () => {
-        const { photos, refused, failure } = await fetchPhotos(args.image_urls, { fetchImpl: deps.fetchImpl });
+        const { photos, refused, failure } = await fetchPhotos(args.image_urls, {
+          fetchImpl: deps.fetchImpl,
+          deadline
+        });
         const summary = {
           shown: photos.map(({ url, bytes, mimeType }) => ({ url, bytes, mime_type: mimeType })),
           refused,

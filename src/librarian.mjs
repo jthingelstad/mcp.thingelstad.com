@@ -9,6 +9,14 @@ import { defaultProvider } from '@aws-sdk/credential-provider-node';
 
 export class LibrarianUnavailable extends Error {}
 
+// The time left before deadline (an epoch ms), capped at capMs; throws when
+// too little is left to be worth asking.
+function timeLeft(deadline, capMs) {
+  const left = Math.min(capMs, (deadline ?? Infinity) - Date.now());
+  if (left < 1000) throw new LibrarianUnavailable('out_of_time');
+  return left;
+}
+
 export function makeLibrarian({
   endpoint = process.env.MCP_LIBRARIAN_ENDPOINT,
   region = process.env.AWS_REGION || 'us-east-1',
@@ -56,10 +64,10 @@ export function makeLibrarian({
 
   return {
     /** The declared tools, kept five minutes; a stale copy beats none. */
-    async list() {
+    async list({ deadline } = {}) {
       if (listed && Date.now() - listedAt < listTtlMs) return listed;
       try {
-        const { status, reply } = await post({ action: 'list' }, 10_000);
+        const { status, reply } = await post({ action: 'list' }, timeLeft(deadline, 10_000));
         if (status !== 200 || !Array.isArray(reply.tools)) throw new LibrarianUnavailable(`status_${status}`);
         listed = reply;
         listedAt = Date.now();
@@ -72,7 +80,7 @@ export function makeLibrarian({
      * One tool call. Resolves { outcome, is_error, truncated, text, structured }
      * or { unknown: message } for a name the Librarian does not serve.
      */
-    async call(name, args, { caller, maxChars, serverVersion }) {
+    async call(name, args, { caller, maxChars, serverVersion, deadline }) {
       const { status, reply } = await post(
         {
           action: 'call',
@@ -81,7 +89,7 @@ export function makeLibrarian({
           caller,
           render: { max_chars: maxChars, server_version: serverVersion }
         },
-        55_000
+        timeLeft(deadline, 55_000)
       );
       if (status === 404 && reply?.error?.code === 'unknown_tool') return { unknown: reply.error.message };
       // A 400 is this server's bug (a request tools/v1 refuses), not an outage:
