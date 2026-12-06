@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { connect, makeClient, makeDeps, rpc } from './support/harness.mjs';
+import { parseResourceUri, readResource } from '../src/mcp/resources.mjs';
 
 const MODERN = '2026-07-28';
 const META = 'io.modelcontextprotocol/';
@@ -284,4 +285,19 @@ test('view_photo refuses hosts outside the archive', async () => {
     params: { name: 'view_photo', arguments: { image_urls: ['https://evil.example/a.jpg'] } }
   });
   assert.equal(reply.json.result.isError, true);
+});
+
+test('a source whose continuation fails keeps the cut notice and the offset to read on from', async () => {
+  const pages = {
+    0: { source: { id: 'wt-9', subject: 'Long', body: 'first half ' }, truncated: { next_offset: 100, clipped: [] } },
+    100: { source: { id: 'wt-9', subject: 'Long', body: 'second part ' }, truncated: { next_offset: 200, clipped: [] } }
+  };
+  const call = async (_name, args) => {
+    const payload = pages[args.offset || 0];
+    if (!payload) return { outcome: 'tool_error', is_error: true, text: '{"error":"offset out of range"}' };
+    return { outcome: 'ok', is_error: false, text: JSON.stringify(payload), structured: payload };
+  };
+  const read = await readResource(parseResourceUri('thingelstad://wt/9'), call);
+  assert.match(read.text, /first half second part/);
+  assert.match(read.text, /Cut to fit\. get_source with id wt-9 and offset 200 reads the rest\./);
 });
