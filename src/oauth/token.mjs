@@ -26,6 +26,7 @@ import {
 } from '../records.mjs';
 import { ConditionFailed } from '../store.mjs';
 import { acceptableResource } from './metadata.mjs';
+import { ClientError, resolveClient } from './clients.mjs';
 
 const VERIFIER = /^[A-Za-z0-9._~-]{43,128}$/;
 
@@ -51,13 +52,19 @@ async function exchangeCode(deps, form) {
   if (!pkceMatches(form.get('code_verifier'), record.code_challenge)) {
     return tokenError('invalid_grant', 'The PKCE code_verifier does not match.');
   }
-  const client = await deps.store.get(`client#${sha256(record.client_id)}`, 'meta');
+  // The client must still exist: an app deleted on the account page between
+  // consent and this exchange gets nothing. A metadata document whose cached
+  // copy has lapsed is fetched again.
+  let client;
+  try {
+    client = await resolveClient(deps.store, record.client_id, { fetchImpl: deps.fetchImpl });
+  } catch (error) {
+    if (!(error instanceof ClientError)) throw error;
+    return tokenError('invalid_grant', 'The client is no longer registered.');
+  }
   const account = await getAccount(deps.store, record.account);
   if (!account) return tokenError('invalid_grant', 'The account is gone.');
-  const connection = await createConnection(deps.store, {
-    account: record.account,
-    client: client || { client_id: record.client_id, client_name: 'An MCP client', kind: 'unknown' }
-  });
+  const connection = await createConnection(deps.store, { account: record.account, client });
   log('info', 'connection_created', { client_kind: connection.client_kind });
   return json(
     200,

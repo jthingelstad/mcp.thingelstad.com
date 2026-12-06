@@ -175,7 +175,7 @@ function makeSession(deps, request, token, account, protocol) {
       outcome = error instanceof LibrarianUnavailable ? 'unavailable' : 'failed';
       throw error;
     } finally {
-      if (refund) await refundCall(deps.store, account.account, account.entitlements).catch(() => {});
+      if (refund) await refundCall(deps.store, spent).catch(() => {});
       await recordCall(deps.store, {
         account: account.account,
         requestId: request.requestId,
