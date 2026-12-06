@@ -236,8 +236,69 @@ const fold = (value) =>
     .toLowerCase();
 const awardLabel = (name) => String(name).replace(/\s*\(\d{4}\)$/, '');
 
+// escape trims what it writes (lib/open-data.js, since 2026-12-06, after the
+// theme "Middle East " came through with a trailing space), and this server
+// trims again on reading, so a stray space in the file never splits a value,
+// shows in a row or a list of known values, or counts twice in escape_stats.
+// Structured strings are trimmed; free text loses trailing whitespace only,
+// since leading spaces can be Markdown.
+const clean = (value) => (typeof value === 'string' ? value.trim() : value);
+const prose = (value) => (typeof value === 'string' ? value.trimEnd() : value);
+const each = (items, tidy) => (Array.isArray(items) ? items.map(tidy) : items);
+const isObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+const tidyLink = (item) => (isObject(item) ? { ...item, name: clean(item.name), url: clean(item.url) } : clean(item));
+
+export function tidyRoom(room) {
+  if (!isObject(room)) return room;
+  const location = room.location;
+  return {
+    ...room,
+    url: clean(room.url),
+    game: clean(room.game),
+    date: clean(room.date),
+    status: clean(room.status),
+    company: clean(room.company),
+    location: isObject(location)
+      ? {
+          ...location,
+          name: clean(location.name),
+          city: clean(location.city),
+          region: clean(location.region),
+          country: clean(location.country)
+        }
+      : location,
+    players: each(room.players, clean),
+    themes: each(room.themes, clean),
+    trips: each(room.trips, tidyLink),
+    lists: each(room.lists, tidyLink),
+    awards: each(room.awards, (award) =>
+      isObject(award)
+        ? { ...award, name: clean(award.name), organization: clean(award.organization), url: clean(award.url) }
+        : clean(award)
+    ),
+    official_url: clean(room.official_url),
+    blog_url: clean(room.blog_url),
+    morty_url: clean(room.morty_url),
+    notes: prose(room.notes),
+    commentary: prose(room.commentary),
+    reviews: each(room.reviews, (review) =>
+      isObject(review)
+        ? {
+            ...review,
+            player: clean(review.player),
+            gameplay: clean(review.gameplay),
+            atmosphere: clean(review.atmosphere),
+            experience: clean(review.experience),
+            comments: prose(review.comments)
+          }
+        : review
+    )
+  };
+}
+
 function indexFile(file) {
   const rooms = file.rooms
+    .map(tidyRoom)
     .filter((room) => room && typeof room.date === 'string' && room.status !== 'Scheduled')
     .map((room) => ({ ...room, id: roomIdFromUrl(room.url) }))
     .filter((room) => room.id);
@@ -373,12 +434,15 @@ export function readArguments(name, raw) {
       problems.push(`unknown argument "${key}"`);
       continue;
     }
-    const read = Array.isArray(value)
+    // A text value is trimmed before it is checked, so "Escaped " meets the
+    // status enum and "Middle East " matches the theme.
+    const coerced = Array.isArray(value)
       ? value.map((item) => coerce(item, property.items || {}))
       : coerce(value, property);
-    if ((schema.required || []).includes(key) && typeof read === 'string' && !read.trim()) continue;
+    const read = typeof coerced === 'string' ? coerced.trim() : coerced;
+    if ((schema.required || []).includes(key) && typeof read === 'string' && !read) continue;
     checkValue(key, read, property, problems);
-    args[key] = typeof read === 'string' ? read.trim() : read;
+    args[key] = read;
   }
   for (const key of schema.required || []) {
     if (args[key] === undefined && !problems.some((problem) => problem.startsWith(`${key} `))) {

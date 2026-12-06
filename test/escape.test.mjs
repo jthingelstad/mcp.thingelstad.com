@@ -31,7 +31,7 @@ function escapeFetch(body = PINNED, status = 200) {
 }
 
 async function run(name, args, fetchImpl = escapeFetch()) {
-  const result = await runEscapeTool(name, args, { fetchImpl, serverVersion: '1.1.0+tools.test' });
+  const result = await runEscapeTool(name, args, { fetchImpl, serverVersion: '1.2.0+tools.test' });
   return { ...result, payload: JSON.parse(result.text) };
 }
 
@@ -266,6 +266,49 @@ test('a filter that names nothing says what the values are', async () => {
   assert.match(stats.payload.note, /No room has country "Atlantis"/);
 });
 
+test('stray spaces in the file or the arguments never split a value', async () => {
+  // escape trims what it writes; this server trims again on reading, in case.
+  const file = structuredClone(FILE);
+  const [first, second] = file.rooms;
+  first.themes = ['Middle East ', ...first.themes.filter((theme) => !theme.startsWith('Middle East'))];
+  second.themes = [' Middle East', ...second.themes.filter((theme) => !theme.startsWith('Middle East'))];
+  for (const room of file.rooms.slice(2)) room.themes = room.themes.filter((theme) => !theme.startsWith('Middle East'));
+  first.players = first.players.map((player) => `${player} `);
+  first.notes = 'A note with a trailing newline.\n';
+  first.commentary = '  Leading spaces stay; the trailing ones go.  ';
+  const fetchImpl = escapeFetch(JSON.stringify(file));
+
+  for (const theme of ['Middle East', 'Middle East ', ' middle east']) {
+    const { payload } = await run('escape_rooms', { theme }, fetchImpl);
+    assert.equal(payload.total_count, 2, `theme ${JSON.stringify(theme)}`);
+    assert.ok(payload.results.every((room) => room.themes.includes('Middle East')));
+    assert.equal(payload.applied.theme, theme.trim(), 'the filter is read trimmed');
+  }
+  const { payload: row } = await run('escape_rooms', { theme: 'Middle East', limit: 1 }, fetchImpl);
+  assert.deepEqual(row.results[0].players, FILE.rooms[0].players, 'players are trimmed');
+
+  const { payload: stats } = await run('escape_stats', {}, fetchImpl);
+  const middleEast = stats.themes.by_rooms.filter((entry) => entry.theme.includes('Middle East'));
+  assert.deepEqual(middleEast, [{ ...middleEast[0], theme: 'Middle East', rooms: 2 }], 'one theme, counted twice');
+
+  const { payload: none } = await run('escape_rooms', { theme: 'Atlantis' }, fetchImpl);
+  assert.equal(none.note.match(/Middle East/g).length, 1, 'the known values list it once');
+  assert.doesNotMatch(none.note, /Middle East /);
+
+  const { payload: room } = await run(
+    'escape_room',
+    { id: ` escape-${first.url.split('/room/')[1].replace(/\/$/, '')} ` },
+    fetchImpl
+  );
+  assert.equal(room.room.notes, 'A note with a trailing newline.');
+  assert.equal(room.room.commentary, '  Leading spaces stay; the trailing ones go.');
+
+  assert.deepEqual(readArguments('escape_rooms', { status: 'Escaped ' }), {
+    args: { status: 'Escaped' },
+    problems: []
+  });
+});
+
 test('escape_room reads one room whole by its id or page address, and points to the blog post', async () => {
   const withPost = FILE.rooms.find((room) => room.blog_url?.startsWith('https://www.thingelstad.com/'));
   const id = `escape-${withPost.url.split('/room/')[1].replace(/\/$/, '')}`;
@@ -406,7 +449,7 @@ test('a call is charged, refused arguments and outages are refunded, and a missi
   const stats = await call(1, 'escape_stats', { player: 'Jamie' });
   assert.equal(stats.isError, false);
   assert.equal(stats.structuredContent.applied.player, 'Jamie');
-  assert.match(stats.structuredContent.server_version, /^1\.1\.0\+tools\.abcdef01$/);
+  assert.match(stats.structuredContent.server_version, /^1\.2\.0\+tools\.abcdef01$/);
   assert.deepEqual(counters(deps), [1, 1]);
   const bad = await call(2, 'escape_rooms', { year: 'soon' });
   assert.equal(bad.isError, true);
@@ -437,7 +480,7 @@ test('the escape tools answer while the Librarian is down', async () => {
     params: { name: 'escape_rooms', arguments: { limit: 1 } }
   });
   assert.equal(reply.json.result.isError, false);
-  assert.match(reply.json.result.structuredContent.server_version, /^1\.1\.0$/);
+  assert.match(reply.json.result.structuredContent.server_version, /^1\.2\.0$/);
 
   // A client that connects in the outage still finds them; the Librarian's
   // tools and view_photo, which need it, come back with it.
