@@ -449,7 +449,7 @@ test('a call is charged, refused arguments and outages are refunded, and a missi
   const stats = await call(1, 'escape_stats', { player: 'Jamie' });
   assert.equal(stats.isError, false);
   assert.equal(stats.structuredContent.applied.player, 'Jamie');
-  assert.match(stats.structuredContent.server_version, /^1\.2\.0\+tools\.abcdef01$/);
+  assert.match(stats.structuredContent.server_version, /^1\.2\.1\+tools\.abcdef01$/);
   assert.deepEqual(counters(deps), [1, 1]);
   const bad = await call(2, 'escape_rooms', { year: 'soon' });
   assert.equal(bad.isError, true);
@@ -480,7 +480,7 @@ test('the escape tools answer while the Librarian is down', async () => {
     params: { name: 'escape_rooms', arguments: { limit: 1 } }
   });
   assert.equal(reply.json.result.isError, false);
-  assert.match(reply.json.result.structuredContent.server_version, /^1\.2\.0$/);
+  assert.match(reply.json.result.structuredContent.server_version, /^1\.2\.1$/);
 
   // A client that connects in the outage still finds them; the Librarian's
   // tools and view_photo, which need it, come back with it.
