@@ -104,6 +104,15 @@ Resources:
       LogGroupName: !Sub "/aws/lambda-web/${AWS::StackName}-web"
       RetentionInDays: 30
 
+  # A web function writes its logs to the ".local" group in the Region first,
+  # and Lambda copies them into WebLogs from there. Without this group (and the
+  # role's grant on it) nothing reached WebLogs from 2026-12-06 to 1.2.0.
+  WebLocalLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda-web/${AWS::StackName}-web.local"
+      RetentionInDays: 30
+
   WebRole:
     Type: AWS::IAM::Role
     Metadata:
@@ -153,7 +162,9 @@ Resources:
                 Resource: !Ref RuntimeSecret
               - Effect: Allow
                 Action: [logs:CreateLogStream, logs:PutLogEvents]
-                Resource: !GetAtt WebLogs.Arn
+                Resource:
+                  - !GetAtt WebLogs.Arn
+                  - !GetAtt WebLocalLogs.Arn
 
   # The function's resource policy (CloudFront may invoke the live endpoint)
   # is written by tools/deploy.mjs: AWS::Lambda::ResourcePolicy refuses
@@ -178,8 +189,9 @@ Resources:
         RuntimeConfig: { Runtime: nodejs24.x }
       ServiceConfig:
         ExecutionRoleArn: !GetAtt WebRole.Arn
-        # Under CloudFront's 30-second origin wait.
-        TimeoutSeconds: 28
+        # Under CloudFront's 60-second origin wait (OriginReadTimeout below).
+        # A Librarian tool on a cold instance can take over 22 seconds.
+        TimeoutSeconds: 58
         # Every request waits on I/O (DynamoDB, the Librarian, SES).
         MaxConcurrencyPerEnvironment: 16
         EnvironmentVariables:
@@ -373,7 +385,9 @@ Resources:
             CustomOriginConfig:
               OriginProtocolPolicy: https-only
               OriginSSLProtocols: [TLSv1.2]
-              OriginReadTimeout: 30
+              # The most CloudFront allows without a quota increase; the web
+              # function's TimeoutSeconds sits just under it.
+              OriginReadTimeout: 60
               OriginKeepaliveTimeout: 5
         DefaultCacheBehavior:
           TargetOriginId: web

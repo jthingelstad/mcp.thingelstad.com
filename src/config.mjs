@@ -29,8 +29,11 @@ export const HOURLY_LIMIT = Number(process.env.MCP_HOURLY_LIMIT || 300);
 export const RESULT_MAX_CHARS = 48000;
 // Everything one MCP request waits on upstream (the Librarian, photo hosts)
 // shares this budget, so the request can still answer, record the call and
-// refund it before the web function's 28 seconds (infra/mcp.yaml) run out.
-export const UPSTREAM_BUDGET_MS = 22_000;
+// refund it before the web function's 58 seconds (infra/mcp.yaml) run out.
+// 22 seconds was too short: on 2026-12-06 a find_evidence call reached a
+// Librarian instance still loading its corpora from S3, which answered in 22.7
+// seconds, after this server had given up and refunded.
+export const UPSTREAM_BUDGET_MS = 50_000;
 export const AUDIT_DAYS = 45;
 
 export const OWNER_EMAILS = (process.env.MCP_OWNER_EMAILS || 'jamie@thingelstad.com')

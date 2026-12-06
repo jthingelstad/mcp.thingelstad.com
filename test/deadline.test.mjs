@@ -4,6 +4,8 @@ import { LibrarianRejected, LibrarianUnavailable, makeLibrarian } from '../src/l
 import { fetchPhotos } from '../src/mcp/photos.mjs';
 import { FLOW_COOKIE, startFlow } from '../src/signin.mjs';
 import { memoryStore } from '../src/store.mjs';
+import { UPSTREAM_BUDGET_MS } from '../src/config.mjs';
+import { readFileSync } from 'node:fs';
 
 const credentials = async () => ({ accessKeyId: 'AKIDEXAMPLE', secretAccessKey: 'secret' });
 const call = { caller: { account: 'a' }, maxChars: 48000, serverVersion: 'test' };
@@ -88,4 +90,15 @@ test('a 400 from tools/v1 is a rejection, not an outage', async () => {
   );
   const failing = makeLibrarian({ endpoint: 'https://librarian.example', credentials, fetchImpl: answer(502, {}) });
   await assert.rejects(failing.call('search_archive', {}, call), (error) => error instanceof LibrarianUnavailable);
+});
+
+test('the upstream budget fits inside the web function, and the function inside CloudFront', () => {
+  const template = readFileSync(new URL('../infra/mcp.yaml', import.meta.url), 'utf8');
+  const timeout = Number(template.match(/^\s+TimeoutSeconds: (\d+)$/m)[1]);
+  const originRead = Number(template.match(/^\s+OriginReadTimeout: (\d+)$/m)[1]);
+  // 2026-12-06: a Librarian instance loading its corpora answered in 22.7 s.
+  assert.ok(UPSTREAM_BUDGET_MS >= 45_000, 'room for a cold Librarian instance');
+  assert.ok(UPSTREAM_BUDGET_MS + 5_000 <= timeout * 1000, 'time left to answer, record and refund');
+  assert.ok(timeout < originRead, 'the function answers before CloudFront stops waiting');
+  assert.ok(originRead <= 60, 'CloudFront allows 60 seconds without a quota increase');
 });

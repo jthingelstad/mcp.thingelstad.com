@@ -151,6 +151,17 @@ run time. Follow the Secret Safety rules in `../../AGENTS.md`.
   response headers policies (2026-12-06), so every security header (CSP, no
   framing, HSTS, nosniff, referrer) is the server's own, set on every response
   (`SECURITY_HEADERS` in `src/http.mjs`, at the HTTP boundary, errors and 413s included), never another CloudFront policy.
+- Time: one request may wait 50 seconds upstream (`UPSTREAM_BUDGET_MS`), the
+  web function stops at 58 and CloudFront waits 60, the most it allows without
+  a quota increase. `test/deadline.test.mjs` holds the three in that order. The
+  budget was 22 seconds until 1.2.0, and a Librarian instance still loading its
+  corpora from S3 answered one `find_evidence` in 22.7 (2026-12-06). A timed-out
+  call is refunded and never retried here: the Librarian may have done the
+  work.
+- Logs: a web function writes to `/aws/lambda-web/mcp-thingelstad-com-web.local`
+  in the Region, and Lambda copies that into `/aws/lambda-web/mcp-thingelstad-com-web`.
+  Both groups are in the stack and the role may write to both; without the
+  `.local` one (until 1.2.0) nothing was logged.
 - The `mcp` CNAME lives in projects-sysadmin's
   `config/dns-thingelstad-com-stack.yaml`, never in the console.
 - No CloudWatch alarms (`../../AGENTS.md`). `/health?probe=librarian` is the

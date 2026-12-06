@@ -215,7 +215,7 @@ async function deleteApp(store, account, clientId) {
 }
 
 // Time a deletion may spend on the call record before it answers, under the
-// web function's 28 seconds (infra/mcp.yaml).
+// web function's 58 seconds (infra/mcp.yaml).
 const CALL_PURGE_MS = 15_000;
 
 /**
