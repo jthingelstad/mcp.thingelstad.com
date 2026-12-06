@@ -82,7 +82,15 @@ test('a legacy client: initialize, tools/list, tools/call', async () => {
 
   const list = await rpc(client, token, { id: 3, method: 'tools/list' }, { 'mcp-protocol-version': '2025-06-18' });
   const names = list.json.result.tools.map((tool) => tool.name);
-  assert.deepEqual(names, ['search_archive', 'get_source', 'fetch_page', 'view_photo']);
+  assert.deepEqual(names, [
+    'search_archive',
+    'get_source',
+    'fetch_page',
+    'view_photo',
+    'escape_rooms',
+    'escape_room',
+    'escape_stats'
+  ]);
   for (const tool of list.json.result.tools) {
     assert.equal(tool.annotations.readOnlyHint, true, tool.name);
   }

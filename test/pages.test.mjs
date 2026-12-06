@@ -32,6 +32,20 @@ test('the tools page lists the live tools, and is not cached when the Librarian 
   const reply = await down.request('GET', '/tools/');
   assert.equal(reply.status, 200);
   assert.doesNotMatch(reply.headers['cache-control'] || '', /public/);
+  // Escaping Things is this server's own: listed even while the Librarian is down.
+  for (const name of ['escape_rooms', 'escape_room', 'escape_stats']) assert.match(reply.text, new RegExp(name));
+});
+
+test('the home page, the tools page and llms.txt name Escaping Things', async () => {
+  const client = makeClient(makeDeps());
+  const home = await client.request('GET', '/');
+  assert.match(home.text, /href="https:\/\/escape\.thingelstad\.com\/\?ref=mcp-about">Escaping Things<\/a>/);
+  const tools = await client.request('GET', '/tools/');
+  assert.match(tools.text, /<h2>Escaping Things<\/h2>/);
+  assert.match(tools.text, /escape\.thingelstad\.com\/rooms\.json/);
+  const llms = await client.request('GET', '/llms.txt');
+  assert.match(llms.text, /escape_rooms, escape_room and escape_stats/);
+  assert.match(llms.text, /- \[Escaping Things\]\(https:\/\/escape\.thingelstad\.com\/\): /);
 });
 
 test('discovery documents name this server', async () => {

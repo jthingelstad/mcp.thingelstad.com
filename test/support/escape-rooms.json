@@ -1,0 +1,6448 @@
+{
+  "version": 1,
+  "title": "Escaping Things",
+  "description": "Every escape room the Escaping Things team has played, newest first.",
+  "home_page_url": "https://escape.thingelstad.com/",
+  "url": "https://escape.thingelstad.com/rooms.json",
+  "license": "CC BY-SA 4.0",
+  "updated": "2026-11-30T21:58:30.000Z",
+  "first_room_date": "2016-07-11",
+  "latest_room_date": "2026-11-29",
+  "notes": [
+    "time_left_minutes is the time on the clock when the team finished; a negative number means the team ran over.",
+    "commentary, notes and review comments are Markdown as written.",
+    "Room photos are on each room page, not in this file."
+  ],
+  "counts": {
+    "rooms": 115,
+    "escaped": 83,
+    "completed": 14,
+    "try_again": 18,
+    "countries": 11,
+    "companies": 64,
+    "players": 39
+  },
+  "rooms": [
+    {
+      "number": 115,
+      "url": "https://escape.thingelstad.com/room/2026-11-29/arcane-library/",
+      "game": "Arcane Library",
+      "date": "2026-11-29",
+      "status": "Escaped",
+      "time_left_minutes": 12,
+      "company": "The Lodge of Lazarus Crowe",
+      "location": {
+        "name": "The Lodge of Lazarus Crowe (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.935735,
+        "lng": -93.114455
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://lazaruslodge.com/",
+      "blog_url": null,
+      "morty_url": null,
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 114,
+      "url": "https://escape.thingelstad.com/room/2026-11-22/cursed-carnival/",
+      "game": "Cursed Carnival",
+      "date": "2026-11-22",
+      "status": "Escaped",
+      "time_left_minutes": 13.916666666666666,
+      "company": "Lock & Key Escape Rooms",
+      "location": {
+        "name": "Lock & Key Escape Rooms (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.881233,
+        "lng": -93.324289
+      },
+      "players": [
+        "Tyler",
+        "Jamie",
+        "Tammy"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://lockandkeyescape.com/",
+      "blog_url": null,
+      "morty_url": null,
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 113,
+      "url": "https://escape.thingelstad.com/room/2026-08-18/zone-51/",
+      "game": "Zone 51",
+      "date": "2026-08-18",
+      "status": "Escaped",
+      "time_left_minutes": 120,
+      "company": "Live Cinema",
+      "location": {
+        "name": "Live Cinema (Paris)",
+        "city": "Paris",
+        "region": null,
+        "country": "France",
+        "lat": 48.8683282,
+        "lng": 2.352271
+      },
+      "players": [
+        "Tammy",
+        "Mazie",
+        "Nora",
+        "Angie"
+      ],
+      "trips": [
+        {
+          "name": "Porto and Paris",
+          "url": "https://escape.thingelstad.com/trip/porto-and-paris/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "Golden Lock Awards: Winners (2026)",
+          "organization": "Golden Lock Awards",
+          "year": 2026,
+          "url": null
+        }
+      ],
+      "themes": [],
+      "official_url": "https://livecinema.fr/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/66628",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 112,
+      "url": "https://escape.thingelstad.com/room/2026-08-14/gotham/",
+      "game": "Gotham",
+      "date": "2026-08-14",
+      "status": "Escaped",
+      "time_left_minutes": 7.483333333333333,
+      "company": "Occultus Room Escape",
+      "location": {
+        "name": "Occultus Room Escape (Porto)",
+        "city": "Porto",
+        "region": null,
+        "country": "Portugal",
+        "lat": 41.1556,
+        "lng": -8.614633
+      },
+      "players": [
+        "Jamie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Porto and Paris",
+          "url": "https://escape.thingelstad.com/trip/porto-and-paris/"
+        }
+      ],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://occultusroomescape.pt",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/66160",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 111,
+      "url": "https://escape.thingelstad.com/room/2026-08-13/casa-da-moeda/",
+      "game": "Casa da Moeda",
+      "date": "2026-08-13",
+      "status": "Completed",
+      "time_left_minutes": -7.116666666666666,
+      "company": "Occultus Room Escape",
+      "location": {
+        "name": "Occultus Room Escape (Porto)",
+        "city": "Porto",
+        "region": null,
+        "country": "Portugal",
+        "lat": 41.1556,
+        "lng": -8.614633
+      },
+      "players": [
+        "Jamie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Porto and Paris",
+          "url": "https://escape.thingelstad.com/trip/porto-and-paris/"
+        }
+      ],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Heist"
+      ],
+      "official_url": "https://occultusroomescape.pt",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/30254",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 110,
+      "url": "https://escape.thingelstad.com/room/2026-08-13/the-taxidermist/",
+      "game": "The Taxidermist",
+      "date": "2026-08-13",
+      "status": "Completed",
+      "time_left_minutes": null,
+      "company": "Deep Inside Paris",
+      "location": {
+        "name": "Deep Inside Paris (Paris)",
+        "city": "Paris",
+        "region": null,
+        "country": "France",
+        "lat": 48.884487,
+        "lng": 2.369941
+      },
+      "players": [
+        "Tammy",
+        "Mazie",
+        "Angie",
+        "Nora"
+      ],
+      "trips": [
+        {
+          "name": "Porto and Paris",
+          "url": "https://escape.thingelstad.com/trip/porto-and-paris/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2025)",
+          "organization": "Golden Lock Awards",
+          "year": 2025,
+          "url": "https://roomescapeartist.com/2026/01/01/golden-lock-award-2025-complete-winner-list/"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://deepinsideparis.fr/en/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/54828",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 109,
+      "url": "https://escape.thingelstad.com/room/2026-08-12/stranger-mystery/",
+      "game": "Stranger Mystery",
+      "date": "2026-08-12",
+      "status": "Escaped",
+      "time_left_minutes": 2.283333333333333,
+      "company": "D3 Escape Rooms",
+      "location": {
+        "name": "D3 Escape Rooms (Porto - Republica)",
+        "city": "Porto - Republica",
+        "region": null,
+        "country": "Portugal",
+        "lat": 41.153512,
+        "lng": -8.612905
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Porto and Paris",
+          "url": "https://escape.thingelstad.com/trip/porto-and-paris/"
+        }
+      ],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Time Travel"
+      ],
+      "official_url": "https://www.d3escaperoom.com",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/44523",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 108,
+      "url": "https://escape.thingelstad.com/room/2026-08-10/cativeiro/",
+      "game": "Cativeiro",
+      "date": "2026-08-10",
+      "status": "Escaped",
+      "time_left_minutes": 2.55,
+      "company": "D3 Escape Rooms",
+      "location": {
+        "name": "D3 Escape Rooms (Porto  - Latino Coelho)",
+        "city": "Porto  - Latino Coelho",
+        "region": null,
+        "country": "Portugal",
+        "lat": 41.159856,
+        "lng": -8.602333
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Porto and Paris",
+          "url": "https://escape.thingelstad.com/trip/porto-and-paris/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "TERPECA: Nominee (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://www.d3escaperoom.com/cativeiro",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/44522",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 107,
+      "url": "https://escape.thingelstad.com/room/2026-08-08/alice/",
+      "game": "Alice",
+      "date": "2026-08-08",
+      "status": "Completed",
+      "time_left_minutes": 11.483333333333333,
+      "company": "Cubus",
+      "location": {
+        "name": "Cubus (Porto)",
+        "city": "Porto",
+        "region": "Portugal",
+        "country": "Portugal",
+        "lat": 41.151896,
+        "lng": -8.611876
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Porto and Paris",
+          "url": "https://escape.thingelstad.com/trip/porto-and-paris/"
+        }
+      ],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://cubusescaperoom.com",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/59337",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 106,
+      "url": "https://escape.thingelstad.com/room/2026-07-22/pharaohs-tomb/",
+      "game": "Pharaoh’s Tomb",
+      "date": "2026-07-22",
+      "status": "Escaped",
+      "time_left_minutes": 1.7333333333333334,
+      "company": "Lock & Key Escape Rooms",
+      "location": {
+        "name": "Lock & Key Escape Rooms (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.881233,
+        "lng": -93.324289
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://lockandkeyescape.com/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/62102",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 105,
+      "url": "https://escape.thingelstad.com/room/2026-07-07/the-storykeeper/",
+      "game": "The Storykeeper",
+      "date": "2026-07-07",
+      "status": "Escaped",
+      "time_left_minutes": 0.5,
+      "company": "Locurio",
+      "location": {
+        "name": "Locurio (Fremont)",
+        "city": "Fremont",
+        "region": "Washington",
+        "country": "United States",
+        "lat": 47.65042,
+        "lng": -122.350433
+      },
+      "players": [
+        "Tyler",
+        "Jamie"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "TERPECA: Finalist (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Finalist (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2024)",
+          "organization": "Golden Lock Awards",
+          "year": 2024,
+          "url": "https://roomescapeartist.com/2024/04/30/2024-golden-lock-awards/"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "TERPECA: Finalist (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "Morty: Best of Morty (2022)",
+          "organization": "Morty",
+          "year": 2022,
+          "url": "https://morty.app/blog/the-2022-morty-top-rooms"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2021)",
+          "organization": "TERPECA",
+          "year": 2021,
+          "url": "https://terpeca.com/2021/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2020)",
+          "organization": "TERPECA",
+          "year": 2020,
+          "url": "https://terpeca.com/2020/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2019)",
+          "organization": "TERPECA",
+          "year": 2019,
+          "url": "https://terpeca.com/2019/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2018)",
+          "organization": "TERPECA",
+          "year": 2018,
+          "url": "https://terpeca.com/2018/"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://www.locurio.com",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/1431",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 104,
+      "url": "https://escape.thingelstad.com/room/2026-05-10/the-vault/",
+      "game": "The Vault",
+      "date": "2026-05-10",
+      "status": "Escaped",
+      "time_left_minutes": 1.7333333333333334,
+      "company": "Puzzleworks",
+      "location": {
+        "name": "Puzzleworks (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.96485,
+        "lng": -93.183348
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Tyler",
+        "Mazie"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.puzzleworksmn.com/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/1566",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 103,
+      "url": "https://escape.thingelstad.com/room/2026-04-25/dragons-keep/",
+      "game": "Dragon's Keep",
+      "date": "2026-04-25",
+      "status": "Completed",
+      "time_left_minutes": -12.216666666666667,
+      "company": "Trapped Puzzle Rooms",
+      "location": {
+        "name": "Trapped Puzzle Rooms (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.953224,
+        "lng": -93.287803
+      },
+      "players": [
+        "Tammy",
+        "Tyler",
+        "Jamie"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Medieval",
+        "Dragon"
+      ],
+      "official_url": "https://www.trappedpuzzlerooms.com/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/3410",
+      "notes": null,
+      "commentary": "Started very strong and the wheels came off in the second half. ",
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 102,
+      "url": "https://escape.thingelstad.com/room/2026-04-03/dubrovnik-legends/",
+      "game": "Dubrovnik Legends",
+      "date": "2026-04-03",
+      "status": "Escaped",
+      "time_left_minutes": 0.03333333333333333,
+      "company": "Puzzle Punks",
+      "location": {
+        "name": "Puzzle Punks (Dubrovnik)",
+        "city": "Dubrovnik",
+        "region": null,
+        "country": "Croatia",
+        "lat": 42.655636,
+        "lng": 18.076712
+      },
+      "players": [
+        "Tammy",
+        "Mazie"
+      ],
+      "trips": [
+        {
+          "name": "M&M Croatia",
+          "url": "https://escape.thingelstad.com/rooms/?trip=mm-croatia"
+        }
+      ],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://puzzlepunks.com/hr/",
+      "blog_url": "https://mazie.thingelstad.com/2026/04/03/puzzle-punks-legends-of-dubrovnik.html",
+      "morty_url": "https://morty.app/attraction/11160",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 101,
+      "url": "https://escape.thingelstad.com/room/2026-03-27/londium/",
+      "game": "Londium",
+      "date": "2026-03-27",
+      "status": "Escaped",
+      "time_left_minutes": 2,
+      "company": "Londium",
+      "location": {
+        "name": "Londium (Barcelona)",
+        "city": "Barcelona",
+        "region": null,
+        "country": "Spain",
+        "lat": 41.495278,
+        "lng": 2.180616
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Tyler",
+        "Mazie"
+      ],
+      "trips": [
+        {
+          "name": "Escape in Europe",
+          "url": "https://escape.thingelstad.com/trip/escape-in-europe/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Top Rooms (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        }
+      ],
+      "themes": [
+        "Actors",
+        "Food"
+      ],
+      "official_url": "https://londiumescaperoom.com/escape-room/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/64482",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": 5,
+        "count": 4,
+        "best_things": 3
+      },
+      "reviews": [
+        {
+          "player": "Tammy",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "Amazing set design and flow!  Top room for sure…best set design I’ve experienced.  Puzzles were fun and straightforward..  \n",
+          "emojify": "🥳❤️👍😍🥰"
+        },
+        {
+          "player": "Tyler",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "My personal favorite room. The room is so linear and easy to follow and this is not a bad thing. All of the puzzles are intuitive and I never felt like there was a puzzle that we got stuck on. The set was super cool and had a couple of very unique touches. Over all everything worked and looked amazing and kept me invested the entire time 10/10.\n",
+          "emojify": null
+        },
+        {
+          "player": "Jamie",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": false,
+          "comments": "This room was amazing! This is easily my new favorite room I’ve ever done. The quality of the experience made me think of Disney. The game mechanics are so well done they don’t even seem to be there. The theme was fully present. The game flowed from thing to thing with complete ease. Truly a delightful and memorable experience that even hours after completing the room I’m still smiling about. My only sadness is that I cannot easily do the room again to take it all in. \n",
+          "emojify": "🎭🤩🇬🇧🎥🚂"
+        },
+        {
+          "player": "Mazie",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "LOVED this room!!!!!!! (If I can even call it a room because it felt more like entering a magical world). Genuinely felt like I was stepping into Disney world when we started this room. We went on rides at times, we slid down a slide, we were constantly running from this very terrifying villain (probably not meant to be terrifying), and the design and decoration of the room took it over the top. The decoration was my favorite part of the experience and made it so immersive. I wouldn’t have even needed any puzzles or storyline to enjoy my time in the room- I would’ve been happy just walking around and soaking in the atmosphere and details.\n",
+          "emojify": "🎹🎩🪄"
+        }
+      ]
+    },
+    {
+      "number": 100,
+      "url": "https://escape.thingelstad.com/room/2026-03-26/jurassic-escape-room/",
+      "game": "Jurassic Escape Room",
+      "date": "2026-03-26",
+      "status": "Escaped",
+      "time_left_minutes": 0,
+      "company": "Golden Pop",
+      "location": {
+        "name": "Golden Pop (Barcelona)",
+        "city": "Barcelona",
+        "region": null,
+        "country": "Spain",
+        "lat": 41.390835,
+        "lng": 2.175974
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Escape in Europe",
+          "url": "https://escape.thingelstad.com/trip/escape-in-europe/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Top Rooms (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        }
+      ],
+      "themes": [
+        "Dinosaur",
+        "Mud",
+        "Actors"
+      ],
+      "official_url": "https://goldenpop.es",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/48286",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": 4,
+        "count": 1,
+        "best_things": 0
+      },
+      "reviews": [
+        {
+          "player": "Tammy",
+          "rating": 4,
+          "gameplay": "Liked",
+          "atmosphere": "Liked",
+          "experience": "Liked",
+          "best_thing": false,
+          "comments": "This is a cool room, but I found it confusing.  The puzzles were interesting, but figuring out what to do next was difficult.  \n",
+          "emojify": null
+        }
+      ]
+    },
+    {
+      "number": 99,
+      "url": "https://escape.thingelstad.com/room/2026-03-25/the-brewery/",
+      "game": "The Brewery",
+      "date": "2026-03-25",
+      "status": "Escaped",
+      "time_left_minutes": 4.766666666666667,
+      "company": "Enigmik",
+      "location": {
+        "name": "Enigmik (Barcelona)",
+        "city": "Barcelona",
+        "region": null,
+        "country": "Spain",
+        "lat": 41.409802,
+        "lng": 2.179651
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Tyler",
+        "Mazie"
+      ],
+      "trips": [
+        {
+          "name": "Escape in Europe",
+          "url": "https://escape.thingelstad.com/trip/escape-in-europe/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "TERPECA: Finalist (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "TERPECA: Finalist (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2021)",
+          "organization": "TERPECA",
+          "year": 2021,
+          "url": "https://terpeca.com/2021/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2020)",
+          "organization": "TERPECA",
+          "year": 2020,
+          "url": "https://terpeca.com/2020/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2019)",
+          "organization": "TERPECA",
+          "year": 2019,
+          "url": "https://terpeca.com/2019/"
+        },
+        {
+          "name": "Escape Room Awards: Best Original Room (2020)",
+          "organization": "Escape Room Awards",
+          "year": 2020,
+          "url": "https://escaperoomawardsoficial.com/awards-2020-2/"
+        }
+      ],
+      "themes": [
+        "Beer",
+        "Device"
+      ],
+      "official_url": "https://www.enigmik.com/en/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/6656",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": 5,
+        "count": 3,
+        "best_things": 2
+      },
+      "reviews": [
+        {
+          "player": "Jamie",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": false,
+          "comments": null,
+          "emojify": "🍺⚖️💧🌾"
+        },
+        {
+          "player": "Mazie",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "Loved this room! As the brew master I can say that this room really gave me the opportunity to perfect my craft and produce some wonderful hops! We progressed through the three stages of beer production to craft a 5 point beer, and we even got to enjoy a bottle at the end!\n",
+          "emojify": "🌾🍺⚙️"
+        },
+        {
+          "player": "Tammy",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "Really fun room with very fun puzzles.  You get to make beer and it really feels like you are doing that.  \n",
+          "emojify": "🍻"
+        }
+      ]
+    },
+    {
+      "number": 98,
+      "url": "https://escape.thingelstad.com/room/2026-03-24/the-taxidermist/",
+      "game": "The Taxidermist",
+      "date": "2026-03-24",
+      "status": "Escaped",
+      "time_left_minutes": 0,
+      "company": "Deep Inside Paris",
+      "location": {
+        "name": "Deep Inside Paris (Paris)",
+        "city": "Paris",
+        "region": null,
+        "country": "France",
+        "lat": 48.884487,
+        "lng": 2.369941
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Escape in Europe",
+          "url": "https://escape.thingelstad.com/trip/escape-in-europe/"
+        }
+      ],
+      "lists": [
+        {
+          "name": "Jamie's Escape in Europe Favorites",
+          "url": "https://escape.thingelstad.com/list/1-jamies-escape-in-europe-favorites/"
+        },
+        {
+          "name": "Best of the Best",
+          "url": "https://escape.thingelstad.com/list/4-best-of-the-best/"
+        },
+        {
+          "name": "Jamie's All-Time Favorites",
+          "url": "https://escape.thingelstad.com/list/2-jamies-all-time-favorites/"
+        }
+      ],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2025)",
+          "organization": "Golden Lock Awards",
+          "year": 2025,
+          "url": "https://roomescapeartist.com/2026/01/01/golden-lock-award-2025-complete-winner-list/"
+        }
+      ],
+      "themes": [
+        "Prelude",
+        "Taxidermy",
+        "Actors",
+        "Strobes",
+        "Soundtrack",
+        "Merch",
+        "Food"
+      ],
+      "official_url": "https://deepinsideparis.fr/en/the-taxidermist/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/54828",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": 5,
+        "count": 2,
+        "best_things": 2
+      },
+      "reviews": [
+        {
+          "player": "Jamie",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "This is my new favorite room I've ever done. Everything about it was amazing. The experience when you show up and start is already completely immersive and in the story line. The rooms were perfectly executed. The music and lighting effects were exactly right. I love everything about it. Amazing!\n",
+          "emojify": "🎭🐊⚡️🔴"
+        },
+        {
+          "player": "Tammy",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "Amazing room…great story, great set, fun puzzles, fun interactions with characters and all around top experience.\n",
+          "emojify": null
+        }
+      ]
+    },
+    {
+      "number": 97,
+      "url": "https://escape.thingelstad.com/room/2026-03-23/galactic-mission/",
+      "game": "Galactic Mission",
+      "date": "2026-03-23",
+      "status": "Completed",
+      "time_left_minutes": -3,
+      "company": "Majestic Escape Game",
+      "location": {
+        "name": "Majestic Escape Game (Paris)",
+        "city": "Paris",
+        "region": null,
+        "country": "France",
+        "lat": 48.863811,
+        "lng": 2.34759
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Escape in Europe",
+          "url": "https://escape.thingelstad.com/trip/escape-in-europe/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Finalist (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Finalist (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        }
+      ],
+      "themes": [
+        "Space",
+        "Actors",
+        "Food"
+      ],
+      "official_url": "https://majestic-escapegame.paris/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/52056",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": 4,
+        "count": 2,
+        "best_things": 0
+      },
+      "reviews": [
+        {
+          "player": "Jamie",
+          "rating": 4,
+          "gameplay": "Liked",
+          "atmosphere": "Loved",
+          "experience": "Liked",
+          "best_thing": false,
+          "comments": "This room had a lot of new game mechanics that we hadn't experienced before or not much. There wasn't a single traditional lock in the room. The technology was very well done including an iPad like device that you carried in the game, several interactive displays, and even systems to procure and move things around in the room (trying to not spoil anything). The design of the room was very immersive. I did find the room challenging and hard to grasp at times. I found myself not getting as committed to the storyline and I think it might have been because of the challenge connecting to the puzzles.\n",
+          "emojify": "👽🚀🎰🍪"
+        },
+        {
+          "player": "Tammy",
+          "rating": 4,
+          "gameplay": "Liked",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": false,
+          "comments": "It was a fun and different room with impressive technology and set.  For some reason, I didn’t enjoy it as much as I’ve enjoyed other top tier rooms, but it’s a great room.\n",
+          "emojify": null
+        }
+      ]
+    },
+    {
+      "number": 96,
+      "url": "https://escape.thingelstad.com/room/2026-03-20/revolt-at-the-lock/",
+      "game": "Revolt At The Lock",
+      "date": "2026-03-20",
+      "status": "Escaped",
+      "time_left_minutes": 2.683333333333333,
+      "company": "Lock Academy",
+      "location": {
+        "name": "Lock Academy (Paris)",
+        "city": "Paris",
+        "region": null,
+        "country": "France",
+        "lat": 48.868273,
+        "lng": 2.353125
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Tyler",
+        "Mazie"
+      ],
+      "trips": [
+        {
+          "name": "Escape in Europe",
+          "url": "https://escape.thingelstad.com/trip/escape-in-europe/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Finalist (2019)",
+          "organization": "TERPECA",
+          "year": 2019,
+          "url": "https://terpeca.com/2019/"
+        },
+        {
+          "name": "TERPECA: Finalist (2020)",
+          "organization": "TERPECA",
+          "year": 2020,
+          "url": "https://terpeca.com/2020/"
+        },
+        {
+          "name": "TERPECA: Finalist (2021)",
+          "organization": "TERPECA",
+          "year": 2021,
+          "url": "https://terpeca.com/2021/"
+        },
+        {
+          "name": "TERPECA: Finalist (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Finalist (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "TERPECA: Finalist (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Nominee (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        }
+      ],
+      "themes": [
+        "Time Travel",
+        "Clones",
+        "School"
+      ],
+      "official_url": "https://lockacademy.com/en/mystery/escape-room-paris-revolt-at-lock-academy/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/25957",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": 3,
+        "count": 3,
+        "best_things": 0
+      },
+      "reviews": [
+        {
+          "player": "Jamie",
+          "rating": 3,
+          "gameplay": "Liked",
+          "atmosphere": "Liked",
+          "experience": "Liked",
+          "best_thing": false,
+          "comments": "Good escape room and story. We escaped and had fun solving the puzzles. My main critique though is the puzzles had too many repetitions. Either direct repetitions or similar puzzles from room to room. Our game master was funny and did a great job guiding us. \n",
+          "emojify": "🔁🔐🕵️‍♂️"
+        },
+        {
+          "player": "Tammy",
+          "rating": 3,
+          "gameplay": "Liked",
+          "atmosphere": "Liked",
+          "experience": "Loved",
+          "best_thing": false,
+          "comments": "This room was fine, but not outstanding in any way. The best parts of the room were interacting with our game master first on the phone, second as a delivery driver and third as the AI assistant.  This room is older and while it had some interesting puzzles, some elements were too repetitive.  \n",
+          "emojify": null
+        },
+        {
+          "player": "Mazie",
+          "rating": 3,
+          "gameplay": "Liked",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": false,
+          "comments": "Liked the overall gameplay and flow, but felt that it was lacking in terms of puzzles. It felt more like a creatively designed guided experience with a few puzzles thrown in. Don’t get me wrong though- it was impressively designed and a fun time!\n",
+          "emojify": "🧑‍🏫🤖😈"
+        }
+      ]
+    },
+    {
+      "number": 95,
+      "url": "https://escape.thingelstad.com/room/2026-03-19/zoltar-speaks/",
+      "game": "Zoltar Speaks",
+      "date": "2026-03-19",
+      "status": "Completed",
+      "time_left_minutes": -8,
+      "company": "The Escape Cafe",
+      "location": {
+        "name": "The Escape Cafe (Hilversum)",
+        "city": "Hilversum",
+        "region": null,
+        "country": "Netherlands",
+        "lat": 52.224663,
+        "lng": 5.17815
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Escape in Europe",
+          "url": "https://escape.thingelstad.com/trip/escape-in-europe/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Top Rooms (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2025)",
+          "organization": "Golden Lock Awards",
+          "year": 2025,
+          "url": "https://roomescapeartist.com/2026/01/01/golden-lock-award-2025-complete-winner-list/"
+        }
+      ],
+      "themes": [
+        "Time Travel",
+        "Storefront",
+        "Middle East ",
+        "Actors"
+      ],
+      "official_url": "https://escapecafehilversum.nl",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/51061",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": 4,
+        "count": 1,
+        "best_things": 0
+      },
+      "reviews": [
+        {
+          "player": "Jamie",
+          "rating": 4,
+          "gameplay": "Liked",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": false,
+          "comments": "Immersive experience with a lot of different rooms and missions. There were multiple times puzzles inside the room which was is not common. The space and atmosphere is so complete that it is very easy to get completely into the experience and the story. \n",
+          "emojify": "👳‍♂️⚖️"
+        }
+      ]
+    },
+    {
+      "number": 94,
+      "url": "https://escape.thingelstad.com/room/2026-03-19/the-alchemist/",
+      "game": "The Alchemist",
+      "date": "2026-03-19",
+      "status": "Escaped",
+      "time_left_minutes": 12.25,
+      "company": "Sherlocked",
+      "location": {
+        "name": "Sherlocked (Amsterdam)",
+        "city": "Amsterdam",
+        "region": null,
+        "country": "Netherlands",
+        "lat": 52.374599,
+        "lng": 4.895488
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Escape in Europe",
+          "url": "https://escape.thingelstad.com/trip/escape-in-europe/"
+        }
+      ],
+      "lists": [
+        {
+          "name": "Jamie's Escape in Europe Favorites",
+          "url": "https://escape.thingelstad.com/list/1-jamies-escape-in-europe-favorites/"
+        },
+        {
+          "name": "Jamie's All-Time Favorites",
+          "url": "https://escape.thingelstad.com/list/2-jamies-all-time-favorites/"
+        },
+        {
+          "name": "Best of the Best",
+          "url": "https://escape.thingelstad.com/list/4-best-of-the-best/"
+        }
+      ],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "Escape Room Awards: Best International (2023)",
+          "organization": "Escape Room Awards",
+          "year": 2023,
+          "url": "https://escaperoomawardsoficial.com/awards-2023/"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2024)",
+          "organization": "Golden Lock Awards",
+          "year": 2024,
+          "url": "https://roomescapeartist.com/2024/04/30/2024-golden-lock-awards/"
+        }
+      ],
+      "themes": [
+        "Keepsake",
+        "Prelude"
+      ],
+      "official_url": "https://www.sherlocked.nl/experiences/the-alchemist",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/37429",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 93,
+      "url": "https://escape.thingelstad.com/room/2026-03-18/botanist-manor/",
+      "game": "Botanist Manor",
+      "date": "2026-03-18",
+      "status": "Completed",
+      "time_left_minutes": -30,
+      "company": "Escape Rush",
+      "location": {
+        "name": "Escape Rush (Brussels)",
+        "city": "Brussels",
+        "region": null,
+        "country": "Belgium",
+        "lat": 50.819619,
+        "lng": 4.388889
+      },
+      "players": [
+        "Tammy",
+        "Jamie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Escape in Europe",
+          "url": "https://escape.thingelstad.com/trip/escape-in-europe/"
+        }
+      ],
+      "lists": [
+        {
+          "name": "Jamie's Escape in Europe Favorites",
+          "url": "https://escape.thingelstad.com/list/1-jamies-escape-in-europe-favorites/"
+        }
+      ],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2024)",
+          "organization": "Golden Lock Awards",
+          "year": 2024,
+          "url": "https://roomescapeartist.com/2024/04/30/2024-golden-lock-awards/"
+        }
+      ],
+      "themes": [
+        "Time Travel",
+        "Keepsake"
+      ],
+      "official_url": "https://escaperush.com/botanist-manor-escape-game-bruxelles",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/49265",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 92,
+      "url": "https://escape.thingelstad.com/room/2026-03-17/the-midnight-express/",
+      "game": "The Midnight Express",
+      "date": "2026-03-17",
+      "status": "Escaped",
+      "time_left_minutes": 1.25,
+      "company": "Escape World",
+      "location": {
+        "name": "Escape World (Utrecht)",
+        "city": "Utrecht",
+        "region": null,
+        "country": "Netherlands",
+        "lat": 52.09606,
+        "lng": 5.114035
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Escape in Europe",
+          "url": "https://escape.thingelstad.com/trip/escape-in-europe/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Nominee (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        }
+      ],
+      "themes": [
+        "Train",
+        "Cooking"
+      ],
+      "official_url": "https://escapeworld.nl/en/escape-room-utrecht/the-midnight-express/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/52612",
+      "notes": "Unplanned second visit after we enjoyed the first room so much. ",
+      "commentary": null,
+      "rating": {
+        "average": 5,
+        "count": 1,
+        "best_things": 0
+      },
+      "reviews": [
+        {
+          "player": "Jamie",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": false,
+          "comments": "Train themes work really well in escape rooms and this one was top notch. Difficult puzzles and multiple rooms with very immersive puzzles. The time keeping and clue system was also very well designed.\n",
+          "emojify": "💺👨‍🍳🪏⚙️🍳🎟️"
+        }
+      ]
+    },
+    {
+      "number": 91,
+      "url": "https://escape.thingelstad.com/room/2026-03-17/the-vanishing-act/",
+      "game": "The Vanishing Act",
+      "date": "2026-03-17",
+      "status": "Escaped",
+      "time_left_minutes": 0.2,
+      "company": "Escape World",
+      "location": {
+        "name": "Escape World (Utrecht)",
+        "city": "Utrecht",
+        "region": null,
+        "country": "Netherlands",
+        "lat": 52.09606,
+        "lng": 5.114035
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Escape in Europe",
+          "url": "https://escape.thingelstad.com/trip/escape-in-europe/"
+        }
+      ],
+      "lists": [
+        {
+          "name": "Jamie's Escape in Europe Favorites",
+          "url": "https://escape.thingelstad.com/list/1-jamies-escape-in-europe-favorites/"
+        }
+      ],
+      "awards": [
+        {
+          "name": "TERPECA: Nominee (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        }
+      ],
+      "themes": [
+        "Magic"
+      ],
+      "official_url": "https://escapeworld.nl/en/escape-room-utrecht/the-vanishing-act/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/52611",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": 5,
+        "count": 2,
+        "best_things": 2
+      },
+      "reviews": [
+        {
+          "player": "Tammy",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "The perfect escape room.  60 minute experience, great puzzles, immersive set, a fun “perfect” surprise and just an all around excellent room.  It uses the parameters of a traditional escape room and knocks each element out of the park.  \n",
+          "emojify": "👍❤️🥳🪄"
+        },
+        {
+          "player": "Jamie",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "This room was simply amazing. There were multiple rooms and it felt like we got off to a slow start. The first room was harder than expected. We got rolling after that. This room featured one of the coolest “wow” moments of any room we’ve done. The final room was full of fun and very unique puzzles.\n\nThis room brought incredible theatrics and immersive experience and didn’t forego any of the puzzle aspects \n",
+          "emojify": "💡🎛️🪄"
+        }
+      ]
+    },
+    {
+      "number": 90,
+      "url": "https://escape.thingelstad.com/room/2026-03-16/mollys-game/",
+      "game": "Molly's Game",
+      "date": "2026-03-16",
+      "status": "Completed",
+      "time_left_minutes": -30,
+      "company": "Untold Stories Experiences",
+      "location": {
+        "name": "Untold Stories Experiences (Voorburg)",
+        "city": "Voorburg",
+        "region": null,
+        "country": "Netherlands",
+        "lat": 52.08486,
+        "lng": 4.362005
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Escape in Europe",
+          "url": "https://escape.thingelstad.com/trip/escape-in-europe/"
+        }
+      ],
+      "lists": [
+        {
+          "name": "Jamie's Escape in Europe Favorites",
+          "url": "https://escape.thingelstad.com/list/1-jamies-escape-in-europe-favorites/"
+        }
+      ],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Nominee (2020)",
+          "organization": "TERPECA",
+          "year": 2020,
+          "url": "https://terpeca.com/2020/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2021)",
+          "organization": "TERPECA",
+          "year": 2021,
+          "url": "https://terpeca.com/2021/"
+        },
+        {
+          "name": "Escape Room Awards: Best International (2021)",
+          "organization": "Escape Room Awards",
+          "year": 2021,
+          "url": "https://escaperoomawardsoficial.com/awards-2021/"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2024)",
+          "organization": "Golden Lock Awards",
+          "year": 2024,
+          "url": "https://roomescapeartist.com/2024/04/30/2024-golden-lock-awards/"
+        }
+      ],
+      "themes": [
+        "Suspense",
+        "Medical"
+      ],
+      "official_url": "https://ustories.nl/en/home-en/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/11847",
+      "notes": "Super tired and jet lagged from travel. Think that hit us toward the end of the room.",
+      "commentary": "Amazing and completely immersive experience!",
+      "rating": {
+        "average": 5,
+        "count": 3,
+        "best_things": 3
+      },
+      "reviews": [
+        {
+          "player": "Tammy",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "It’s a little hard to rate this room because we were both jet lagged and sleep deprived, but no matter how you feel going in there is no debating that this is a top room experience.  There is a cohesive story with an almost endless number of rooms, straight forward puzzle work (that we maybe found more challenging due to our mental state), immersive set and impressive finale.  \n\nThis room was similar to Magnico in Laval, Canada, but instead of immersive, live theater with escape room elements, it was a straight up escape room.  My enjoyment of playing the room didn’t match the excellence of the room.  While the whole time I was very impressed and thought the scene and set were amazing, I wasn’t as engaged as would be expected.  I chalk it up to my tired and jet lagged self, but there is no way to know for sure.  No matter, I am very happy to have experienced the room.\n\nIf you live in or around Amsterdam or are in the area, I would 100% recommend checking out this room.  From start to finish it is a remarkable accomplishment.  \n",
+          "emojify": null
+        },
+        {
+          "player": "Tyler",
+          "rating": 5,
+          "gameplay": "Liked",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "I think this escape room can take my number one spot. It is fully an escape room but it has so many different rooms and stories. No room was the same as the other but they all worked together seamlessly. They did keep the spooky and secretive vibe that the escape room had but at no point was it ever truly terrifying. My only issue with the room was some of the puzzles were too easy and felt like something to just get to the next puzzle and they did have a tasting puzzle which feels too subjective and took awhile. Another positive and negative was that most rooms where quite short which made you have to go into some many different rooms but it always kept your surrounding new and allowed for there to be more content. Overall I think it all works super well together and the mechanics are amazing with how rooms move and flip. There is never a dull moment.\n",
+          "emojify": null
+        },
+        {
+          "player": "Jamie",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "Impressive room and extremely immersive, including a couple of times where we were genuinely confused how they configured the rooms to do what it did. Consistently dark room with cool effects. Creepy for sure but not too scary. We were tired from travel and it took more hints than would have liked but it was super cool to finish the room and very nice of the game master to let us run long. \n",
+          "emojify": "🩺👼👅"
+        }
+      ]
+    },
+    {
+      "number": 89,
+      "url": "https://escape.thingelstad.com/room/2026-02-22/the-founders-secret/",
+      "game": "The Founder's Secret",
+      "date": "2026-02-22",
+      "status": "Escaped",
+      "time_left_minutes": 10,
+      "company": "The Lodge of Lazarus Crowe",
+      "location": {
+        "name": "The Lodge of Lazarus Crowe (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.935735,
+        "lng": -93.114455
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [
+        {
+          "name": "Top Twin Cities Rooms",
+          "url": "https://escape.thingelstad.com/list/3-top-twin-cities-rooms/"
+        }
+      ],
+      "awards": [
+        {
+          "name": "TERPECA: Nominee (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Finalist (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        }
+      ],
+      "themes": [
+        "Time Travel"
+      ],
+      "official_url": "https://lazaruslodge.com/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/44426",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 88,
+      "url": "https://escape.thingelstad.com/room/2026-02-12/quest-for-excalibur/",
+      "game": "Quest for Excalibur",
+      "date": "2026-02-12",
+      "status": "Escaped",
+      "time_left_minutes": 11.116666666666667,
+      "company": "Lock & Key Escape Rooms",
+      "location": {
+        "name": "Lock & Key Escape Rooms (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.881233,
+        "lng": -93.324289
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Medieval"
+      ],
+      "official_url": "https://lockandkeyescape.com/",
+      "blog_url": "https://www.thingelstad.com/2026/02/12/tyler-wanted-to-do-an.html",
+      "morty_url": "https://morty.app/attraction/66353",
+      "notes": "Tyler's Birthday Escape Room!\n",
+      "commentary": null,
+      "rating": {
+        "average": 3,
+        "count": 1,
+        "best_things": 0
+      },
+      "reviews": [
+        {
+          "player": "Jamie",
+          "rating": 3,
+          "gameplay": "Liked",
+          "atmosphere": "Liked",
+          "experience": "Liked",
+          "best_thing": false,
+          "comments": null,
+          "emojify": "🗡️"
+        }
+      ]
+    },
+    {
+      "number": 87,
+      "url": "https://escape.thingelstad.com/room/2026-01-10/scooby-doo-and-the-spooky-castle-adventure/",
+      "game": "Scooby-Doo™ and the Spooky Castle Adventure",
+      "date": "2026-01-10",
+      "status": "Escaped",
+      "time_left_minutes": 20.233333333333334,
+      "company": "Escapology",
+      "location": {
+        "name": "Escapology (Burnsville)",
+        "city": "Burnsville",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.7677,
+        "lng": -93.2777
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Nominee (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Nominee (2020)",
+          "organization": "TERPECA",
+          "year": 2020,
+          "url": "https://terpeca.com/2020/"
+        },
+        {
+          "name": "TERPECA: Nominee (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Nominee (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        }
+      ],
+      "themes": [
+        "Cartoon"
+      ],
+      "official_url": "https://www.escapology.com/",
+      "blog_url": "https://www.thingelstad.com/2026/01/10/we-had-a-great-time.html",
+      "morty_url": "https://morty.app/attraction/9603",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": 3.5,
+        "count": 2,
+        "best_things": 0
+      },
+      "reviews": [
+        {
+          "player": "Jamie",
+          "rating": 4,
+          "gameplay": "Liked",
+          "atmosphere": "Loved",
+          "experience": "Liked",
+          "best_thing": false,
+          "comments": null,
+          "emojify": null
+        },
+        {
+          "player": "Mazie",
+          "rating": 3,
+          "gameplay": "Liked",
+          "atmosphere": "Liked",
+          "experience": "Liked",
+          "best_thing": false,
+          "comments": "Room was still enjoyable even though I know very little of the Scooby Doo world. The setup was unique and the technology was cool but I did think the puzzles were a bit basic and repetitive. This was our last family hurrah before I left for Barcelona, so a bittersweet room.\n",
+          "emojify": "🐕🕵️‍♂️🧭"
+        }
+      ]
+    },
+    {
+      "number": 86,
+      "url": "https://escape.thingelstad.com/room/2026-01-03/loose-sleuth/",
+      "game": "Loose Sleuth",
+      "date": "2026-01-03",
+      "status": "Escaped",
+      "time_left_minutes": 10.916666666666666,
+      "company": "Puzzleworks",
+      "location": {
+        "name": "Puzzleworks (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.9778,
+        "lng": -93.265
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.puzzle.works/",
+      "blog_url": "https://www.thingelstad.com/2026/01/03/we-had-a-great-time.html",
+      "morty_url": "https://morty.app/attraction/1565",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 85,
+      "url": "https://escape.thingelstad.com/room/2025-12-22/legend-of-the-yeti/",
+      "game": "Legend of the Yeti",
+      "date": "2025-12-22",
+      "status": "Escaped",
+      "time_left_minutes": 2.433333333333333,
+      "company": "The Escape Game",
+      "location": {
+        "name": "The Escape Game (Nashville)",
+        "city": "Nashville",
+        "region": "Tennessee",
+        "country": "United States",
+        "lat": 36.163498,
+        "lng": -86.777078
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Olson Vacation in Nashville",
+          "url": "https://escape.thingelstad.com/trip/olson-vacation-in-nashville/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Nominee (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://theescapegame.com/nashville/escape-rooms/ruins/",
+      "blog_url": "https://www.thingelstad.com/2025/12/22/legend-of-the-yeti-escape.html",
+      "morty_url": "https://morty.app/attraction/58944",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": 4,
+        "count": 1,
+        "best_things": 0
+      },
+      "reviews": [
+        {
+          "player": "Mazie",
+          "rating": 4,
+          "gameplay": "Disliked",
+          "atmosphere": "Loved",
+          "experience": "Liked",
+          "best_thing": false,
+          "comments": "I really liked this room. I enjoyed pretending like I was in a hut in the snowy mountains and there was a yeti around. Favorite parts were the boot laces and melting ice.\n",
+          "emojify": "🗻❄️🎿"
+        }
+      ]
+    },
+    {
+      "number": 84,
+      "url": "https://escape.thingelstad.com/room/2025-12-22/ruins-forbidden-treasure/",
+      "game": "Ruins: Forbidden Treasure",
+      "date": "2025-12-22",
+      "status": "Escaped",
+      "time_left_minutes": 4.8,
+      "company": "The Escape Game",
+      "location": {
+        "name": "The Escape Game (Berry Hill)",
+        "city": "Berry Hill",
+        "region": "Tennessee",
+        "country": "United States",
+        "lat": 36.116701,
+        "lng": -86.763313
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Olson Vacation in Nashville",
+          "url": "https://escape.thingelstad.com/trip/olson-vacation-in-nashville/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Nominee (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Nominee (2020)",
+          "organization": "TERPECA",
+          "year": 2020,
+          "url": "https://terpeca.com/2020/"
+        },
+        {
+          "name": "TERPECA: Finalist (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Finalist (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "TERPECA: Finalist (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Finalist (2021)",
+          "organization": "TERPECA",
+          "year": 2021,
+          "url": "https://terpeca.com/2021/"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "Morty: Best of Morty (2022)",
+          "organization": "Morty",
+          "year": 2022,
+          "url": "https://morty.app/blog/the-2022-morty-top-rooms"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://theescapegame.com/nashville/escape-rooms/ruins/",
+      "blog_url": "https://www.thingelstad.com/2025/12/22/we-completed-the-ruins-forbidden.html",
+      "morty_url": "https://morty.app/attraction/6779",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 83,
+      "url": "https://escape.thingelstad.com/room/2025-08-09/gemini-quantum-quest/",
+      "game": "Gemini Quantum Quest",
+      "date": "2025-08-09",
+      "status": "Escaped",
+      "time_left_minutes": 11.25,
+      "company": "Breakout ND",
+      "location": {
+        "name": "Breakout ND (Bismarck)",
+        "city": "Bismarck",
+        "region": "North Dakota",
+        "country": "United States",
+        "lat": 46.832906,
+        "lng": -100.774248
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "QMSB",
+          "url": "https://escape.thingelstad.com/trip/qmsb/"
+        }
+      ],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.breakoutnd.com/",
+      "blog_url": "https://www.thingelstad.com/2025/08/09/gemini-quantum-quest-breakout-nd.html",
+      "morty_url": "https://morty.app/attraction/54990",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 82,
+      "url": "https://escape.thingelstad.com/room/2025-08-08/time-machine/",
+      "game": "Time Machine",
+      "date": "2025-08-08",
+      "status": "Escaped",
+      "time_left_minutes": 6.816666666666666,
+      "company": "Puzzled Escape Rooms",
+      "location": {
+        "name": "Puzzled Escape Rooms (Fargo)",
+        "city": "Fargo",
+        "region": "North Dakota",
+        "country": "United States",
+        "lat": 46.830745,
+        "lng": -96.800999
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "QMSB",
+          "url": "https://escape.thingelstad.com/trip/qmsb/"
+        }
+      ],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Time Travel"
+      ],
+      "official_url": "https://puzzledescaperooms.com/",
+      "blog_url": "https://www.thingelstad.com/2025/08/08/time-machine-at-puzzled-escape.html",
+      "morty_url": "https://morty.app/attraction/6168",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 81,
+      "url": "https://escape.thingelstad.com/room/2025-08-07/the-experiment/",
+      "game": "The Experiment",
+      "date": "2025-08-07",
+      "status": "Escaped",
+      "time_left_minutes": 6.766666666666667,
+      "company": "Escape Room Alexandria",
+      "location": {
+        "name": "Escape Room Alexandria (Alexandria)",
+        "city": "Alexandria",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 45.883783,
+        "lng": -95.376734
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "QMSB",
+          "url": "https://escape.thingelstad.com/trip/qmsb/"
+        }
+      ],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.escapealexandria.com",
+      "blog_url": "https://www.thingelstad.com/2025/08/07/the-experiment-at-escape-room.html",
+      "morty_url": "https://morty.app/attraction/13286",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 80,
+      "url": "https://escape.thingelstad.com/room/2025-08-02/magnifico/",
+      "game": "Magnifico",
+      "date": "2025-08-02",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Escaparium",
+      "location": {
+        "name": "Escaparium (Laval)",
+        "city": "Laval",
+        "region": "Quebec",
+        "country": "Canada",
+        "lat": 45.585974,
+        "lng": -73.768325
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "QMSB",
+          "url": "https://escape.thingelstad.com/trip/qmsb/"
+        }
+      ],
+      "lists": [
+        {
+          "name": "Jamie's All-Time Favorites",
+          "url": "https://escape.thingelstad.com/list/2-jamies-all-time-favorites/"
+        },
+        {
+          "name": "Best of the Best",
+          "url": "https://escape.thingelstad.com/list/4-best-of-the-best/"
+        }
+      ],
+      "awards": [
+        {
+          "name": "TERPECA: Top Rooms (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2025)",
+          "organization": "Golden Lock Awards",
+          "year": 2025,
+          "url": "https://roomescapeartist.com/2026/01/01/golden-lock-award-2025-complete-winner-list/"
+        }
+      ],
+      "themes": [
+        "Circus",
+        "Actors",
+        "Soundtrack",
+        "Merch"
+      ],
+      "official_url": "https://www.escaparium.ca/montreal-jeu-evasion/",
+      "blog_url": "https://www.thingelstad.com/2025/08/02/magnifico-at-escaparium.html",
+      "morty_url": "https://morty.app/attraction/51489",
+      "notes": "Jamie & Mazie favorite of 2025",
+      "commentary": null,
+      "rating": {
+        "average": 5,
+        "count": 1,
+        "best_things": 1
+      },
+      "reviews": [
+        {
+          "player": "Mazie",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "Come on… it’s literally the number 1 escape room in the world. (So much more than just a room. Loved every second. Amazing experience).\n",
+          "emojify": "🎪🤹‍♂️🎩"
+        }
+      ]
+    },
+    {
+      "number": 79,
+      "url": "https://escape.thingelstad.com/room/2025-07-30/wardrobe-for-sale/",
+      "game": "Wardrobe for sale",
+      "date": "2025-07-30",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Escaparium",
+      "location": {
+        "name": "Escaparium (Laval)",
+        "city": "Laval",
+        "region": "Quebec",
+        "country": "Canada",
+        "lat": 45.585974,
+        "lng": -73.768325
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "QMSB",
+          "url": "https://escape.thingelstad.com/trip/qmsb/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Top Rooms (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2024)",
+          "organization": "Golden Lock Awards",
+          "year": 2024,
+          "url": "https://roomescapeartist.com/2024/04/30/2024-golden-lock-awards/"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://www.escaparium.ca/montreal-jeu-evasion/",
+      "blog_url": "https://www.thingelstad.com/2025/07/30/wardrobe-for-sale-at-escaparium.html",
+      "morty_url": "https://morty.app/attraction/9589",
+      "notes": "Tammy & Tyler favorite of 2025",
+      "commentary": null,
+      "rating": {
+        "average": 5,
+        "count": 1,
+        "best_things": 1
+      },
+      "reviews": [
+        {
+          "player": "Mazie",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "Another one of the best rooms out there and another favorite memory :) I really vibed with the cute and playful theme of this room, and our game master who wore so many different hats (literally and figuratively) throughout the game. I am lucky to have gotten to help save the day for these adorable forest creatures!\n",
+          "emojify": "🌳🐛🐜🦋🐞🐝🎊"
+        }
+      ]
+    },
+    {
+      "number": 78,
+      "url": "https://escape.thingelstad.com/room/2025-07-30/lost-island-of-the-voodoo-queen/",
+      "game": "Lost Island of the Voodoo Queen",
+      "date": "2025-07-30",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Escaparium",
+      "location": {
+        "name": "Escaparium (Laval)",
+        "city": "Laval",
+        "region": "Quebec",
+        "country": "Canada",
+        "lat": 45.585974,
+        "lng": -73.768325
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "QMSB",
+          "url": "https://escape.thingelstad.com/trip/qmsb/"
+        }
+      ],
+      "lists": [
+        {
+          "name": "Jamie's All-Time Favorites",
+          "url": "https://escape.thingelstad.com/list/2-jamies-all-time-favorites/"
+        }
+      ],
+      "awards": [
+        {
+          "name": "TERPECA: Finalist (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Finalist (2020)",
+          "organization": "TERPECA",
+          "year": 2020,
+          "url": "https://terpeca.com/2020/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2021)",
+          "organization": "TERPECA",
+          "year": 2021,
+          "url": "https://terpeca.com/2021/"
+        },
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2020)",
+          "organization": "Golden Lock Awards",
+          "year": 2020,
+          "url": "https://roomescapeartist.com/2021/01/02/2020-golden-lock-awards/"
+        }
+      ],
+      "themes": [
+        "Pirates"
+      ],
+      "official_url": "https://www.escaparium.ca/montreal-jeu-evasion/",
+      "blog_url": "https://www.thingelstad.com/2025/07/30/lost-island-of-the-voodoo.html",
+      "morty_url": "https://morty.app/attraction/9469",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": 5,
+        "count": 1,
+        "best_things": 1
+      },
+      "reviews": [
+        {
+          "player": "Mazie",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Loved",
+          "best_thing": true,
+          "comments": "First Escaparium experience and one to remember! Although I liked the other two we did here better, the story had me captivated: everything from the ship we were “sailing” to the island we “landed” on felt so lifelike. This is niche, but my favorite part were the squishy planks we walked on near the end.\n",
+          "emojify": "⛵️👨‍✈️🏴‍☠️"
+        }
+      ]
+    },
+    {
+      "number": 77,
+      "url": "https://escape.thingelstad.com/room/2025-07-29/screaming-metal/",
+      "game": "Screaming Metal",
+      "date": "2025-07-29",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Cabinet Mysteriis",
+      "location": {
+        "name": "Cabinet Mysteriis (Quebec City)",
+        "city": "Quebec City",
+        "region": "Quebec",
+        "country": "Canada",
+        "lat": 46.792333,
+        "lng": -71.258633
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "QMSB",
+          "url": "https://escape.thingelstad.com/trip/qmsb/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Nominee (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Nominee (2020)",
+          "organization": "TERPECA",
+          "year": 2020,
+          "url": "https://terpeca.com/2020/"
+        },
+        {
+          "name": "TERPECA: Finalist (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Finalist (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "TERPECA: Nominee (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Nominee (2021)",
+          "organization": "TERPECA",
+          "year": 2021,
+          "url": "https://terpeca.com/2021/"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://cabinetmysteriis.ca/en/",
+      "blog_url": "https://www.thingelstad.com/2025/07/29/screaming-metal-at-cabinet-mysteriis.html",
+      "morty_url": "https://morty.app/attraction/10195",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 76,
+      "url": "https://escape.thingelstad.com/room/2025-07-28/2002-the-bovine-odyssey/",
+      "game": "2002: The Bovine Odyssey",
+      "date": "2025-07-28",
+      "status": "Escaped",
+      "time_left_minutes": 6,
+      "company": "Cabinet Mysteriis",
+      "location": {
+        "name": "Cabinet Mysteriis (Quebec City)",
+        "city": "Quebec City",
+        "region": "Quebec",
+        "country": "Canada",
+        "lat": 46.792333,
+        "lng": -71.258633
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "QMSB",
+          "url": "https://escape.thingelstad.com/trip/qmsb/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Finalist (2021)",
+          "organization": "TERPECA",
+          "year": 2021,
+          "url": "https://terpeca.com/2021/"
+        },
+        {
+          "name": "TERPECA: Nominee (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Nominee (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Nominee (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        }
+      ],
+      "themes": [
+        "Space"
+      ],
+      "official_url": "https://cabinetmysteriis.ca/en/",
+      "blog_url": "https://www.thingelstad.com/2025/07/28/a-bovine-odyssey-at-cabinet.html",
+      "morty_url": "https://morty.app/attraction/10197",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 75,
+      "url": "https://escape.thingelstad.com/room/2025-07-28/the-dreamwalkers/",
+      "game": "The Dreamwalkers",
+      "date": "2025-07-28",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Cabinet Mysteriis",
+      "location": {
+        "name": "Cabinet Mysteriis (Quebec City)",
+        "city": "Quebec City",
+        "region": "Quebec",
+        "country": "Canada",
+        "lat": 46.792333,
+        "lng": -71.258633
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "QMSB",
+          "url": "https://escape.thingelstad.com/trip/qmsb/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Finalist (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Finalist (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "TERPECA: Finalist (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Finalist (2021)",
+          "organization": "TERPECA",
+          "year": 2021,
+          "url": "https://terpeca.com/2021/"
+        },
+        {
+          "name": "TERPECA: Finalist (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2020)",
+          "organization": "TERPECA",
+          "year": 2020,
+          "url": "https://terpeca.com/2020/"
+        },
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2023)",
+          "organization": "Golden Lock Awards",
+          "year": 2023,
+          "url": "https://roomescapeartist.com/2023/04/29/2023-golden-lock-awards/"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://cabinetmysteriis.ca/en/",
+      "blog_url": "https://www.thingelstad.com/2025/07/28/the-dreamwalkers-at-cabinet-mysteriis.html",
+      "morty_url": "https://morty.app/attraction/10196",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 74,
+      "url": "https://escape.thingelstad.com/room/2025-07-18/gold-rush/",
+      "game": "Gold Rush",
+      "date": "2025-07-18",
+      "status": "Escaped",
+      "time_left_minutes": 13.25,
+      "company": "Escape in Time",
+      "location": {
+        "name": "Escape in Time (Madison)",
+        "city": "Madison",
+        "region": "Wisconsin",
+        "country": "United States",
+        "lat": 43.057218,
+        "lng": -89.494541
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.escapeintimemadison.com/rooms",
+      "blog_url": "https://www.thingelstad.com/2025/07/18/gold-rush-at-escape-in.html",
+      "morty_url": "https://morty.app/attraction/13395",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 73,
+      "url": "https://escape.thingelstad.com/room/2025-06-18/14-floors-below/",
+      "game": "14 Floors Below",
+      "date": "2025-06-18",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Solve Escape Rooms",
+      "location": {
+        "name": "Solve Escape Rooms (Waukesha)",
+        "city": "Waukesha",
+        "region": "Wisconsin",
+        "country": "United States",
+        "lat": 43.018744,
+        "lng": -88.200357
+      },
+      "players": [
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Tammy Tyler Getaway",
+          "url": "https://escape.thingelstad.com/rooms/?trip=tammy-tyler-getaway"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://solveescaperooms.com/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/13477",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 72,
+      "url": "https://escape.thingelstad.com/room/2025-06-18/caper-in-the-escape-room/",
+      "game": "Caper in the Escape Room",
+      "date": "2025-06-18",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Solve Escape Rooms",
+      "location": {
+        "name": "Solve Escape Rooms (Waukesha)",
+        "city": "Waukesha",
+        "region": "Wisconsin",
+        "country": "United States",
+        "lat": 43.018744,
+        "lng": -88.200357
+      },
+      "players": [
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Tammy Tyler Getaway",
+          "url": "https://escape.thingelstad.com/rooms/?trip=tammy-tyler-getaway"
+        }
+      ],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Heist"
+      ],
+      "official_url": "https://solveescaperooms.com/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/13476",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 71,
+      "url": "https://escape.thingelstad.com/room/2025-06-06/mindmaster-industries/",
+      "game": "Mindmaster Industries",
+      "date": "2025-06-06",
+      "status": "Escaped",
+      "time_left_minutes": -0.15,
+      "company": "Escape City",
+      "location": {
+        "name": "Escape City (Calgary)",
+        "city": "Calgary",
+        "region": "Alberta",
+        "country": "Canada",
+        "lat": 51.012594,
+        "lng": -114.065152
+      },
+      "players": [
+        "Jamie",
+        "Tammy"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://escapecity.ca/",
+      "blog_url": "https://www.thingelstad.com/2025/06/06/we-found-escape-city-in.html",
+      "morty_url": "https://morty.app/attraction/50553",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 70,
+      "url": "https://escape.thingelstad.com/room/2025-05-11/pirates-of-the-spanish-main/",
+      "game": "Pirates of the Spanish Main",
+      "date": "2025-05-11",
+      "status": "Completed",
+      "time_left_minutes": -1.5,
+      "company": "Enigma Adventures",
+      "location": {
+        "name": "Enigma Adventures (Maple Grove)",
+        "city": "Maple Grove",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 45.10157,
+        "lng": -93.45427
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [
+        {
+          "name": "Top Twin Cities Rooms",
+          "url": "https://escape.thingelstad.com/list/3-top-twin-cities-rooms/"
+        }
+      ],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        }
+      ],
+      "themes": [
+        "Pirates"
+      ],
+      "official_url": "https://enigmaadventures.com/",
+      "blog_url": "https://www.thingelstad.com/2025/05/11/pirates-of-the-spanish-main.html",
+      "morty_url": "https://morty.app/attraction/13264",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": 5,
+        "count": 1,
+        "best_things": 0
+      },
+      "reviews": [
+        {
+          "player": "Jamie",
+          "rating": 5,
+          "gameplay": "Loved",
+          "atmosphere": "Loved",
+          "experience": "Liked",
+          "best_thing": false,
+          "comments": null,
+          "emojify": null
+        }
+      ]
+    },
+    {
+      "number": 69,
+      "url": "https://escape.thingelstad.com/room/2025-04-27/the-anomaly/",
+      "game": "The Anomaly",
+      "date": "2025-04-27",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Puzzleworks",
+      "location": {
+        "name": "Puzzleworks (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.96485,
+        "lng": -93.183348
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler",
+        "Nora",
+        "Quinn"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://www.puzzleworksmn.com/",
+      "blog_url": "https://www.thingelstad.com/2025/04/27/the-anomaly-at-puzzleworks.html",
+      "morty_url": "https://morty.app/attraction/13681",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 68,
+      "url": "https://escape.thingelstad.com/room/2025-04-26/the-dungeon/",
+      "game": "The Dungeon",
+      "date": "2025-04-26",
+      "status": "Escaped",
+      "time_left_minutes": 0.43333333333333335,
+      "company": "Puzzleworks",
+      "location": {
+        "name": "Puzzleworks (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.96485,
+        "lng": -93.183348
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [
+        {
+          "name": "Top Twin Cities Rooms",
+          "url": "https://escape.thingelstad.com/list/3-top-twin-cities-rooms/"
+        }
+      ],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://www.puzzleworksmn.com/",
+      "blog_url": "https://www.thingelstad.com/2025/04/26/we-had-a-great-time.html",
+      "morty_url": "https://morty.app/attraction/13681",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 67,
+      "url": "https://escape.thingelstad.com/room/2025-04-05/crazy-train/",
+      "game": "Crazy Train",
+      "date": "2025-04-05",
+      "status": "Escaped",
+      "time_left_minutes": -3.4166666666666665,
+      "company": "Doldrick’s Escape Room",
+      "location": {
+        "name": "Doldrick’s Escape Room (Orlando)",
+        "city": "Orlando",
+        "region": "Florida",
+        "country": "United States",
+        "lat": 28.335013,
+        "lng": -81.478393
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Finalist (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2024)",
+          "organization": "Golden Lock Awards",
+          "year": 2024,
+          "url": "https://roomescapeartist.com/2024/04/30/2024-golden-lock-awards/"
+        }
+      ],
+      "themes": [
+        "Train",
+        "Cartoon"
+      ],
+      "official_url": "https://www.doldricksescaperoom.com/",
+      "blog_url": "https://www.thingelstad.com/2025/04/04/crazy-train-escape-room.html",
+      "morty_url": "https://morty.app/attraction/10115",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 66,
+      "url": "https://escape.thingelstad.com/room/2025-03-15/the-hospital/",
+      "game": "The Hospital",
+      "date": "2025-03-15",
+      "status": "Escaped",
+      "time_left_minutes": 5.216666666666667,
+      "company": "Puzzleworks",
+      "location": {
+        "name": "Puzzleworks (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.96485,
+        "lng": -93.183348
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Medical"
+      ],
+      "official_url": "https://www.puzzleworksmn.com/",
+      "blog_url": "https://www.thingelstad.com/2025/03/15/the-hospital-at-puzzleworks.html",
+      "morty_url": "https://morty.app/attraction/1567",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 65,
+      "url": "https://escape.thingelstad.com/room/2025-02-15/the-istanbul-gambit/",
+      "game": "The Istanbul Gambit",
+      "date": "2025-02-15",
+      "status": "Escaped",
+      "time_left_minutes": 1.65,
+      "company": "Enigma Adventures",
+      "location": {
+        "name": "Enigma Adventures (Bloomington)",
+        "city": "Bloomington",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.850893,
+        "lng": -93.236632
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        }
+      ],
+      "themes": [
+        "Espionage"
+      ],
+      "official_url": "https://enigmaadventures.com/",
+      "blog_url": "https://www.thingelstad.com/2025/02/15/instanbul-gambit-at-enigma-adventure.html",
+      "morty_url": "https://morty.app/attraction/328",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 64,
+      "url": "https://escape.thingelstad.com/room/2025-02-01/sherwood-forest/",
+      "game": "Sherwood Forest",
+      "date": "2025-02-01",
+      "status": "Escaped",
+      "time_left_minutes": 0.4,
+      "company": "No Esc Puzzle Collective",
+      "location": {
+        "name": "No Esc Puzzle Collective (Shakopee)",
+        "city": "Shakopee",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.784431,
+        "lng": -93.554246
+      },
+      "players": [
+        "Jamie",
+        "Tammy"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Medieval"
+      ],
+      "official_url": "https://no-esc.com/",
+      "blog_url": "https://www.thingelstad.com/2025/02/01/tammy-and-i-rescued-robin.html",
+      "morty_url": "https://morty.app/attraction/40808",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 63,
+      "url": "https://escape.thingelstad.com/room/2025-01-20/the-museum/",
+      "game": "The Museum",
+      "date": "2025-01-20",
+      "status": "Escaped",
+      "time_left_minutes": 1.2,
+      "company": "Puzzleworks",
+      "location": {
+        "name": "Puzzleworks (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.96485,
+        "lng": -93.183348
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler",
+        "Levi"
+      ],
+      "trips": [],
+      "lists": [
+        {
+          "name": "Top Twin Cities Rooms",
+          "url": "https://escape.thingelstad.com/list/3-top-twin-cities-rooms/"
+        }
+      ],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        }
+      ],
+      "themes": [
+        "Suspense"
+      ],
+      "official_url": "https://www.puzzleworksmn.com/",
+      "blog_url": "https://www.thingelstad.com/2025/01/20/we-completed-the-museum-at.html",
+      "morty_url": "https://morty.app/attraction/34674",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 62,
+      "url": "https://escape.thingelstad.com/room/2025-01-19/deep-woods-cabin/",
+      "game": "Deep Woods Cabin",
+      "date": "2025-01-19",
+      "status": "Escaped",
+      "time_left_minutes": 13.133333333333333,
+      "company": "Copper Cat Escape",
+      "location": {
+        "name": "Copper Cat Escape (Brainerd)",
+        "city": "Brainerd",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 46.355982,
+        "lng": -94.200255
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.coppercatescape.com/",
+      "blog_url": "https://www.thingelstad.com/2025/01/19/deep-woods-cabin-escape-room.html",
+      "morty_url": "https://morty.app/attraction/32785",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 61,
+      "url": "https://escape.thingelstad.com/room/2025-01-18/grannys-recipe-rescue/",
+      "game": "Granny’s Recipe Rescue",
+      "date": "2025-01-18",
+      "status": "Escaped",
+      "time_left_minutes": 11.7,
+      "company": "Copper Cat Escape",
+      "location": {
+        "name": "Copper Cat Escape (Brainerd)",
+        "city": "Brainerd",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 46.355982,
+        "lng": -94.200255
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.coppercatescape.com/",
+      "blog_url": "https://www.thingelstad.com/2025/01/18/we-had-a-great-time.html",
+      "morty_url": "https://morty.app/attraction/32786",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 60,
+      "url": "https://escape.thingelstad.com/room/2024-12-22/cosmic-crisis/",
+      "game": "Cosmic Crisis",
+      "date": "2024-12-22",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "The Escape Game",
+      "location": {
+        "name": "The Escape Game (Bloomington)",
+        "city": "Bloomington",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.855492,
+        "lng": -93.240154
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Nominee (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        }
+      ],
+      "themes": [
+        "Space"
+      ],
+      "official_url": "https://theescapegame.com/minneapolis/",
+      "blog_url": "https://www.thingelstad.com/2024/12/22/we-completed-the-cosmic-crisis.html",
+      "morty_url": "https://morty.app/attraction/49507",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 59,
+      "url": "https://escape.thingelstad.com/room/2024-10-18/mystery-manor/",
+      "game": "Mystery Manor",
+      "date": "2024-10-18",
+      "status": "Escaped",
+      "time_left_minutes": 12.5,
+      "company": "60 to Escape",
+      "location": {
+        "name": "60 to Escape (Gurnee)",
+        "city": "Gurnee",
+        "region": "Illinois",
+        "country": "United States",
+        "lat": 42.391372,
+        "lng": -87.958342
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Nominee (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Nominee (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Nominee (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Nominee (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "Morty: Best of Morty (2022)",
+          "organization": "Morty",
+          "year": 2022,
+          "url": "https://morty.app/blog/the-2022-morty-top-rooms"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://www.62escape.com/",
+      "blog_url": "https://www.thingelstad.com/2024/10/18/after-our-flight.html",
+      "morty_url": "https://morty.app/attraction/4029",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 58,
+      "url": "https://escape.thingelstad.com/room/2024-06-12/titanic-the-final-hour/",
+      "game": "Titanic: The Final Hour",
+      "date": "2024-06-12",
+      "status": "Escaped",
+      "time_left_minutes": 8.533333333333333,
+      "company": "Timescape",
+      "location": {
+        "name": "Timescape (Belfast)",
+        "city": "Belfast",
+        "region": "Northern Ireland",
+        "country": "United Kingdom",
+        "lat": 54.602626,
+        "lng": -5.930794
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://timescapegames.com/room/titanic/",
+      "blog_url": "https://www.thingelstad.com/2024/06/12/we-solved-the.html",
+      "morty_url": "https://morty.app/attraction/15970",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 57,
+      "url": "https://escape.thingelstad.com/room/2024-04-27/utopia/",
+      "game": "Utopia",
+      "date": "2024-04-27",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Lock & Key Escape Rooms",
+      "location": {
+        "name": "Lock & Key Escape Rooms (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.881233,
+        "lng": -93.324289
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://lockandkeyescape.com/",
+      "blog_url": "https://www.thingelstad.com/2024/04/27/we-attempted-to.html",
+      "morty_url": "https://morty.app/attraction/29629",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 56,
+      "url": "https://escape.thingelstad.com/room/2024-03-26/invasion/",
+      "game": "Invasion",
+      "date": "2024-03-26",
+      "status": "Escaped",
+      "time_left_minutes": 5.616666666666666,
+      "company": "60 to Escape",
+      "location": {
+        "name": "60 to Escape (Milwaukee)",
+        "city": "Milwaukee",
+        "region": "Wisconsin",
+        "country": "United States",
+        "lat": 42.949241,
+        "lng": -88.004283
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Nominee (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Nominee (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Nominee (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Nominee (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2022)",
+          "organization": "Golden Lock Awards",
+          "year": 2022,
+          "url": "https://roomescapeartist.com/2022/04/30/2022-golden-lock-awards/"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://www.62escape.com/wisconsin",
+      "blog_url": "https://www.thingelstad.com/2024/03/26/we-had-a.html",
+      "morty_url": "https://morty.app/attraction/6778",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 55,
+      "url": "https://escape.thingelstad.com/room/2023-12-20/the-apothecary/",
+      "game": "The Apothecary",
+      "date": "2023-12-20",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "The Lodge of Lazarus Crowe",
+      "location": {
+        "name": "The Lodge of Lazarus Crowe (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.935735,
+        "lng": -93.114455
+      },
+      "players": [
+        "Tammy",
+        "Mazie",
+        "Ellie",
+        "Lisa"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Time Travel"
+      ],
+      "official_url": "https://lazaruslodge.com/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/44425",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 54,
+      "url": "https://escape.thingelstad.com/room/2023-11-18/bigfoots-backyard-escape/",
+      "game": "Bigfoot’s Backyard Escape",
+      "date": "2023-11-18",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Itasca Historical Society",
+      "location": {
+        "name": "Itasca Historical Society (Grand Rapids)",
+        "city": "Grand Rapids",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 47.234047,
+        "lng": -93.528742
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler",
+        "Isaiah",
+        "Tiffany",
+        "Andrew"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.grescaperooms.com/",
+      "blog_url": "https://www.thingelstad.com/2023/11/18/we-successfully-solved.html",
+      "morty_url": null,
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 53,
+      "url": "https://escape.thingelstad.com/room/2023-10-21/the-zeros/",
+      "game": "The Zeros",
+      "date": "2023-10-21",
+      "status": "Escaped",
+      "time_left_minutes": 0.016666666666666666,
+      "company": "Escape Code",
+      "location": {
+        "name": "Escape Code (Branson)",
+        "city": "Branson",
+        "region": "Missouri",
+        "country": "United States",
+        "lat": 36.6437,
+        "lng": -93.2185
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.escapecode.tv/",
+      "blog_url": "https://www.thingelstad.com/2023/10/21/we-successfully-finished.html",
+      "morty_url": "https://morty.app/attraction/7108",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 52,
+      "url": "https://escape.thingelstad.com/room/2023-07-23/time-machine/",
+      "game": "Time Machine",
+      "date": "2023-07-23",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Mad Machines",
+      "location": {
+        "name": "Mad Machines (Milan)",
+        "city": "Milan",
+        "region": null,
+        "country": "Italy",
+        "lat": 45.443494,
+        "lng": 9.155411
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Italy",
+          "url": "https://escape.thingelstad.com/trip/italy/"
+        }
+      ],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Finalist (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        }
+      ],
+      "themes": [
+        "Time Travel"
+      ],
+      "official_url": "https://madmachines.it/",
+      "blog_url": "https://www.thingelstad.com/2023/07/23/we-went-back.html",
+      "morty_url": "https://morty.app/attraction/24741",
+      "notes": "39th in the world",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 51,
+      "url": "https://escape.thingelstad.com/room/2023-07-22/birth-machine/",
+      "game": "Birth Machine",
+      "date": "2023-07-22",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Mad Machines",
+      "location": {
+        "name": "Mad Machines (Milan)",
+        "city": "Milan",
+        "region": null,
+        "country": "Italy",
+        "lat": 45.443494,
+        "lng": 9.155411
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Italy",
+          "url": "https://escape.thingelstad.com/trip/italy/"
+        }
+      ],
+      "lists": [
+        {
+          "name": "Best of the Best",
+          "url": "https://escape.thingelstad.com/list/4-best-of-the-best/"
+        },
+        {
+          "name": "Jamie's All-Time Favorites",
+          "url": "https://escape.thingelstad.com/list/2-jamies-all-time-favorites/"
+        }
+      ],
+      "awards": [
+        {
+          "name": "Morty: Best of Morty (2025)",
+          "organization": "Morty",
+          "year": 2025,
+          "url": "https://morty.app/blog/best-of-morty-2025"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2024)",
+          "organization": "Golden Lock Awards",
+          "year": 2024,
+          "url": "https://roomescapeartist.com/2024/04/30/2024-golden-lock-awards/"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://madmachines.it/",
+      "blog_url": "https://www.thingelstad.com/2023/07/22/we-completed-the.html",
+      "morty_url": "https://morty.app/attraction/24742",
+      "notes": "4th ranked room in world!",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 50,
+      "url": "https://escape.thingelstad.com/room/2023-06-14/mad-tea-party/",
+      "game": "Mad Tea Party",
+      "date": "2023-06-14",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Zero Hour Escape Rooms",
+      "location": {
+        "name": "Zero Hour Escape Rooms (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.9778,
+        "lng": -93.265
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://minneapolis.zerohourescaperooms.com/",
+      "blog_url": "https://www.thingelstad.com/2023/06/14/mazie-turns.html",
+      "morty_url": "https://morty.app/attraction/4896",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 49,
+      "url": "https://escape.thingelstad.com/room/2023-04-30/playground/",
+      "game": "Playground",
+      "date": "2023-04-30",
+      "status": "Escaped",
+      "time_left_minutes": 1,
+      "company": "The Escape Game",
+      "location": {
+        "name": "The Escape Game (New York)",
+        "city": "New York",
+        "region": "New York",
+        "country": "United States",
+        "lat": 40.761097,
+        "lng": -73.984514
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Finalist (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Finalist (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "TERPECA: Finalist (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Finalist (2021)",
+          "organization": "TERPECA",
+          "year": 2021,
+          "url": "https://terpeca.com/2021/"
+        },
+        {
+          "name": "TERPECA: Finalist (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Finalist (2020)",
+          "organization": "TERPECA",
+          "year": 2020,
+          "url": "https://terpeca.com/2020/"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        }
+      ],
+      "themes": [
+        "School"
+      ],
+      "official_url": "https://theescapegame.com/newyorkcity/escape-rooms/playground/",
+      "blog_url": "https://www.thingelstad.com/2023/04/30/we-successfully-escaped.html",
+      "morty_url": "https://morty.app/attraction/6027",
+      "notes": "Bono trip!",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 48,
+      "url": "https://escape.thingelstad.com/room/2023-03-19/sugar-rush/",
+      "game": "Sugar Rush",
+      "date": "2023-03-19",
+      "status": "Escaped",
+      "time_left_minutes": 3.05,
+      "company": "Exit Escape Room NYC",
+      "location": {
+        "name": "Exit Escape Room NYC (New York)",
+        "city": "New York",
+        "region": "New York",
+        "country": "United States",
+        "lat": 40.7128,
+        "lng": -74.006
+      },
+      "players": [
+        "Jamie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Cooking"
+      ],
+      "official_url": "https://www.exitescaperoomnyc.com/sugar_rush.html",
+      "blog_url": "https://www.thingelstad.com/2023/03/19/tyler-and-i.html",
+      "morty_url": "https://morty.app/attraction/7613",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 47,
+      "url": "https://escape.thingelstad.com/room/2023-02-12/countdown/",
+      "game": "Countdown",
+      "date": "2023-02-12",
+      "status": "Escaped",
+      "time_left_minutes": 14.083333333333334,
+      "company": "Mission Manor",
+      "location": {
+        "name": "Mission Manor (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.991939,
+        "lng": -93.243836
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.missionmanor.com/",
+      "blog_url": "https://www.thingelstad.com/2023/02/12/countdown-at-mission.html",
+      "morty_url": "https://morty.app/attraction/9136",
+      "notes": "Thought it was first no clues. 2,240 points.",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 46,
+      "url": "https://escape.thingelstad.com/room/2023-01-06/diamond-dilemma/",
+      "game": "Diamond Dilemma",
+      "date": "2023-01-06",
+      "status": "Escaped",
+      "time_left_minutes": 17.233333333333334,
+      "company": "Missing Pieces Escape Games",
+      "location": {
+        "name": "Missing Pieces Escape Games (Edina)",
+        "city": "Edina",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.862888,
+        "lng": -93.356817
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler",
+        "Nora"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.missingpiecesmn.com/",
+      "blog_url": "https://www.thingelstad.com/2023/01/06/we-escaped-the.html",
+      "morty_url": "https://morty.app/attraction/4592",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 45,
+      "url": "https://escape.thingelstad.com/room/2022-12-20/cuckoos-clock/",
+      "game": "Cuckoo’s Clock",
+      "date": "2022-12-20",
+      "status": "Escaped",
+      "time_left_minutes": 13.6,
+      "company": "Missing Pieces Escape Games",
+      "location": {
+        "name": "Missing Pieces Escape Games (Edina)",
+        "city": "Edina",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.862888,
+        "lng": -93.356817
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler",
+        "Lisa",
+        "Ellie",
+        "Joe",
+        "Samantha"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.missingpiecesmn.com/",
+      "blog_url": "https://www.thingelstad.com/2022/12/20/we-got-together.html",
+      "morty_url": "https://morty.app/attraction/1469",
+      "notes": "With the Thiegs",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 44,
+      "url": "https://escape.thingelstad.com/room/2022-08-06/the-mafia/",
+      "game": "The Mafia",
+      "date": "2022-08-06",
+      "status": "Escaped",
+      "time_left_minutes": 21.266666666666666,
+      "company": "Reykjavik Escape",
+      "location": {
+        "name": "Reykjavik Escape (Reykjavik)",
+        "city": "Reykjavik",
+        "region": null,
+        "country": "Iceland",
+        "lat": 64.144953,
+        "lng": -21.911806
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.reykjavikescape.is/en/",
+      "blog_url": "https://www.thingelstad.com/2022/08/06/we-escaped-from.html",
+      "morty_url": "https://morty.app/attraction/26343",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 43,
+      "url": "https://escape.thingelstad.com/room/2022-06-10/journey-through-eleks-hollow/",
+      "game": "Journey Through Elek’s Hollow",
+      "date": "2022-06-10",
+      "status": "Completed",
+      "time_left_minutes": null,
+      "company": "Escape Code",
+      "location": {
+        "name": "Escape Code (Branson)",
+        "city": "Branson",
+        "region": "Missouri",
+        "country": "United States",
+        "lat": 36.6437,
+        "lng": -93.2185
+      },
+      "players": [
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Tyler Birthday Trip",
+          "url": "https://escape.thingelstad.com/rooms/?trip=tyler-birthday-trip"
+        }
+      ],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Medieval"
+      ],
+      "official_url": "https://www.escapecode.tv/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/7106",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 42,
+      "url": "https://escape.thingelstad.com/room/2022-06-06/pursuit-of-steam/",
+      "game": "Pursuit of Steam",
+      "date": "2022-06-06",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Cryptex Branson Escape Rooms",
+      "location": {
+        "name": "Cryptex Branson Escape Rooms (Branson)",
+        "city": "Branson",
+        "region": "Missouri",
+        "country": "United States",
+        "lat": 36.6429,
+        "lng": -93.250695
+      },
+      "players": [
+        "Tammy",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Tyler Birthday Trip",
+          "url": "https://escape.thingelstad.com/rooms/?trip=tyler-birthday-trip"
+        }
+      ],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": null,
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/4129",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 41,
+      "url": "https://escape.thingelstad.com/room/2022-03-21/timeliner-train-through-time/",
+      "game": "Timeliner: Train Through Time",
+      "date": "2022-03-21",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "The Escape Game",
+      "location": {
+        "name": "The Escape Game (Nashville)",
+        "city": "Nashville",
+        "region": "Tennessee",
+        "country": "United States",
+        "lat": 36.163498,
+        "lng": -86.777078
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Nominee (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Nominee (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Nominee (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        }
+      ],
+      "themes": [
+        "Train"
+      ],
+      "official_url": "https://theescapegame.com/nashville/escape-rooms/ruins/",
+      "blog_url": "https://www.thingelstad.com/2022/03/21/escape-game-timeliner.html",
+      "morty_url": "https://morty.app/attraction/13067",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 40,
+      "url": "https://escape.thingelstad.com/room/2022-02-26/grandpas-workshop/",
+      "game": "Grandpa’s Workshop",
+      "date": "2022-02-26",
+      "status": "Completed",
+      "time_left_minutes": null,
+      "company": "Itasca Historical Society",
+      "location": {
+        "name": "Itasca Historical Society (Grand Rapids)",
+        "city": "Grand Rapids",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 47.234047,
+        "lng": -93.528742
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler",
+        "Isaiah",
+        "Tiffany",
+        "Andrew"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.grescaperooms.com/",
+      "blog_url": null,
+      "morty_url": null,
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 39,
+      "url": "https://escape.thingelstad.com/room/2022-02-12/video-game-mayhem/",
+      "game": "Video Game Mayhem",
+      "date": "2022-02-12",
+      "status": "Escaped",
+      "time_left_minutes": 3.0166666666666666,
+      "company": "Trapped Puzzle Rooms",
+      "location": {
+        "name": "Trapped Puzzle Rooms (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.924561,
+        "lng": -93.167266
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Video Game"
+      ],
+      "official_url": "https://www.trappedpuzzlerooms.com/",
+      "blog_url": "https://www.thingelstad.com/2022/02/12/we-escaped-video.html",
+      "morty_url": "https://morty.app/attraction/10174",
+      "notes": "Not setup for kids? Says 2019 was setup for kids.",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 38,
+      "url": "https://escape.thingelstad.com/room/2022-01-04/robot-rampage/",
+      "game": "Robot Rampage",
+      "date": "2022-01-04",
+      "status": "Escaped",
+      "time_left_minutes": 0.4,
+      "company": "Trapped Puzzle Rooms",
+      "location": {
+        "name": "Trapped Puzzle Rooms (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.924561,
+        "lng": -93.167266
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Robots"
+      ],
+      "official_url": "https://www.trappedpuzzlerooms.com/",
+      "blog_url": "https://www.thingelstad.com/2022/01/03/we-just-barely.html",
+      "morty_url": "https://morty.app/attraction/13380",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 37,
+      "url": "https://escape.thingelstad.com/room/2021-10-22/alices-white-rabbit-rescue/",
+      "game": "Alice’s White Rabbit Rescue",
+      "date": "2021-10-22",
+      "status": "Escaped",
+      "time_left_minutes": 3.3333333333333335,
+      "company": "Twisted Room Escapes",
+      "location": {
+        "name": "Twisted Room Escapes (Indianapolis)",
+        "city": "Indianapolis",
+        "region": "Indiana",
+        "country": "United States",
+        "lat": 39.692815,
+        "lng": -86.110239
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.twistedroomescapes.com/index.php/escape-rooms/alice",
+      "blog_url": "https://www.thingelstad.com/2021/10/22/we-completed-alices.html",
+      "morty_url": "https://morty.app/attraction/1725",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 36,
+      "url": "https://escape.thingelstad.com/room/2021-08-21/rockn-the-50s/",
+      "game": "Rock’n the 50s",
+      "date": "2021-08-21",
+      "status": "Escaped",
+      "time_left_minutes": 20,
+      "company": "Itasca Historical Society",
+      "location": {
+        "name": "Itasca Historical Society (Grand Rapids)",
+        "city": "Grand Rapids",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 47.234047,
+        "lng": -93.528742
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler",
+        "Isaiah",
+        "Tiffany",
+        "Andrew"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.grescaperooms.com/",
+      "blog_url": "https://www.thingelstad.com/2021/08/21/we-won-the.html",
+      "morty_url": null,
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 35,
+      "url": "https://escape.thingelstad.com/room/2021-08-08/mona-lisa/",
+      "game": "Mona Lisa",
+      "date": "2021-08-08",
+      "status": "Escaped",
+      "time_left_minutes": 3.7333333333333334,
+      "company": "Greatest Caper",
+      "location": {
+        "name": "Greatest Caper (Montpelier)",
+        "city": "Montpelier",
+        "region": "Maine",
+        "country": "United States",
+        "lat": 44.2601,
+        "lng": -69.817
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Heist"
+      ],
+      "official_url": "https://thegreatestcaper.com/",
+      "blog_url": "https://www.thingelstad.com/2021/08/08/we-saved-the.html",
+      "morty_url": "https://morty.app/attraction/3332",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 34,
+      "url": "https://escape.thingelstad.com/room/2021-03-11/evil-robot/",
+      "game": "Evil Robot",
+      "date": "2021-03-11",
+      "status": "Escaped",
+      "time_left_minutes": 0.5166666666666667,
+      "company": "Nemesis Club",
+      "location": {
+        "name": "Nemesis Club (Phoenix)",
+        "city": "Phoenix",
+        "region": "Arizona",
+        "country": "United States",
+        "lat": 33.676212,
+        "lng": -111.965571
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Finalist (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Finalist (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "TERPECA: Finalist (2025)",
+          "organization": "TERPECA",
+          "year": 2025,
+          "url": "https://terpeca.com/2025/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Top Rooms (2021)",
+          "organization": "TERPECA",
+          "year": 2021,
+          "url": "https://terpeca.com/2021/"
+        },
+        {
+          "name": "Morty: Best of Morty (2023)",
+          "organization": "Morty",
+          "year": 2023,
+          "url": "https://morty.app/blog/best-of-morty-2023"
+        },
+        {
+          "name": "Morty: Best of Morty (2024)",
+          "organization": "Morty",
+          "year": 2024,
+          "url": "https://morty.app/blog/best-of-morty-2024"
+        },
+        {
+          "name": "Morty: Best of Morty (2022)",
+          "organization": "Morty",
+          "year": 2022,
+          "url": "https://morty.app/blog/the-2022-morty-top-rooms"
+        },
+        {
+          "name": "Golden Lock Awards: Winners (2024)",
+          "organization": "Golden Lock Awards",
+          "year": 2024,
+          "url": "https://roomescapeartist.com/2024/04/30/2024-golden-lock-awards/"
+        }
+      ],
+      "themes": [
+        "Robots"
+      ],
+      "official_url": "https://thenemesisclub.com/",
+      "blog_url": "https://www.thingelstad.com/2021/03/11/nemesis-club-evil.html",
+      "morty_url": "https://morty.app/attraction/7362",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 33,
+      "url": "https://escape.thingelstad.com/room/2021-02-14/titanic-room/",
+      "game": "Titanic Room",
+      "date": "2021-02-14",
+      "status": "Escaped",
+      "time_left_minutes": 15.516666666666667,
+      "company": "Escape Room Palm Springs",
+      "location": {
+        "name": "Escape Room Palm Springs (Palm Springs)",
+        "city": "Palm Springs",
+        "region": "California",
+        "country": "United States",
+        "lat": 33.8303,
+        "lng": -116.5453
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://escapeps.com/",
+      "blog_url": "https://www.thingelstad.com/2021/02/14/we-did-the.html",
+      "morty_url": "https://morty.app/attraction/3598",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 32,
+      "url": "https://escape.thingelstad.com/room/2020-04-26/escape-at-home/",
+      "game": "Escape At Home",
+      "date": "2020-04-26",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Trapped Puzzle Rooms",
+      "location": {
+        "name": "Trapped Puzzle Rooms (Online)",
+        "city": "Online",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": null,
+        "lng": null
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.trappedpuzzlerooms.com/",
+      "blog_url": null,
+      "morty_url": null,
+      "notes": "Game played online using Discord during the pandemic. ",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 31,
+      "url": "https://escape.thingelstad.com/room/2020-01-05/the-vault/",
+      "game": "The Vault",
+      "date": "2020-01-05",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Puzzleworks",
+      "location": {
+        "name": "Puzzleworks (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.9778,
+        "lng": -93.265
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.puzzle.works/",
+      "blog_url": "https://www.thingelstad.com/2020/01/05/we-had-a.html",
+      "morty_url": "https://morty.app/attraction/1566",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 30,
+      "url": "https://escape.thingelstad.com/room/2019-12-07/nutcracker-nightmare/",
+      "game": "Nutcracker Nightmare",
+      "date": "2019-12-07",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Trapped Puzzle Rooms",
+      "location": {
+        "name": "Trapped Puzzle Rooms (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.924561,
+        "lng": -93.167266
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.trappedpuzzlerooms.com/",
+      "blog_url": "https://www.thingelstad.com/2019/12/07/we-had-a.html",
+      "morty_url": "https://morty.app/attraction/10177",
+      "notes": "Holiday room?",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 29,
+      "url": "https://escape.thingelstad.com/room/2019-07-23/beasleys-billions/",
+      "game": "Beasley’s Billions",
+      "date": "2019-07-23",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Tick Tock Escape Rooms",
+      "location": {
+        "name": "Tick Tock Escape Rooms (Kansas City)",
+        "city": "Kansas City",
+        "region": "Missouri",
+        "country": "United States",
+        "lat": 38.927925,
+        "lng": -94.660115
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Soccer in Kansas City",
+          "url": "https://escape.thingelstad.com/trip/soccer-in-kansas-city/"
+        }
+      ],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://ticktockescaperoom.com",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/1690",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 28,
+      "url": "https://escape.thingelstad.com/room/2019-07-22/the-toy-makers-shop/",
+      "game": "The Toy Maker’s Shop",
+      "date": "2019-07-22",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Escape Artists KC",
+      "location": {
+        "name": "Escape Artists KC (Kansas City)",
+        "city": "Kansas City",
+        "region": "Missouri",
+        "country": "United States",
+        "lat": 39.0997,
+        "lng": -94.5786
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [
+        {
+          "name": "Soccer in Kansas City",
+          "url": "https://escape.thingelstad.com/trip/soccer-in-kansas-city/"
+        }
+      ],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": null,
+      "blog_url": "https://www.thingelstad.com/2019/07/22/we-solved-the.html",
+      "morty_url": "https://morty.app/attraction/4192",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 27,
+      "url": "https://escape.thingelstad.com/room/2019-04-27/video-game-mayhem/",
+      "game": "Video Game Mayhem",
+      "date": "2019-04-27",
+      "status": "Escaped",
+      "time_left_minutes": 7,
+      "company": "Trapped Puzzle Rooms",
+      "location": {
+        "name": "Trapped Puzzle Rooms (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.924561,
+        "lng": -93.167266
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Video Game"
+      ],
+      "official_url": "https://www.trappedpuzzlerooms.com/",
+      "blog_url": "https://www.thingelstad.com/2019/04/26/we-had-a.html",
+      "morty_url": "https://morty.app/attraction/10174",
+      "notes": "Beta testing new room!",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 26,
+      "url": "https://escape.thingelstad.com/room/2019-02-16/quest-for-the-amulet-at-windmere-castle/",
+      "game": "Quest for the Amulet at Windmere Castle",
+      "date": "2019-02-16",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Escape MSP",
+      "location": {
+        "name": "Escape MSP (Lakeville)",
+        "city": "Lakeville",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.6497,
+        "lng": -93.2427
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Medical"
+      ],
+      "official_url": null,
+      "blog_url": "https://www.thingelstad.com/2019/02/16/we-played-quest.html",
+      "morty_url": null,
+      "notes": "Score 412.5",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 25,
+      "url": "https://escape.thingelstad.com/room/2019-01-19/operation-casino/",
+      "game": "Operation: Casino",
+      "date": "2019-01-19",
+      "status": "Escaped",
+      "time_left_minutes": 15,
+      "company": "Breakout Games",
+      "location": {
+        "name": "Breakout Games (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.9778,
+        "lng": -93.265
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Hector",
+        "Michelle",
+        "Denny",
+        "Corinne",
+        "Max",
+        "Angie"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Heist"
+      ],
+      "official_url": "https://breakoutgames.com/minneapolis/rooms/#roomCasino",
+      "blog_url": "https://www.thingelstad.com/2019/01/21/tammys-sisters-and.html",
+      "morty_url": "https://morty.app/attraction/2443",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 24,
+      "url": "https://escape.thingelstad.com/room/2019-01-06/final-frontier/",
+      "game": "Final Frontier",
+      "date": "2019-01-06",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Missing Pieces Escape Games",
+      "location": {
+        "name": "Missing Pieces Escape Games (Edina)",
+        "city": "Edina",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.862888,
+        "lng": -93.356817
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Space"
+      ],
+      "official_url": "https://www.missingpiecesmn.com/",
+      "blog_url": "https://www.thingelstad.com/2019/01/06/we-went-back.html",
+      "morty_url": "https://morty.app/attraction/1470",
+      "notes": "Redo of Escape Room, jamie birthday",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 23,
+      "url": "https://escape.thingelstad.com/room/2019-01-05/diagonal-alley/",
+      "game": "Diagonal Alley",
+      "date": "2019-01-05",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Trapped Puzzle Rooms",
+      "location": {
+        "name": "Trapped Puzzle Rooms (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.953224,
+        "lng": -93.287803
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler",
+        "Lisa",
+        "Joe",
+        "Ellie",
+        "Samantha",
+        "Jake"
+      ],
+      "trips": [],
+      "lists": [
+        {
+          "name": "Top Twin Cities Rooms",
+          "url": "https://escape.thingelstad.com/list/3-top-twin-cities-rooms/"
+        }
+      ],
+      "awards": [],
+      "themes": [
+        "Magic"
+      ],
+      "official_url": "https://www.trappedpuzzlerooms.com/",
+      "blog_url": "https://www.thingelstad.com/2019/01/06/family-friends-joined.html",
+      "morty_url": "https://morty.app/attraction/3409",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 22,
+      "url": "https://escape.thingelstad.com/room/2018-12-20/spies-vs-spies/",
+      "game": "Spies vs. Spies",
+      "date": "2018-12-20",
+      "status": "Completed",
+      "time_left_minutes": null,
+      "company": "Trapped Puzzle Rooms",
+      "location": {
+        "name": "Trapped Puzzle Rooms (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.924561,
+        "lng": -93.167266
+      },
+      "players": [
+        "Jamie",
+        "Liam",
+        "Andy",
+        "Tor",
+        "Nathaniel",
+        "Sam",
+        "Kathy",
+        "Briana",
+        "Dan",
+        "Amy",
+        "Ian",
+        "Chad"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Espionage"
+      ],
+      "official_url": "https://www.trappedpuzzlerooms.com/",
+      "blog_url": "https://www.thingelstad.com/2018/12/19/had-a-great.html",
+      "morty_url": "https://morty.app/attraction/45488",
+      "notes": "SPS Team Event!",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 21,
+      "url": "https://escape.thingelstad.com/room/2018-12-05/spies-vs-spies/",
+      "game": "Spies vs. Spies",
+      "date": "2018-12-05",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Trapped Puzzle Rooms",
+      "location": {
+        "name": "Trapped Puzzle Rooms (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.924561,
+        "lng": -93.167266
+      },
+      "players": [
+        "Mazie",
+        "Gigi",
+        "Ava"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Espionage"
+      ],
+      "official_url": "https://www.trappedpuzzlerooms.com/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/45488",
+      "notes": "Mazie’s Party",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 20,
+      "url": "https://escape.thingelstad.com/room/2018-11-24/final-frontier/",
+      "game": "Final Frontier",
+      "date": "2018-11-24",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Missing Pieces Escape Games",
+      "location": {
+        "name": "Missing Pieces Escape Games (Edina)",
+        "city": "Edina",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.862888,
+        "lng": -93.356817
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Space"
+      ],
+      "official_url": "https://www.missingpiecesmn.com/",
+      "blog_url": "https://www.thingelstad.com/2018/11/24/we-tried-the.html",
+      "morty_url": "https://morty.app/attraction/1470",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 19,
+      "url": "https://escape.thingelstad.com/room/2018-09-09/its-all-fun-games/",
+      "game": "It’s All Fun & Games",
+      "date": "2018-09-09",
+      "status": "Completed",
+      "time_left_minutes": -5,
+      "company": "Trapped Puzzle Rooms",
+      "location": {
+        "name": "Trapped Puzzle Rooms (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.953224,
+        "lng": -93.287803
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.trappedpuzzlerooms.com/",
+      "blog_url": "https://www.thingelstad.com/2018/09/09/it-took-us.html",
+      "morty_url": "https://morty.app/attraction/2255",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 18,
+      "url": "https://escape.thingelstad.com/room/2018-08-12/the-wall/",
+      "game": "The Wall",
+      "date": "2018-08-12",
+      "status": "Escaped",
+      "time_left_minutes": 2.1166666666666667,
+      "company": "Enigma Escape Rooms",
+      "location": {
+        "name": "Enigma Escape Rooms (Buffalo)",
+        "city": "Buffalo",
+        "region": "New York",
+        "country": "United States",
+        "lat": 42.8864,
+        "lng": -78.8784
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://enigmabuffalo.com/",
+      "blog_url": "https://www.thingelstad.com/2018/08/12/we-finished-our.html",
+      "morty_url": null,
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 17,
+      "url": "https://escape.thingelstad.com/room/2018-07-27/ruin-raiders/",
+      "game": "Ruin Raiders",
+      "date": "2018-07-27",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Missing Pieces Escape Games",
+      "location": {
+        "name": "Missing Pieces Escape Games (Edina)",
+        "city": "Edina",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.862888,
+        "lng": -93.356817
+      },
+      "players": [
+        "Jamie",
+        "Tammy"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Adventure"
+      ],
+      "official_url": "https://www.missingpiecesmn.com/",
+      "blog_url": "https://www.thingelstad.com/2018/07/27/041311.html",
+      "morty_url": "https://morty.app/attraction/4593",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 16,
+      "url": "https://escape.thingelstad.com/room/2018-06-25/the-search-for-atlantis/",
+      "game": "The Search for Atlantis",
+      "date": "2018-06-25",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Escape Frenzy",
+      "location": {
+        "name": "Escape Frenzy (Edina)",
+        "city": "Edina",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.8897,
+        "lng": -93.3499
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": null,
+      "blog_url": "https://www.thingelstad.com/2018/06/25/013826.html",
+      "morty_url": "https://morty.app/attraction/1014",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 15,
+      "url": "https://escape.thingelstad.com/room/2018-05-20/mission-mars/",
+      "game": "Mission: Mars",
+      "date": "2018-05-20",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "The Escape Game",
+      "location": {
+        "name": "The Escape Game (Chicago)",
+        "city": "Chicago",
+        "region": "Illinois",
+        "country": "United States",
+        "lat": 41.8934,
+        "lng": -87.626383
+      },
+      "players": [
+        "Jamie",
+        "Isaiah"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Nominee (2020)",
+          "organization": "TERPECA",
+          "year": 2020,
+          "url": "https://terpeca.com/2020/"
+        },
+        {
+          "name": "TERPECA: Nominee (2019)",
+          "organization": "TERPECA",
+          "year": 2019,
+          "url": "https://terpeca.com/2019/"
+        }
+      ],
+      "themes": [
+        "Space"
+      ],
+      "official_url": "https://theescapegamechicago.com/escape-rooms/mission-mars/",
+      "blog_url": "https://www.thingelstad.com/2018/05/20/just-finished-the.html",
+      "morty_url": "https://morty.app/attraction/2791",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 14,
+      "url": "https://escape.thingelstad.com/room/2018-05-05/enchanted-forest/",
+      "game": "Enchanted Forest",
+      "date": "2018-05-05",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Zero Hour Escape Rooms",
+      "location": {
+        "name": "Zero Hour Escape Rooms (Duluth)",
+        "city": "Duluth",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 46.7867,
+        "lng": -92.1005
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://minneapolis.zerohourescaperooms.com/",
+      "blog_url": "https://www.thingelstad.com/2018/05/05/we-escaped-from.html",
+      "morty_url": "https://morty.app/attraction/40416",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 13,
+      "url": "https://escape.thingelstad.com/room/2018-04-05/gold-rush/",
+      "game": "Gold Rush",
+      "date": "2018-04-05",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "The Escape Game",
+      "location": {
+        "name": "The Escape Game (Chicago)",
+        "city": "Chicago",
+        "region": "Illinois",
+        "country": "United States",
+        "lat": 41.8934,
+        "lng": -87.626383
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [
+        {
+          "name": "TERPECA: Nominee (2020)",
+          "organization": "TERPECA",
+          "year": 2020,
+          "url": "https://terpeca.com/2020/"
+        },
+        {
+          "name": "TERPECA: Nominee (2024)",
+          "organization": "TERPECA",
+          "year": 2024,
+          "url": "https://terpeca.com/2024/"
+        },
+        {
+          "name": "TERPECA: Nominee (2022)",
+          "organization": "TERPECA",
+          "year": 2022,
+          "url": "https://terpeca.com/2022/"
+        },
+        {
+          "name": "TERPECA: Nominee (2023)",
+          "organization": "TERPECA",
+          "year": 2023,
+          "url": "https://terpeca.com/2023/"
+        },
+        {
+          "name": "TERPECA: Finalist (2019)",
+          "organization": "TERPECA",
+          "year": 2019,
+          "url": "https://terpeca.com/2019/"
+        }
+      ],
+      "themes": [],
+      "official_url": "https://theescapegamechicago.com/escape-rooms/mission-mars/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/5936",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 12,
+      "url": "https://escape.thingelstad.com/room/2018-04-01/the-circus/",
+      "game": "The Circus",
+      "date": "2018-04-01",
+      "status": "Escaped",
+      "time_left_minutes": 5,
+      "company": "D.O.A. Escape Rooms",
+      "location": {
+        "name": "D.O.A. Escape Rooms (Wisconsin Dells)",
+        "city": "Wisconsin Dells",
+        "region": "Wisconsin",
+        "country": "United States",
+        "lat": 43.6275,
+        "lng": -89.771
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Circus"
+      ],
+      "official_url": "https://www.doaroomescape.com/the-rooms/",
+      "blog_url": "https://www.thingelstad.com/2018/04/01/we-won-the.html",
+      "morty_url": "https://morty.app/attraction/5032",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 11,
+      "url": "https://escape.thingelstad.com/room/2017-12-10/a-very-potter-escape-room/",
+      "game": "A Very Potter Escape Room",
+      "date": "2017-12-10",
+      "status": "Escaped",
+      "time_left_minutes": 6,
+      "company": "Trapped Puzzle Rooms",
+      "location": {
+        "name": "Trapped Puzzle Rooms (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.924561,
+        "lng": -93.167266
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler",
+        "Lisa",
+        "Joe",
+        "Ellie",
+        "Samantha",
+        "Jake"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Magic"
+      ],
+      "official_url": "https://www.trappedpuzzlerooms.com/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/10173",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 10,
+      "url": "https://escape.thingelstad.com/room/2017-08-20/the-oval-ish-office/",
+      "game": "The Oval-ish Office",
+      "date": "2017-08-20",
+      "status": "Escaped",
+      "time_left_minutes": 0.2,
+      "company": "Red Herring Escape Room",
+      "location": {
+        "name": "Red Herring Escape Room (St. Louis)",
+        "city": "St. Louis",
+        "region": "Missouri",
+        "country": "United States",
+        "lat": 38.627,
+        "lng": -90.1994
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": null,
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/3927",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 9,
+      "url": "https://escape.thingelstad.com/room/2017-06-29/barber-shop/",
+      "game": "Barber Shop",
+      "date": "2017-06-29",
+      "status": "Escaped",
+      "time_left_minutes": 2.8333333333333335,
+      "company": "Grand Haven Room Escape",
+      "location": {
+        "name": "Grand Haven Room Escape (Grand Haven)",
+        "city": "Grand Haven",
+        "region": "Michigan",
+        "country": "United States",
+        "lat": 43.067342,
+        "lng": -86.216261
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": null,
+      "blog_url": "https://www.thingelstad.com/2017/06/29/180623.html",
+      "morty_url": "https://morty.app/attraction/4453",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 8,
+      "url": "https://escape.thingelstad.com/room/2017-06-04/mad-tea-party/",
+      "game": "Mad Tea Party",
+      "date": "2017-06-04",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Zero Hour Escape Rooms",
+      "location": {
+        "name": "Zero Hour Escape Rooms (St. Paul)",
+        "city": "St. Paul",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.9537,
+        "lng": -93.09
+      },
+      "players": [
+        "Mazie",
+        "Gigi",
+        "Ellie",
+        "Anna"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://minneapolis.zerohourescaperooms.com/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/4896",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 7,
+      "url": "https://escape.thingelstad.com/room/2017-01-15/ivans-will/",
+      "game": "Ivan’s Will",
+      "date": "2017-01-15",
+      "status": "Completed",
+      "time_left_minutes": null,
+      "company": "Kato Escape",
+      "location": {
+        "name": "Kato Escape (Mankato)",
+        "city": "Mankato",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.1636,
+        "lng": -93.9994
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler",
+        "Isaiah",
+        "Tiffany",
+        "Andrew"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": null,
+      "blog_url": null,
+      "morty_url": null,
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 6,
+      "url": "https://escape.thingelstad.com/room/2016-12-31/the-zen-room/",
+      "game": "The Zen Room",
+      "date": "2016-12-31",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Clue Pursuit",
+      "location": {
+        "name": "Clue Pursuit (Springfield)",
+        "city": "Springfield",
+        "region": "Missouri",
+        "country": "United States",
+        "lat": 37.184793,
+        "lng": -93.295487
+      },
+      "players": [
+        "Eric",
+        "Rachel",
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler",
+        "Lisa L"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": null,
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/35179",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 5,
+      "url": "https://escape.thingelstad.com/room/2016-12-22/james-bond/",
+      "game": "James Bond",
+      "date": "2016-12-22",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Escape the Room",
+      "location": {
+        "name": "Escape the Room (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.9778,
+        "lng": -93.265
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Michelle",
+        "Hector",
+        "Max",
+        "Angie",
+        "Corinne",
+        "Denny",
+        "Kaye"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Espionage"
+      ],
+      "official_url": null,
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/2542",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 4,
+      "url": "https://escape.thingelstad.com/room/2016-10-02/the-bunker/",
+      "game": "The Bunker",
+      "date": "2016-10-02",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Fox in a Box",
+      "location": {
+        "name": "Fox in a Box (Chicago)",
+        "city": "Chicago",
+        "region": "Illinois",
+        "country": "United States",
+        "lat": 41.872068,
+        "lng": -87.629255
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie",
+        "Tyler"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.foxinaboxchicago.com",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/8254",
+      "notes": "First room with Tyler",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 3,
+      "url": "https://escape.thingelstad.com/room/2016-08-24/duprees-office/",
+      "game": "Dupree’s Office",
+      "date": "2016-08-24",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Escape MSP",
+      "location": {
+        "name": "Escape MSP (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.9778,
+        "lng": -93.265
+      },
+      "players": [
+        "Jamie",
+        "Tammy",
+        "Mazie"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [
+        "Espionage"
+      ],
+      "official_url": null,
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/11677",
+      "notes": "First room with Mazie",
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 2,
+      "url": "https://escape.thingelstad.com/room/2016-07-29/the-maine-room/",
+      "game": "The Maine Room",
+      "date": "2016-07-29",
+      "status": "Try again",
+      "time_left_minutes": null,
+      "company": "Maine Escape Games",
+      "location": {
+        "name": "Maine Escape Games (Portland)",
+        "city": "Portland",
+        "region": "Maine",
+        "country": "United States",
+        "lat": 43.629435,
+        "lng": -70.328747
+      },
+      "players": [
+        "Jamie",
+        "Tammy"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://web.archive.org/web/20160320072900/http://maineescapegames.com/",
+      "blog_url": "https://www.thingelstad.com/2016/07/30/025230.html",
+      "morty_url": "https://morty.app/attraction/10292",
+      "notes": null,
+      "commentary": "So many locks. Really impossible to do for two players. ",
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    },
+    {
+      "number": 1,
+      "url": "https://escape.thingelstad.com/room/2016-07-11/the-library/",
+      "game": "The Library",
+      "date": "2016-07-11",
+      "status": "Escaped",
+      "time_left_minutes": null,
+      "company": "Trapped Puzzle Rooms",
+      "location": {
+        "name": "Trapped Puzzle Rooms (Minneapolis)",
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States",
+        "lat": 44.953224,
+        "lng": -93.287803
+      },
+      "players": [
+        "Jamie",
+        "Tammy"
+      ],
+      "trips": [],
+      "lists": [],
+      "awards": [],
+      "themes": [],
+      "official_url": "https://www.trappedpuzzlerooms.com/",
+      "blog_url": null,
+      "morty_url": "https://morty.app/attraction/34804",
+      "notes": null,
+      "commentary": null,
+      "rating": {
+        "average": null,
+        "count": 0,
+        "best_things": 0
+      },
+      "reviews": []
+    }
+  ]
+}

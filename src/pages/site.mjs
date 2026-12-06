@@ -4,13 +4,14 @@ import { DAILY_QUOTA, HOURLY_LIMIT, ISSUER, PACKAGE_VERSION, RESOURCE, SERVER_NA
 import { html, json } from '../http.mjs';
 import { LEGACY_VERSIONS, MODERN_VERSION, SUPPORTED_VERSIONS } from '../mcp/server.mjs';
 import { VIEW_PHOTO_DECLARATION } from '../mcp/photos.mjs';
+import { ESCAPE_DECLARATIONS, ESCAPE_ROOMS_URL } from '../mcp/escape.mjs';
 import { listPrompts } from '../mcp/prompts.mjs';
 import { RESOURCE_TEMPLATES } from '../mcp/resources.mjs';
 import { escapeHtml, page } from './layout.mjs';
 
 const PUBLIC = { 'cache-control': 'public, max-age=300' };
 const DESCRIPTION =
-  "Jamie Thingelstad's archive for your AI: The Weekly Thing, the blog, the Another Thing podcast, Things I've built and Linking Things, through the Model Context Protocol.";
+  "Jamie Thingelstad's archive for your AI: The Weekly Thing, the blog, the Another Thing podcast, Things I've built and Linking Things, with the Escaping Things escape room log, through the Model Context Protocol.";
 
 function endpoint() {
   return `<p class="endpoint">${escapeHtml(RESOURCE)}</p>`;
@@ -25,7 +26,7 @@ export function homePage() {
       analytics: true,
       description: DESCRIPTION,
       body: `<h1>${SERVER_TITLE}</h1>
-<p class="lede">Jamie Thingelstad's archive, for your AI. More than twenty years of <a href="https://weekly.thingelstad.com/?ref=mcp-about">The Weekly Thing</a>, <a href="https://www.thingelstad.com/?ref=mcp-about">the blog</a>, the <a href="https://another.thingelstad.com/?ref=mcp-about">Another Thing</a> podcast, <a href="https://thingelstad.xyz/?ref=mcp-about">Things I've built</a> and <a href="https://links.thingelstad.xyz/?ref=mcp-about">Linking Things</a>, through the Model Context Protocol.</p>
+<p class="lede">Jamie Thingelstad's archive, for your AI. More than twenty years of <a href="https://weekly.thingelstad.com/?ref=mcp-about">The Weekly Thing</a>, <a href="https://www.thingelstad.com/?ref=mcp-about">the blog</a>, the <a href="https://another.thingelstad.com/?ref=mcp-about">Another Thing</a> podcast, <a href="https://thingelstad.xyz/?ref=mcp-about">Things I've built</a> and <a href="https://links.thingelstad.xyz/?ref=mcp-about">Linking Things</a>, with <a href="https://escape.thingelstad.com/?ref=mcp-about">Escaping Things</a>, the log of every escape room the family team has played, through the Model Context Protocol.</p>
 <p>Add this address to Claude, ChatGPT, Claude Code, Codex or any MCP client:</p>
 ${endpoint()}
 <p>Your AI can then search, read, count and trace across the archive, look at its photos, and link you to every source it uses. It reads; it never writes.</p>
@@ -38,6 +39,7 @@ ${endpoint()}
   <li>Has Jamie ever linked to this site, and what did Jamie say about it?</li>
   <li>Show me photos of bike rides along Minnehaha Creek.</li>
   <li>What books was Jamie reading in 2024?</li>
+  <li>Which escape rooms did the Escaping Things team rate highest, and what is their win rate?</li>
 </ul>
 <h2>Fair use</h2>
 <p>Each reader has ${DAILY_QUOTA} calls a day (${DAILY_QUOTA * 2} for Weekly Thing supporting members) and at most ${HOURLY_LIMIT} in any hour. A busy research session uses a few dozen. <a href="/account/">Your account</a> shows today's count, your connected apps and your recent calls.</p>
@@ -102,6 +104,7 @@ export async function toolsPage(deps) {
     listed = null;
   }
   const tools = listed ? [...listed.tools, VIEW_PHOTO_DECLARATION] : [];
+  const roomsUrl = new URL(ESCAPE_ROOMS_URL);
   const version = listed ? `${PACKAGE_VERSION}+tools.${String(listed.fingerprint).slice(0, 8)}` : PACKAGE_VERSION;
   return html(
     200,
@@ -115,8 +118,11 @@ export async function toolsPage(deps) {
 ${
   tools.length
     ? `<ul class="tools">${tools.map(toolItem).join('\n')}</ul>`
-    : '<p class="notice">The tool list cannot be read right now. Try again in a minute.</p>'
+    : '<p class="notice">The archive tool list cannot be read right now. Try again in a minute.</p>'
 }
+<h2>Escaping Things</h2>
+<p><a href="https://escape.thingelstad.com/?ref=mcp-tools">Escaping Things</a> is the log of every escape room Jamie's family team has played: the results, the players, the places and every player's review. These tools read its open data file, <a href="${escapeHtml(roomsUrl.href)}">${escapeHtml(roomsUrl.host + roomsUrl.pathname)}</a>, and read it again every 15 minutes, so a room on the site is here soon after.</p>
+<ul class="tools">${ESCAPE_DECLARATIONS.map(toolItem).join('\n')}</ul>
 <h2>Resources</h2>
 <p>Things a client can attach as context without a tool call.</p>
 <ul class="tools">${RESOURCE_TEMPLATES.map(
@@ -188,9 +194,12 @@ export function llmsTxt() {
 
 The MCP endpoint is ${RESOURCE} (Streamable HTTP, OAuth 2.1). Weekly Thing subscribers sign in with an emailed code.
 
+Three of its tools, escape_rooms, escape_room and escape_stats, read Escaping Things, the log of every escape room Jamie's family team has played, from its open data file ${ESCAPE_ROOMS_URL}.
+
 - [Connect](${ISSUER}/connect/): steps for Claude, ChatGPT, Claude Code, Codex and other clients
 - [Tools](${ISSUER}/tools/): every tool, resource and prompt
 - [Server card](${ISSUER}/mcp/server-card)
+- [Escaping Things](https://escape.thingelstad.com/): the escape room log the escape_rooms, escape_room and escape_stats tools read
 - [Source](https://github.com/jthingelstad/mcp.thingelstad.com)
 `
   };
