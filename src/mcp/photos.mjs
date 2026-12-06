@@ -89,10 +89,12 @@ export function sniffImage(buffer) {
 
 // Fetches an image, following up to three redirects that stay on photo hosts.
 // The micro.blog resizer is reached only from a URL built here.
+// timeoutMs bounds the whole fetch: every hop and the body share one signal.
 async function fetchImage(url, { fetchImpl, timeoutMs, allow = photoUrl }) {
+  const signal = AbortSignal.timeout(timeoutMs);
   let next = url;
   for (let hop = 0; hop < 4; hop += 1) {
-    const response = await fetchImpl(next, { redirect: 'manual', signal: AbortSignal.timeout(timeoutMs) });
+    const response = await fetchImpl(next, { redirect: 'manual', signal });
     if (response.status >= 300 && response.status < 400) {
       const location = response.headers.get('location');
       const target = location ? allow(new URL(location, next).href) : null;
