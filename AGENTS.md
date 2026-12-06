@@ -35,7 +35,9 @@ grants `lambda:InvokeWebFunctionEndpoint` on it. The contract is
   server sent something the contract refuses; the error names its code
   (`status_400_bad_request`). It is a bug here, never an outage.
 - `outcome` `invalid_arguments` and outages are refunded from the quota;
-  `tool_error` is not.
+  `tool_error` is not. `view_photo`, this server's own tool, follows the same
+  rule: no usable addresses is `invalid_arguments`, photo hosts that cannot
+  answer is `unavailable`, and a photo that could not be shown is `tool_error`.
 
 `test/support/fake-librarian.mjs` mirrors the live shapes (probed 2026-12-06).
 When the contract changes, re-probe read-only and update the fake with it.

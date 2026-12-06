@@ -207,14 +207,17 @@ function makeSession(deps, request, token, account, protocol) {
     const listed = await tools();
     if (name === VIEW_PHOTO_DECLARATION.name) {
       return metered(id, 'tool', name, args, async () => {
-        const { photos, refused } = await fetchPhotos(args.image_urls, { fetchImpl: deps.fetchImpl });
+        const { photos, refused, failure } = await fetchPhotos(args.image_urls, { fetchImpl: deps.fetchImpl });
         const summary = {
           shown: photos.map(({ url, bytes, mimeType }) => ({ url, bytes, mime_type: mimeType })),
           refused,
           server_version: await version()
         };
         return {
-          outcome: photos.length ? 'ok' : 'tool_error',
+          outcome: failure || 'ok',
+          // A call with unusable arguments, or one the photo hosts could not
+          // answer, is not charged, as with the Librarian's tools.
+          refund: failure === 'invalid_arguments' || failure === 'unavailable',
           resultChars: JSON.stringify(summary).length,
           reply: {
             status: 200,
