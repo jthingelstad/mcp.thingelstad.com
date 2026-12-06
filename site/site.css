@@ -1,0 +1,274 @@
+/* The thingelstad.com MCP: the shared tokens (tokens.css) and a plain page on
+   top. Ink only: a colour of its own is Jamie's call. No italics on sans. */
+body {
+  margin: 0;
+  background: var(--jt-ground);
+  color: var(--jt-ink);
+  font-family: var(--jt-font-body);
+  font-size: var(--jt-size-base);
+  line-height: var(--jt-line-height);
+}
+.frame {
+  max-width: var(--jt-measure);
+  margin: 0 auto;
+  padding: 0 var(--jt-gutter);
+}
+header.site {
+  border-bottom: 1px solid var(--jt-strip);
+  padding: 1rem 0;
+}
+header.site .frame {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+}
+.wordmark {
+  font-family: var(--jt-font-heading);
+  font-weight: var(--jt-weight-heading);
+  letter-spacing: var(--jt-tracking-heading);
+  font-size: var(--jt-size-h3);
+  color: var(--jt-ink);
+  text-decoration: none;
+}
+nav.site {
+  display: flex;
+  gap: 1.25rem;
+  font-size: var(--jt-size-ui);
+  font-weight: var(--jt-weight-strong);
+}
+nav.site a {
+  color: var(--jt-ink);
+  text-underline-offset: 3px;
+}
+nav.site a[aria-current='page'] {
+  text-decoration: none;
+}
+/* main is also a .frame, whose padding sets only the sides. */
+main.frame {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--jt-font-heading);
+  font-weight: var(--jt-weight-heading);
+  letter-spacing: var(--jt-tracking-heading);
+  line-height: 1.15;
+}
+h1 {
+  font-size: clamp(2.25rem, 6vw, var(--jt-size-h1));
+  margin: 0 0 1rem;
+}
+h2 {
+  font-size: var(--jt-size-h2);
+  margin: 2.5rem 0 0.75rem;
+}
+h3 {
+  font-size: var(--jt-size-h3);
+  margin: 1.75rem 0 0.5rem;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--jt-ink);
+  outline-offset: 3px;
+}
+.lede {
+  font-size: var(--jt-size-h3);
+  color: var(--jt-text-soft);
+}
+.muted,
+.meta {
+  color: var(--jt-text-muted);
+  font-size: var(--jt-size-small);
+}
+code,
+pre,
+.endpoint {
+  font-family: var(--jt-font-mono);
+  font-size: 0.9em;
+}
+pre,
+.endpoint {
+  display: block;
+  background: var(--jt-strip);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+.endpoint {
+  font-size: var(--jt-size-ui);
+  font-weight: var(--jt-weight-strong);
+  user-select: all;
+}
+form {
+  margin: 1.5rem 0;
+}
+label {
+  display: block;
+  font-weight: var(--jt-weight-strong);
+  margin-bottom: 0.4rem;
+}
+input[type='email'],
+input[type='text'],
+input[type='url'],
+input:not([type]) {
+  font: inherit;
+  width: 100%;
+  max-width: 24rem;
+  box-sizing: border-box;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--jt-text-muted);
+  border-radius: 6px;
+  background: var(--jt-ground);
+  color: var(--jt-ink);
+}
+input.code {
+  font-family: var(--jt-font-mono);
+  letter-spacing: 0.3em;
+  max-width: 12rem;
+}
+button {
+  font: inherit;
+  font-size: var(--jt-size-ui);
+  font-weight: var(--jt-weight-strong);
+  padding: 0.6rem 1.25rem;
+  border-radius: 6px;
+  border: 2px solid var(--jt-ink);
+  background: var(--jt-ink);
+  color: var(--jt-ground);
+  cursor: pointer;
+  margin: 0.75rem 0.75rem 0 0;
+}
+button.secondary {
+  background: transparent;
+  color: var(--jt-ink);
+}
+button.link {
+  border: 0;
+  background: none;
+  color: var(--jt-ink);
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: normal;
+}
+.notice {
+  border-left: 4px solid var(--jt-ink);
+  padding: 0.5rem 1rem;
+  background: var(--jt-strip);
+}
+.notice.error {
+  border-color: var(--jt-another-text);
+}
+ul.connections,
+ul.tools {
+  list-style: none;
+  padding: 0;
+}
+ul.connections li,
+ul.tools li {
+  border-top: 1px solid var(--jt-strip);
+  padding: 0.9rem 0;
+}
+ul.tools code {
+  font-weight: var(--jt-weight-strong);
+}
+footer.site {
+  border-top: 1px solid var(--jt-strip);
+  padding: 1.5rem 0 3rem;
+  font-size: var(--jt-size-small);
+  color: var(--jt-text-muted);
+}
+footer.site .h-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--jt-ink);
+  font-weight: var(--jt-weight-strong);
+}
+footer.site .h-card data {
+  display: none;
+}
+footer.site .h-card img {
+  border-radius: 50%;
+}
+form.quiet {
+  margin: 0.75rem 0;
+}
+form.quiet button,
+td form button {
+  margin: 0;
+}
+td form {
+  margin: 0;
+}
+input[name='code'] {
+  font-family: var(--jt-font-mono);
+  letter-spacing: 0.3em;
+  max-width: 12rem;
+}
+label input[type='checkbox'] {
+  margin-right: 0.5rem;
+}
+label:has(input[type='checkbox']) {
+  font-weight: normal;
+}
+button.danger {
+  background: transparent;
+  color: var(--jt-ink);
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--jt-size-small);
+  margin: 1rem 0;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--jt-strip);
+}
+th {
+  font-weight: var(--jt-weight-strong);
+}
+.table-wrap {
+  overflow-x: auto;
+}
+dl.settings {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  font-size: var(--jt-size-small);
+}
+dl.settings dt {
+  font-weight: var(--jt-weight-strong);
+}
+dl.settings dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+section.app {
+  border-top: 1px solid var(--jt-strip);
+  padding-top: 0.5rem;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+ol.steps li {
+  margin-bottom: 0.5rem;
+}

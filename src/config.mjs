@@ -1,0 +1,43 @@
+// What the server is and where it lives. Everything a deploy can change comes
+// from the environment the stack sets (infra/mcp.yaml); the defaults are
+// production's, so a test or a local run needs no setup.
+import pkg from '../package.json' with { type: 'json' };
+
+export const ISSUER = process.env.MCP_ISSUER || 'https://mcp.thingelstad.com';
+// RFC 8707: every token is bound to this one resource.
+export const RESOURCE = `${ISSUER}/mcp`;
+export const SCOPE = 'archive:read';
+export const PACKAGE_VERSION = pkg.version;
+
+export const SERVER_NAME = 'thingelstad';
+export const SERVER_TITLE = 'thingelstad.com MCP';
+export const URI_SCHEME = 'thingelstad';
+
+export const ACCESS_TOKEN_SECONDS = 3600;
+// A connection lives while it is used: each refresh pushes this out again.
+export const CONNECTION_IDLE_SECONDS = 30 * 86400;
+export const SESSION_SECONDS = 30 * 86400;
+// A member's subscription is looked up again at a refresh once this old.
+export const MEMBERSHIP_RECHECK_SECONDS = 9 * 86400;
+export const SIGNIN_CODE_SECONDS = 600;
+export const SIGNIN_CODE_ATTEMPTS = 5;
+export const PENDING_SECONDS = 1800;
+export const AUTH_CODE_SECONDS = 300;
+
+export const DAILY_QUOTA = Number(process.env.MCP_DAILY_QUOTA || 500);
+export const HOURLY_LIMIT = Number(process.env.MCP_HOURLY_LIMIT || 300);
+export const RESULT_MAX_CHARS = 48000;
+export const AUDIT_DAYS = 45;
+
+export const OWNER_EMAILS = (process.env.MCP_OWNER_EMAILS || 'jamie@thingelstad.com')
+  .split(',')
+  .map((email) => email.trim().toLowerCase())
+  .filter(Boolean);
+
+export const SIGNIN_FROM = process.env.MCP_SIGNIN_FROM || 'thingelstad.com MCP <mcp@thingelstad.com>';
+// off until Jamie has a Turnstile widget for this hostname and its secret is
+// in the runtime secret; then enforce.
+export const TURNSTILE_MODE = process.env.MCP_TURNSTILE_MODE === 'enforce' ? 'enforce' : 'off';
+export const TURNSTILE_SITE_KEY = process.env.MCP_TURNSTILE_SITE_KEY || '';
+
+export const WEEKLY_URL = 'https://weekly.thingelstad.com/';
