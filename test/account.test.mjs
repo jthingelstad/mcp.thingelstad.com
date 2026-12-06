@@ -127,6 +127,8 @@ test('deleting the account removes everything it held and signs out', async () =
     form: { name: 'Mine', redirect_uri: 'https://a.example.com/cb' }
   });
 
+  const page = await browser.request('GET', '/account/');
+  assert.match(page.text, /any calls left over are hidden at once and expire within 45 days/);
   const unticked = await browser.request('POST', '/account/delete', { form: {} });
   assert.match(unticked.text, /Tick the box/);
   const done = await browser.request('POST', '/account/delete', { form: { confirm: 'yes' } });
