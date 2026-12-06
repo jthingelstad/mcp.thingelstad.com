@@ -438,6 +438,18 @@ test('the escape tools answer while the Librarian is down', async () => {
   });
   assert.equal(reply.json.result.isError, false);
   assert.match(reply.json.result.structuredContent.server_version, /^1\.1\.0$/);
+
+  // A client that connects in the outage still finds them; the Librarian's
+  // tools and view_photo, which need it, come back with it.
+  const listed = await rpc(client, tokens.access_token, { id: 2, method: 'tools/list' });
+  assert.deepEqual(
+    listed.json.result.tools.map((tool) => tool.name),
+    ['escape_rooms', 'escape_room', 'escape_stats']
+  );
+  deps.librarian.down = false;
+  const back = await rpc(client, tokens.access_token, { id: 3, method: 'tools/list' });
+  assert.ok(back.json.result.tools.some((tool) => tool.name === 'search_archive'));
+  assert.ok(back.json.result.tools.some((tool) => tool.name === 'view_photo'));
 });
 
 test('without a token an escape tool is refused, not served', async () => {
