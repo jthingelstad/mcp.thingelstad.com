@@ -14,7 +14,7 @@ import { token } from './oauth/token.mjs';
 import { ClientError, registerClient } from './oauth/clients.mjs';
 import { authorizationServerMetadata, protectedResourceMetadata } from './oauth/metadata.mjs';
 import { handleMcp } from './mcp/server.mjs';
-import { connectPage, homePage, llmsTxt, notFoundPage, robots, serverCard, toolsPage } from './pages/site.mjs';
+import { connectPage, homePage, llmsTxt, notFoundPage, robots, serverCard, sitemap, toolsPage } from './pages/site.mjs';
 
 // The site/ folder: beside the bundle in dist/, one level up from src/.
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -150,6 +150,8 @@ export function makeDispatch(deps) {
           return robots();
         case '/llms.txt':
           return llmsTxt();
+        case '/sitemap.xml':
+          return sitemap();
         case '/health':
           return health(deps, request);
         case '/.well-known/oauth-authorization-server':

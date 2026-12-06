@@ -180,7 +180,21 @@ export function robots() {
   return {
     status: 200,
     headers: { 'content-type': 'text/plain; charset=utf-8', ...PUBLIC },
-    body: 'User-agent: *\nDisallow: /authorize\nDisallow: /account/\nAllow: /\n'
+    body: `User-agent: *\nDisallow: /authorize\nDisallow: /account/\nAllow: /\nSitemap: ${ISSUER}/sitemap.xml\n`
+  };
+}
+
+// The three public pages. No lastmod: the pages are rendered by the server, so the
+// only honest date would be the deploy's, and a sitemap that says every page
+// changed on every deploy is worse than one that says nothing.
+export const SITEMAP_PATHS = ['/', '/connect/', '/tools/'];
+
+export function sitemap() {
+  const urls = SITEMAP_PATHS.map((p) => `  <url><loc>${ISSUER}${p}</loc></url>`).join('\n');
+  return {
+    status: 200,
+    headers: { 'content-type': 'application/xml; charset=utf-8', ...PUBLIC },
+    body: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
   };
 }
 

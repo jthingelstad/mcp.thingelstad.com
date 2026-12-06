@@ -81,6 +81,16 @@ test('assets, robots, llms.txt, health and the not-found page', async () => {
   assert.equal((await client.request('GET', '/assets/../package.json')).status, 404);
   assert.equal((await client.request('GET', '/assets/nope.exe')).status, 404);
   assert.match((await client.request('GET', '/robots.txt')).text, /Disallow: \/account\//);
+  assert.match(
+    (await client.request('GET', '/robots.txt')).text,
+    /Sitemap: https:\/\/mcp\.thingelstad\.com\/sitemap\.xml/
+  );
+  const map = await client.request('GET', '/sitemap.xml');
+  assert.equal(map.status, 200);
+  assert.match(map.headers['content-type'], /application\/xml/);
+  for (const page of ['/', '/connect/', '/tools/'])
+    assert.ok(map.text.includes(`<loc>https://mcp.thingelstad.com${page}</loc>`), page);
+  assert.ok(!map.text.includes('/account/'), 'the account page stays out');
   assert.match((await client.request('GET', '/llms.txt')).text, /https:\/\/mcp\.thingelstad\.com\/mcp/);
   const health = await client.request('GET', '/health');
   assert.equal(health.status, 200);
