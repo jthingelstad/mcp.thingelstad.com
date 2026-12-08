@@ -147,10 +147,12 @@ run time. Follow the Secret Safety rules in `../../AGENTS.md`.
   never shared). A CloudFront Function rewrites `+` to `%20` in the query
   before signing. One response headers policy, on `/mcp`, `/token` and
   `/register`, puts the `WWW-Authenticate` challenge back when the origin's
-  is lost, without overriding it. The account is at CloudFront's limit of 20
-  response headers policies (2026-12-06), so every security header (CSP, no
-  framing, HSTS, nosniff, referrer) is the server's own, set on every response
-  (`SECURITY_HEADERS` in `src/http.mjs`, at the HTTP boundary, errors and 413s included), never another CloudFront policy.
+  is lost, without overriding it. The account was at CloudFront's limit of 20
+  response headers policies when this was built (2026-12-06; the quota is 30
+  since 2026-12-07), so every security header (CSP, no framing, HSTS, nosniff,
+  referrer) is the server's own, set on every response (`SECURITY_HEADERS` in
+  `src/http.mjs`, at the HTTP boundary, errors and 413s included), where a test
+  pins it. Keep it there rather than moving it into a CloudFront policy.
 - Time: one request may wait 50 seconds upstream (`UPSTREAM_BUDGET_MS`), the
   web function stops at 58 and CloudFront waits 60, the most it allows without
   a quota increase. `test/deadline.test.mjs` holds the three in that order. The
