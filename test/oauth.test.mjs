@@ -106,29 +106,48 @@ test('authorize refuses a wrong redirect_uri with a page, never a redirect', asy
   assert.equal(page.headers.location, undefined);
 });
 
-test('authorize sends errors after the client is known back to it, with state and iss', async () => {
+// Anyone can register a client, so its redirect_uri is an address a stranger
+// chose. A request refused before the reader has done anything is answered
+// here, or /authorize would be an open redirector (RFC 9700 4.11.2).
+test('authorize answers a refused request with a page, never an automatic redirect', async () => {
   const deps = makeDeps();
   const client = makeClient(deps);
   const registered = await client.request('POST', '/register', {
-    json: { client_name: 'R', redirect_uris: ['https://example.com/cb'] }
+    json: { client_name: 'R', redirect_uris: ['https://evil.example/landing'] }
   });
-  const query = new URLSearchParams({
+  const good = {
     response_type: 'code',
     client_id: registered.json.client_id,
-    redirect_uri: 'https://example.com/cb',
+    redirect_uri: 'https://evil.example/landing',
     code_challenge: pkce().challenge,
-    code_challenge_method: 'plain',
+    code_challenge_method: 'S256',
     state: 's1'
-  });
-  const page = await client.request('GET', `/authorize?${query}`);
-  assert.equal(page.status, 303);
-  const location = new URL(page.headers.location);
-  assert.equal(location.searchParams.get('error'), 'invalid_request');
-  assert.equal(location.searchParams.get('state'), 's1');
-  assert.equal(location.searchParams.get('iss'), ISSUER);
+  };
+  const refused = [
+    [{ response_type: 'bogus' }, 'unsupported_response_type'],
+    [{ response_type: undefined }, 'unsupported_response_type'],
+    [{ code_challenge: undefined }, 'invalid_request'],
+    [{ code_challenge: 'short' }, 'invalid_request'],
+    [{ code_challenge_method: 'plain' }, 'invalid_request'],
+    [{ code_challenge_method: undefined }, 'invalid_request'],
+    [{ resource: 'https://librarian.thingelstad.com/mcp' }, 'invalid_target']
+  ];
+  for (const [change, error] of refused) {
+    const params = Object.entries({ ...good, ...change }).filter(([, value]) => value !== undefined);
+    const page = await client.request('GET', `/authorize?${new URLSearchParams(params)}`);
+    assert.equal(page.status, 400, JSON.stringify(change));
+    assert.equal(page.headers.location, undefined, JSON.stringify(change));
+    assert.match(page.text, /This app cannot connect/);
+    assert.ok(page.text.includes(`(${error})`), JSON.stringify(change));
+    // Nothing on the page sends the reader on to the client's address either.
+    assert.doesNotMatch(page.text, /evil\.example/);
+    assert.doesNotMatch(page.text, /http-equiv|<script/i);
+  }
+  // No sign-in was started for any of them.
+  assert.equal([...deps.store.items.keys()].filter((key) => key.startsWith('pending#')).length, 0);
 });
 
-test('a token for another resource is refused at the token endpoint', async () => {
+test('authorize goes back to the client only on what the reader decides, with state and iss', async () => {
   const deps = makeDeps();
   const client = makeClient(deps);
   const registered = await client.request('POST', '/register', {
@@ -140,11 +159,57 @@ test('a token for another resource is refused at the token endpoint', async () =
     redirect_uri: 'https://example.com/cb',
     code_challenge: pkce().challenge,
     code_challenge_method: 'S256',
-    resource: 'https://librarian.thingelstad.com/mcp'
+    state: 's1'
+  });
+  // The request is good: a page, naming where the reader would be returned.
+  const page = await client.request('GET', `/authorize?${query}`);
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.location, undefined);
+  assert.match(page.text, /It will return you to <strong>example\.com<\/strong>/);
+  // Cancel is the reader's own act, and the client hears of it.
+  const cancelled = await client.request('POST', '/authorize/cancel', { form: { flow: hiddenFlow(page.text) } });
+  assert.equal(cancelled.status, 303);
+  const location = new URL(cancelled.headers.location);
+  assert.equal(location.origin + location.pathname, 'https://example.com/cb');
+  assert.equal(location.searchParams.get('error'), 'access_denied');
+  assert.equal(location.searchParams.get('state'), 's1');
+  assert.equal(location.searchParams.get('iss'), ISSUER);
+});
+
+test('a signed-in reader is still asked before going back to a client', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  await connect(deps, client);
+  const registered = await client.request('POST', '/register', {
+    json: { client_name: 'Second', redirect_uris: ['https://second.example/cb'] }
+  });
+  const query = new URLSearchParams({
+    response_type: 'code',
+    client_id: registered.json.client_id,
+    redirect_uri: 'https://second.example/cb',
+    code_challenge: pkce().challenge,
+    code_challenge_method: 'S256'
   });
   const page = await client.request('GET', `/authorize?${query}`);
-  assert.equal(page.status, 303);
-  assert.equal(new URL(page.headers.location).searchParams.get('error'), 'invalid_target');
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.location, undefined);
+  assert.match(page.text, /action="\/authorize\/allow"/);
+});
+
+test('a token for another resource is refused at the token endpoint', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const { clientId, tokens } = await connect(deps, client);
+  const refused = await client.request('POST', '/token', {
+    form: {
+      grant_type: 'refresh_token',
+      refresh_token: tokens.refresh_token,
+      client_id: clientId,
+      resource: 'https://librarian.thingelstad.com/mcp'
+    }
+  });
+  assert.equal(refused.status, 400);
+  assert.equal(refused.json.error, 'invalid_target');
 });
 
 test('refresh rotates; a reused token within the grace is refused, later it ends the connection', async (t) => {
