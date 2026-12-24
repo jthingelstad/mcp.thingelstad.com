@@ -79,7 +79,7 @@ test('a refusal that does not depend on the address does not wait for the floor'
   assert.ok(ms < 1000);
 });
 
-test('a wrong code is told the same thing, before and after ten minutes, subscriber or not', async (t) => {
+test('a wrong code is told the same thing, before and after fifteen minutes, subscriber or not', async (t) => {
   const deps = makeDeps();
   const realNow = Date.now;
   t.after(() => {
@@ -102,9 +102,9 @@ test('a wrong code is told the same thing, before and after ten minutes, subscri
   assert.match(early.subscriber.text, /That code is not right/);
   assert.deepEqual(early.stranger, early.subscriber);
 
-  // Eleven minutes on, the subscriber's code has expired. The stranger never
+  // Sixteen minutes on, the subscriber's code has expired. The stranger never
   // had one, and must not be told apart by a different message.
-  Date.now = () => realNow() + 11 * 60_000;
+  Date.now = () => realNow() + 16 * 60_000;
   const late = { subscriber: await tryWrong(SUBSCRIBER), stranger: await tryWrong(STRANGER) };
   assert.match(late.subscriber.text, /That code has expired/);
   assert.deepEqual(late.stranger, late.subscriber);

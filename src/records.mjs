@@ -243,6 +243,26 @@ export async function underLimit(store, key, max, windowSeconds) {
   return count !== null;
 }
 
+/** Whether key has already been counted max times in this window. Counts nothing. */
+export async function atLimit(store, key, max, windowSeconds) {
+  const row = await store.get(`count#${key}`, String(Math.floor(nowSeconds() / windowSeconds)));
+  return (row?.count || 0) >= max;
+}
+
+const GMAIL = new Set(['gmail.com', 'googlemail.com']);
+
+/**
+ * The address the sign-in mail limits count: without a +tag and, at Gmail,
+ * without dots, because every one of those reaches the same inbox.
+ */
+export function limitAddress(email) {
+  const at = email.lastIndexOf('@');
+  const domain = GMAIL.has(email.slice(at + 1)) ? 'gmail.com' : email.slice(at + 1);
+  const local = email.slice(0, at);
+  const bare = local.split('+')[0] || local;
+  return `${domain === 'gmail.com' ? bare.replaceAll('.', '') || bare : bare}@${domain}`;
+}
+
 // ── Audit ────────────────────────────────────────────────────────────────
 
 export async function recordCall(store, entry) {
