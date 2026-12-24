@@ -12,17 +12,131 @@ export class ClientError extends Error {}
 
 const CIMD_TTL = 86400;
 const MAX_DOCUMENT_BYTES = 16 * 1024;
-const BLOCKED_SCHEMES = new Set([
-  'javascript:',
-  'data:',
-  'file:',
-  'vbscript:',
-  'about:',
-  'blob:',
-  'ftp:',
-  'ws:',
-  'wss:'
-]);
+// Schemes no client receives a code at: the browser or the operating system
+// answers them itself (runs script, shows a file, starts a call, a message, a
+// download, an install or a settings pane). A native client's own scheme
+// (cursor://, com.example.app:/) cannot be listed ahead of time (RFC 8252
+// 7.1), so this is a refusal list, not an allow list. new URL() lowercases
+// the scheme, so each entry is lowercase and ends with the colon.
+const BLOCKED_SCHEMES = new Set(
+  [
+    // Script and documents the browser makes up itself.
+    'javascript',
+    'vbscript',
+    'livescript',
+    'mocha',
+    'data',
+    'blob',
+    'about',
+    'view-source',
+    'filesystem',
+    'file',
+    'jar',
+    'resource',
+    'chrome',
+    'chrome-extension',
+    'moz-extension',
+    'safari-extension',
+    'safari-web-extension',
+    'cid',
+    'mid',
+    'urn',
+    'tag',
+    // Other network protocols.
+    'ftp',
+    'ftps',
+    'sftp',
+    'tftp',
+    'ws',
+    'wss',
+    'gopher',
+    'ldap',
+    'ldaps',
+    'smb',
+    'nfs',
+    'afp',
+    'ssh',
+    'telnet',
+    'rtsp',
+    'rtmp',
+    'news',
+    'nntp',
+    'irc',
+    'ircs',
+    'webcal',
+    'feed',
+    'magnet',
+    'dict',
+    'imap',
+    'pop',
+    'smtp',
+    // Mail, calls and messages.
+    'mailto',
+    'tel',
+    'sms',
+    'smsto',
+    'mms',
+    'callto',
+    'facetime',
+    'facetime-audio',
+    'facetime-group',
+    'sip',
+    'sips',
+    'xmpp',
+    'skype',
+    'geo',
+    'maps',
+    // Handlers that install, open settings or run something on the device.
+    'intent',
+    'market',
+    'android-app',
+    'itms',
+    'itms-apps',
+    'itms-appss',
+    'itms-books',
+    'itms-services',
+    'macappstore',
+    'macappstores',
+    'shortcuts',
+    'workflow',
+    'prefs',
+    'app-prefs',
+    'app-settings',
+    'x-apple.systempreferences',
+    'applescript',
+    'x-man-page',
+    'help',
+    'ms-msdt',
+    'ms-settings',
+    'ms-officecmd',
+    'ms-appinstaller',
+    'ms-search',
+    'search-ms',
+    'ms-excel',
+    'ms-word',
+    'ms-powerpoint',
+    'ms-cxh',
+    'ms-cxh-full',
+    'ms-windows-store',
+    'microsoft-edge',
+    'shell',
+    'bitcoin',
+    'ethereum'
+  ].map((scheme) => `${scheme}:`)
+);
+
+// Characters no redirect URI carries: new URL() drops tabs and line breaks
+// and trims spaces, so "java\tscript:" parses as javascript:, and what was
+// checked would not be the text that was stored. A backslash reads as a
+// slash in http(s) URLs.
+function hasUnsafeCharacter(value) {
+  for (let index = 0; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    // Controls and the space, DEL and the C1 controls, and the backslash.
+    if (code <= 0x20 || (code >= 0x7f && code <= 0x9f) || code === 0x5c) return true;
+  }
+  return false;
+}
 
 function isLoopback(hostname) {
   return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
@@ -30,18 +144,20 @@ function isLoopback(hostname) {
 
 /**
  * A redirect URI this server will send codes to: https anywhere, http only
- * to the loopback (RFC 8252), or an app's private scheme (cursor://...).
- * Never a fragment.
+ * to the loopback (RFC 8252 7.3), or an app's private scheme (cursor://...,
+ * RFC 8252 7.1) that is not one the browser or the system answers itself.
+ * Never a fragment, credentials, a space or a control character.
  */
 export function acceptableRedirectUri(value) {
-  if (typeof value !== 'string' || value.length > 2000) return false;
+  if (typeof value !== 'string' || !value || value.length > 2000) return false;
+  if (hasUnsafeCharacter(value)) return false;
   let url;
   try {
     url = new URL(value);
   } catch {
     return false;
   }
-  if (url.hash || url.username || url.password) return false;
+  if (url.hash || value.includes('#') || url.username || url.password) return false;
   if (url.protocol === 'https:') return true;
   if (url.protocol === 'http:') return isLoopback(url.hostname);
   if (BLOCKED_SCHEMES.has(url.protocol)) return false;
@@ -49,8 +165,13 @@ export function acceptableRedirectUri(value) {
   return /^[a-z][a-z0-9+.-]*:$/.test(url.protocol);
 }
 
-/** Does the requested redirect match a registered one? Loopback ports may differ (RFC 8252 7.3). */
+/**
+ * Does the requested redirect match a registered one? Loopback ports may
+ * differ (RFC 8252 7.3). The rule is asked again here, so a client that
+ * registered before a scheme was refused cannot use it now.
+ */
 export function redirectMatches(registered, requested) {
+  if (!acceptableRedirectUri(requested)) return false;
   if (registered.includes(requested)) return true;
   let asked;
   try {
