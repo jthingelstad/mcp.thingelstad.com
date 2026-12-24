@@ -10,7 +10,15 @@
 // to answer (a floor, below), nor what a wrong code is told later (every
 // address gets the same ten minutes).
 import crypto from 'node:crypto';
-import { PENDING_SECONDS, SIGNIN_CODE_ATTEMPTS, SIGNIN_CODE_SECONDS, SIGNIN_FLOOR_MS } from './config.mjs';
+import {
+  PENDING_SECONDS,
+  SIGNIN_CODE_ATTEMPTS,
+  SIGNIN_CODE_SECONDS,
+  SIGNIN_CODES_PER_ADDRESS,
+  SIGNIN_CODES_PER_IP,
+  SIGNIN_CODES_PER_PLACE,
+  SIGNIN_FLOOR_MS
+} from './config.mjs';
 import { admits, MembershipUnavailable } from './buttondown.mjs';
 import { log, errorName } from './log.mjs';
 import {
@@ -94,10 +102,20 @@ export async function requestCode(deps, request, flow, { email: rawEmail, turnst
     log('warn', 'signin_turnstile_refused', { reason: human.reason });
     return { ok: false, message: 'The check that you are a person did not pass. Try again.' };
   }
-  if (remoteip && !(await underLimit(deps.store, `signin#ip#${sha256(remoteip)}`, 20, 3600))) {
+  if (remoteip && !(await underLimit(deps.store, `signin#ip#${sha256(remoteip)}`, SIGNIN_CODES_PER_IP, 3600))) {
     return { ok: false, message: 'Too many sign-ins from here this hour. Try again later.' };
   }
-  if (!(await underLimit(deps.store, `signin#email#${sha256(email)}`, 5, 3600))) {
+  // An address's codes are counted for each place that asks, so a stranger
+  // who asks for a reader's address spends only their own five, and under a
+  // ceiling for the address from everywhere, so the reader's inbox is not
+  // filled from many places. A request with no viewer address counts as one
+  // place. The place is counted first: a request refused there takes nothing
+  // from the ceiling.
+  const place = remoteip ? `signin#place#${sha256(`${email}\n${remoteip}`)}` : `signin#email#${sha256(email)}`;
+  if (
+    !(await underLimit(deps.store, place, SIGNIN_CODES_PER_PLACE, 3600)) ||
+    !(await underLimit(deps.store, `signin#address#${sha256(email)}`, SIGNIN_CODES_PER_ADDRESS, 3600))
+  ) {
     return { ok: false, message: 'Too many codes for that address this hour. Try again later.' };
   }
 
@@ -130,7 +148,7 @@ export async function requestCode(deps, request, flow, { email: rawEmail, turnst
     sent.code_hash = codeHash(flow, code);
     // The wrong tries are counted for each code, not for the whole flow: a
     // reader who asks for another code (Change address) starts at none. Codes
-    // themselves are limited above, five an hour for an address.
+    // themselves are limited above, for an address and the place asking.
     await deps.store.delete(attemptsKey(flow), 'attempts');
     try {
       await deps.sendCode({ to: email, code, clientName: flow.client_name || '' });
