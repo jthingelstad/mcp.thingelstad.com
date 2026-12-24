@@ -108,11 +108,14 @@ one partition, about 1,000 deletes a second) can be left part done: those rows
 are never shown, because the dashboard reads only calls after its profile was
 created, and each expires on its own 45-day ttl.
 
-A used authorization code leaves a `spent` row for a day, naming the
-connection it made. The code presented again is refused as before, and that
-connection is closed, so its access and refresh tokens stop working (RFC 6749
-4.1.2), logged as `code_reuse_revoked`. A sign-in under way expires after 30
-minutes and an authorization code after 5 (the table's `ttl`).
+A used authorization code is not deleted: its row is marked `spent_at`, kept a
+day and given the connection it made. The code presented again is refused as
+before, and that connection is closed, so its access and refresh tokens stop
+working (RFC 6749 4.1.2), logged as `code_reuse_revoked`. Two exchanges of one
+code that overlap end the same way: the second marks the row `replayed_at`,
+and the first reads that in the write that names its connection. A sign-in
+under way expires after 30 minutes and an unused authorization code after 5
+(the table's `ttl`).
 
 ## Sign-in and membership
 
