@@ -113,6 +113,12 @@ created, and each expires on its own 45-day ttl.
 - A Weekly Thing subscriber (Buttondown `active` or `premium`) is sent a code;
   anyone else gets the same page and no code. `jamie@thingelstad.com` is the
   owner and exempt from the gate and the daily quota.
+- Nothing else may say who subscribes either. Asking for a code answers no
+  sooner than `SIGNIN_FLOOR_MS` (one second) for every address, because only a
+  subscriber's request waits on SES; the tests turn the floor off
+  (`signinFloorMs: 0` in the harness). Every address gets the code's ten
+  minutes, so a wrong try reads "not right" and later "expired" at the same
+  moments, code or no code. `test/signin-uniform.test.mjs` holds both.
 - Codes come from `mcp@thingelstad.com` through SES. The SES identity, DKIM and
   `bounce.thingelstad.com` MAIL FROM are in projects-sysadmin's
   `dns-thingelstad-com` stack, not here. The role may send only as that address.

@@ -18,6 +18,8 @@ export function makeDeps(overrides = {}) {
     membership: async (email) =>
       email.startsWith('lapsed') ? 'unsubscribed' : email.startsWith('paid') ? 'premium' : 'active',
     sendCode: async (message) => sent.push(message),
+    // Production answers a code request no sooner than a second; the tests do not wait.
+    signinFloorMs: 0,
     fetchImpl: async () => {
       throw new Error('no network in tests');
     },

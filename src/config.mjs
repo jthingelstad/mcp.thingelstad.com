@@ -35,6 +35,10 @@ export const RESULT_MAX_CHARS = 48000;
 // seconds, after this server had given up and refunded.
 export const UPSTREAM_BUDGET_MS = 50_000;
 export const AUDIT_DAYS = 45;
+// Asking for a sign-in code answers no sooner than this, whether or not the
+// address subscribes: only a subscriber's request waits on a mail being sent,
+// and without a floor the time to answer would say which it was.
+export const SIGNIN_FLOOR_MS = 1000;
 
 export const OWNER_EMAILS = (process.env.MCP_OWNER_EMAILS || 'jamie@thingelstad.com')
   .split(',')

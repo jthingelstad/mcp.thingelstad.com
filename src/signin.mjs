@@ -6,9 +6,11 @@
 //
 // Only a Weekly Thing subscriber (active or premium in Buttondown) is sent a
 // code; the owner is exempt. The page never says whether an address
-// subscribes: a code arrives or it does not.
+// subscribes: a code arrives or it does not. Neither does the time it takes
+// to answer (a floor, below), nor what a wrong code is told later (every
+// address gets the same ten minutes).
 import crypto from 'node:crypto';
-import { PENDING_SECONDS, SIGNIN_CODE_ATTEMPTS, SIGNIN_CODE_SECONDS } from './config.mjs';
+import { PENDING_SECONDS, SIGNIN_CODE_ATTEMPTS, SIGNIN_CODE_SECONDS, SIGNIN_FLOOR_MS } from './config.mjs';
 import { admits, MembershipUnavailable } from './buttondown.mjs';
 import { log, errorName } from './log.mjs';
 import {
@@ -70,6 +72,12 @@ export async function endFlow(store, flow) {
 }
 
 const codeHash = (flow, code) => sha256(`${flow.id}:${code}`);
+
+// Waits out what is left of floorMs since started (performance.now()).
+async function settle(started, floorMs) {
+  const left = floorMs - (performance.now() - started);
+  if (left > 0) await new Promise((resolve) => setTimeout(resolve, left));
+}
 const attemptsKey = (flow) => `count#code#${sha256(flow.id)}`;
 
 /**
@@ -93,6 +101,11 @@ export async function requestCode(deps, request, flow, { email: rawEmail, turnst
     return { ok: false, message: 'Too many codes for that address this hour. Try again later.' };
   }
 
+  // From here on the work depends on the address: a subscriber's request
+  // sends a mail, anyone else's does not. Both answer at the floor.
+  const started = performance.now();
+  const floorMs = deps.signinFloorMs ?? SIGNIN_FLOOR_MS;
+
   let status = 'owner';
   if (!isOwner(email)) {
     try {
@@ -109,11 +122,12 @@ export async function requestCode(deps, request, flow, { email: rawEmail, turnst
     }
   }
 
-  const sent = { email, code_hash: null, code_expires: 0, status };
+  // Every address gets the ten minutes, code or no code, so a wrong try is
+  // told the same thing at the same time either way.
+  const sent = { email, code_hash: null, code_expires: nowSeconds() + SIGNIN_CODE_SECONDS, status };
   if (status === 'owner' || admits(status)) {
     const code = String(crypto.randomInt(0, 1_000_000)).padStart(6, '0');
     sent.code_hash = codeHash(flow, code);
-    sent.code_expires = nowSeconds() + SIGNIN_CODE_SECONDS;
     // The wrong tries are counted for each code, not for the whole flow: a
     // reader who asks for another code (Change address) starts at none. Codes
     // themselves are limited above, five an hour for an address.
@@ -122,13 +136,16 @@ export async function requestCode(deps, request, flow, { email: rawEmail, turnst
       await deps.sendCode({ to: email, code, clientName: flow.client_name || '' });
     } catch (error) {
       log('error', 'signin_code_unsent', { error_type: errorName(error) });
+      await settle(started, floorMs);
       return { ok: false, message: 'The code could not be sent. Try again in a minute.' };
     }
     log('info', 'signin_code_sent', { kind: flow.kind });
   } else {
     log('info', 'signin_not_admitted', { kind: flow.kind, status });
   }
-  return { ok: true, flow: await updateFlow(deps.store, flow, sent) };
+  const updated = await updateFlow(deps.store, flow, sent);
+  await settle(started, floorMs);
+  return { ok: true, flow: updated };
 }
 
 /** Checks a typed code. Resolves { ok: true, account } or { ok: false, message, spent }. */
@@ -148,7 +165,7 @@ export async function verifyCode(deps, flow, rawCode) {
     flow.code_expires > nowSeconds() &&
     crypto.timingSafeEqual(Buffer.from(codeHash(flow, code)), Buffer.from(flow.code_hash));
   if (!good) {
-    const expired = flow.code_hash && flow.code_expires <= nowSeconds();
+    const expired = flow.code_expires > 0 && flow.code_expires <= nowSeconds();
     return {
       ok: false,
       message: expired
