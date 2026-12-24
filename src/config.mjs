@@ -21,6 +21,11 @@ export const SESSION_SECONDS = 30 * 86400;
 export const MEMBERSHIP_RECHECK_SECONDS = 9 * 86400;
 export const SIGNIN_CODE_SECONDS = 600;
 export const SIGNIN_CODE_ATTEMPTS = 5;
+// Codes asked for in an hour: from one place for one address, for one address
+// from everywhere, and from one place for any address.
+export const SIGNIN_CODES_PER_PLACE = 5;
+export const SIGNIN_CODES_PER_ADDRESS = 20;
+export const SIGNIN_CODES_PER_IP = 20;
 // A registered client nobody has connected with is forgotten after this long.
 export const UNUSED_CLIENT_SECONDS = 30 * 86400;
 export const PENDING_SECONDS = 1800;

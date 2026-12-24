@@ -128,6 +128,16 @@ under way expires after 30 minutes and an unused authorization code after 5
   (`signinFloorMs: 0` in the harness). Every address gets the code's ten
   minutes, so a wrong try reads "not right" and later "expired" at the same
   moments, code or no code. `test/signin-uniform.test.mjs` holds both.
+- Codes in an hour (`requestCode`, Jamie 2026-12-24): 5 for one address from
+  one requesting IP, 20 for one address from everywhere, and 20 from one IP
+  for any address. A stranger who asks for a reader's address spends only
+  their own five, so the reader can still sign in from elsewhere; the 20 keeps
+  an inbox from being filled from many places. A request with no viewer
+  address counts as one place. Either address limit reads "Too many codes for
+  that address this hour." `test/signin-limits.test.mjs` holds the three.
+  `test/turnstile-enforce.test.mjs` holds the Turnstile refusals when the mode
+  is enforce (no token, a rejected one, another hostname, another action,
+  siteverify out of reach: no code, no mail).
 - Codes come from `mcp@thingelstad.com` through SES. The SES identity, DKIM and
   `bounce.thingelstad.com` MAIL FROM are in projects-sysadmin's
   `dns-thingelstad-com` stack, not here. The role may send only as that address.
