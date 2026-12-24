@@ -219,6 +219,41 @@ test('unknown tools are protocol errors; retired tools and upstream failures are
   assert.equal(listDown.status, 200);
 });
 
+test('a tool retired since the list was read says what replaced it; a new one is found by reading again', async () => {
+  const { deps, client, token } = await connected();
+  const { list, call } = deps.librarian;
+  const invoke = (name) => rpc(client, token, { id: 1, method: 'tools/call', params: { name, arguments: {} } });
+
+  deps.librarian.call = async () => ({ unknown: 'get_source was retired: use read_source.' });
+  const retired = await invoke('get_source');
+  const said = JSON.parse(retired.json.result.content[0].text);
+  assert.equal(said.code, 'not_found');
+  assert.match(said.error, /use read_source/);
+
+  const asked = [];
+  deps.librarian.list = async (options) => {
+    asked.push(options.maxAgeMs);
+    const now = await list();
+    return options.maxAgeMs ? { ...now, tools: [...now.tools, { ...now.tools[0], name: 'new_tool' }] } : now;
+  };
+  deps.librarian.call = async () => ({ outcome: 'ok', is_error: false, truncated: false, text: 'new' });
+  assert.equal((await invoke('new_tool')).json.result.content[0].text, 'new');
+  assert.deepEqual(asked, [undefined, 15_000]);
+  Object.assign(deps.librarian, { list, call });
+});
+
+test('view_photo answers while the Librarian is down', async () => {
+  const { deps, client, token } = await connected();
+  deps.librarian.down = true;
+  const reply = await rpc(client, token, {
+    id: 1,
+    method: 'tools/call',
+    params: { name: 'view_photo', arguments: { image_urls: ['https://example.com/not-a-photo-host.jpg'] } }
+  });
+  assert.equal(reply.json.error, undefined);
+  assert.equal(JSON.parse(reply.json.result.content[0].text).refused.length, 1);
+});
+
 test('the account page shows calls: tool names and argument keys, never values', async () => {
   const { deps, client, token } = await connected();
   await rpc(client, token, {

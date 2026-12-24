@@ -220,3 +220,49 @@ test('a sign-in left under way expires after thirty minutes', async (t) => {
   assert.equal(late.headers.location, undefined);
   assert.match(late.text, /This sign-in has expired/);
 });
+
+test('a refresh that failed on our side can be tried again', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const first = await connect(deps, client);
+  const { put } = deps.store;
+  let failed = false;
+  deps.store.put = async (row, options) => {
+    if (!failed && row.pk.startsWith('refresh#')) {
+      failed = true;
+      throw new Error('dynamodb blinked');
+    }
+    return put(row, options);
+  };
+  await assert.rejects(refresh(client, first.clientId, first.tokens.refresh_token), /blinked/);
+  const again = await refresh(client, first.clientId, first.tokens.refresh_token);
+  assert.equal(again.status, 200);
+  assert.equal(await works(client, again.json.access_token), 200);
+  // And once used it is used.
+  assert.equal((await refresh(client, first.clientId, first.tokens.refresh_token)).status, 400);
+});
+
+test('a long state comes back whole, and one past the limit is refused before the reader signs in', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const { clientId } = await connect(deps, client);
+  const ask = (state) =>
+    client.request(
+      'GET',
+      `/authorize?${new URLSearchParams({
+        response_type: 'code',
+        client_id: clientId,
+        redirect_uri: 'http://127.0.0.1:33418/callback',
+        code_challenge: pkce().challenge,
+        code_challenge_method: 'S256',
+        resource: `${ISSUER}/mcp`,
+        state
+      })}`
+    );
+  const state = 's'.repeat(3000);
+  const page = await ask(state);
+  assert.equal(page.status, 200);
+  const back = await client.request('POST', '/authorize/cancel', { form: { flow: hiddenFlow(page.text) } });
+  assert.equal(new URL(back.headers.location).searchParams.get('state'), state);
+  assert.equal((await ask('s'.repeat(4001))).status, 400);
+});

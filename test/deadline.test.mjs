@@ -30,6 +30,34 @@ test('a Librarian call never waits past the request deadline', async () => {
   assert.equal(fetched, 1, 'no request is sent with too little time left');
 });
 
+test('a list that cannot be refreshed is served stale, without asking again on every call', async () => {
+  let fetched = 0;
+  let up = true;
+  const fetchImpl = async () => {
+    fetched += 1;
+    return up ? new Response(JSON.stringify({ tools: [{ name: 'a' }] })) : new Response('{}', { status: 503 });
+  };
+  const librarian = makeLibrarian({ endpoint: 'https://librarian.example', credentials, fetchImpl });
+  await librarian.list();
+  up = false;
+  assert.equal((await librarian.list({ maxAgeMs: 0 })).tools.length, 1);
+  await librarian.list();
+  assert.equal(fetched, 2);
+  const expired = makeLibrarian({ endpoint: 'https://librarian.example', credentials, fetchImpl, listTtlMs: 60_000 });
+  const real = Date.now;
+  up = true;
+  await expired.list();
+  up = false;
+  try {
+    Date.now = () => real() + 61_000;
+    await expired.list();
+    await expired.list();
+  } finally {
+    Date.now = real;
+  }
+  assert.equal(fetched, 4, 'one try to refresh, then the stale copy for half a minute');
+});
+
 test('view_photo fetches nothing once the deadline has passed, and refunds', async () => {
   let fetched = 0;
   const result = await fetchPhotos(['https://www.thingelstad.com/uploads/2026/a.jpg'], {

@@ -243,7 +243,7 @@ function makeSession(deps, request, token, account, protocol) {
         };
       });
     }
-    const listed = await tools();
+    // Photos come from Jamie's image hosts, so this too answers without the Librarian.
     if (name === VIEW_PHOTO_DECLARATION.name) {
       return metered(id, 'tool', name, args, async () => {
         const { photos, refused, failure } = await fetchPhotos(args.image_urls, {
@@ -253,7 +253,7 @@ function makeSession(deps, request, token, account, protocol) {
         const summary = {
           shown: photos.map(({ url, bytes, mimeType }) => ({ url, bytes, mime_type: mimeType })),
           refused,
-          server_version: await version()
+          server_version: await version().catch(() => PACKAGE_VERSION)
         };
         return {
           outcome: failure || 'ok',
@@ -275,16 +275,26 @@ function makeSession(deps, request, token, account, protocol) {
         };
       });
     }
-    if (!listed.tools.some((tool) => tool.name === name)) {
-      const retired = listed.retired_tools?.[name];
-      if (!retired) return { status: 200, payload: rpcError(id, -32602, `Unknown tool: ${name}`) };
+    const isRetired = async (message) => {
       const text = JSON.stringify({
-        error: retired,
+        error: message,
         code: 'not_found',
         next: 'Fetch tools/list again and call the tool it names.',
         server_version: await version()
       });
       return { status: 200, payload: rpcResult(id, { content: [{ type: 'text', text }], isError: true }) };
+    };
+    const declared = (list) => list.tools.some((tool) => tool.name === name);
+    let listed = await tools();
+    if (!declared(listed)) {
+      // Another instance may already list a tool this one's copy predates.
+      listing = await deps.librarian.list({ deadline, maxAgeMs: 15_000 });
+      listed = listing;
+    }
+    if (!declared(listed)) {
+      const retired = listed.retired_tools?.[name];
+      if (!retired) return { status: 200, payload: rpcError(id, -32602, `Unknown tool: ${name}`) };
+      return isRetired(retired);
     }
     return metered(id, 'tool', name, args, async () => {
       let reply;
@@ -305,7 +315,11 @@ function makeSession(deps, request, token, account, protocol) {
             reply: { status: 200, payload: rpcResult(id, { content: [{ type: 'text', text }], isError: true }) }
           };
         }
-        if (!(error instanceof LibrarianUnavailable) && !(error instanceof ResourceNotFound)) throw error;
+        // Retired since this instance read the list: the Librarian says what replaced it.
+        if (error instanceof ResourceNotFound) {
+          return { outcome: 'tool_error', refund: true, reply: await isRetired(error.message) };
+        }
+        if (!(error instanceof LibrarianUnavailable)) throw error;
         log('error', 'librarian_unavailable', { reason: error.message?.slice(0, 80) });
         const text = JSON.stringify({
           error: 'The archive could not be reached. Nothing was counted against your allowance; try again shortly.',
