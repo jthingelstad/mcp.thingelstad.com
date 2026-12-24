@@ -136,8 +136,10 @@ under way expires after 30 minutes and an unused authorization code after 5
   address, and 200 to addresses with no account yet (past that no code goes
   and the page does not say so, since only a subscriber gets that far; the log
   says `signin_new_address_ceiling`). A +tag, and dots at Gmail, count as the
-  same address. Wrong codes in a day: 20 for one address from one network, 100
-  from everywhere (`verifyCode`), then no code is looked at. A stranger who asks for a reader's address spends only
+  same address there, since they fill one inbox. Wrong codes in a day: 20 for
+  one address from one network, 100 from everywhere (`verifyCode`), then no
+  code is looked at; that counts the address as signed in with, since each
+  spelling is its own account. A stranger who asks for a reader's address spends only
   their own five, so the reader can still sign in from elsewhere; the 20 keeps
   an inbox from being filled from many places. A request with no viewer
   address counts as one place. Either address limit reads "Too many codes for
