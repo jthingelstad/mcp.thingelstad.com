@@ -690,6 +690,7 @@ export function computeStats(newestFirst) {
   let longestWinStreak = 0;
   let ratedRoomCount = 0;
   let totalRatings = 0;
+  let ratedReviews = 0;
   let totalRatingValue = 0;
   let favoriteVoteCount = 0;
   let roomsWithTrips = 0;
@@ -770,7 +771,10 @@ export function computeStats(newestFirst) {
       totalRatings += rating.count;
       favoriteVoteCount += rating.best_things;
       if (rating.average != null) {
-        totalRatingValue += rating.average * rating.count;
+        // The room's average is over the reviews that gave a rating, so weigh it by those.
+        const rated = room.reviews.filter((review) => review?.rating != null).length || rating.count;
+        ratedReviews += rated;
+        totalRatingValue += rating.average * rated;
         ratingBuckets[Math.min(Math.max(Math.round(rating.average * 2) - 1, 0), 9)] += 1;
       }
     }
@@ -832,7 +836,7 @@ export function computeStats(newestFirst) {
     ratings: {
       rated_rooms: ratedRoomCount,
       reviews: totalRatings,
-      average: totalRatings > 0 ? Number((totalRatingValue / totalRatings).toFixed(1)) : null,
+      average: ratedReviews > 0 ? Number((totalRatingValue / ratedReviews).toFixed(1)) : null,
       best_thing_votes: favoriteVoteCount,
       distribution: ratingBuckets.map((rooms, index) => ({ rating: ((index + 1) / 2).toFixed(1), rooms }))
     },
