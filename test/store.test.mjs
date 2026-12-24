@@ -26,6 +26,9 @@ test('a query reads past a page of expired rows that DynamoDB has not swept yet'
   );
   assert.equal(sent.length, 3);
   assert.deepEqual(sent[1].ExclusiveStartKey, { k: 1 });
+  // DynamoDB refuses begins_with on an empty string, so the whole partition is asked for by its key alone.
+  assert.equal(sent[0].KeyConditionExpression, 'pk = :pk');
+  assert.deepEqual(sent[0].ExpressionAttributeValues, { ':pk': { S: 'acct#a' } });
   // And it stops reading once it has enough.
   const first = await dynamoStore('t', {
     async send() {
