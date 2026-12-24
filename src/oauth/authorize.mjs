@@ -172,6 +172,8 @@ function hostOf(value) {
   }
 }
 
+const MAX_STATE = 4000;
+
 /** GET /authorize */
 export async function authorize(deps, request) {
   const q = request.query;
@@ -203,7 +205,7 @@ export async function authorize(deps, request) {
     redirect_host: display.redirectHost,
     redirect_uri: redirectUri,
     owner_account: client.owner_account || '',
-    state: (q.get('state') || '').slice(0, 1000)
+    state: q.get('state') || ''
   };
   // The reader has done nothing yet, so these stay here: no automatic redirect.
   const fail = (error, description) => {
@@ -214,6 +216,8 @@ export async function authorize(deps, request) {
   const challenge = q.get('code_challenge') || '';
   if (!CHALLENGE.test(challenge)) return fail('invalid_request', 'A PKCE code_challenge is required.');
   if (q.get('code_challenge_method') !== 'S256') return fail('invalid_request', 'code_challenge_method must be S256.');
+  // Refused here, never cut: a client checks that its state came back whole.
+  if (base.state.length > MAX_STATE) return fail('invalid_request', `state is longer than ${MAX_STATE} characters.`);
   if (!acceptableResource(q.getAll('resource'))) return fail('invalid_target', `The resource must be ${ISSUER}/mcp.`);
 
   const { id, cookies } = await startFlow(deps.store, request, { ...base, code_challenge: challenge });

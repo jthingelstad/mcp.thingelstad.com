@@ -66,9 +66,13 @@ export function makeLibrarian({
   }
 
   return {
-    /** The declared tools, kept five minutes; a stale copy beats none. */
-    async list({ deadline } = {}) {
-      if (listed && Date.now() - listedAt < listTtlMs) return listed;
+    /**
+     * The declared tools, kept five minutes; a stale copy beats none, and is
+     * then kept half a minute more, so an outage does not slow every call.
+     * maxAgeMs asks for a newer copy than that.
+     */
+    async list({ deadline, maxAgeMs = listTtlMs } = {}) {
+      if (listed && Date.now() - listedAt < maxAgeMs) return listed;
       try {
         const { status, reply } = await post({ action: 'list' }, timeLeft(deadline, 10_000));
         if (status !== 200 || !Array.isArray(reply.tools)) throw new LibrarianUnavailable(`status_${status}`);
@@ -76,6 +80,7 @@ export function makeLibrarian({
         listedAt = Date.now();
       } catch (error) {
         if (!listed) throw error;
+        listedAt = Math.max(listedAt, Date.now() - listTtlMs + 30_000);
       }
       return listed;
     },

@@ -164,6 +164,18 @@ async function refresh(deps, form) {
     log('warn', 'refresh_reuse_revoked', {});
     return tokenError('invalid_grant', 'The refresh token was already used; the connection is closed. Connect again.');
   }
+  try {
+    return await renew(deps, record);
+  } catch (error) {
+    // Nothing was issued, so the token was not used: the client's retry
+    // must work, not find it spent and ask the reader to connect again.
+    await deps.store.put(record).catch(() => {});
+    throw error;
+  }
+}
+
+/** A refresh token that checks out: new tokens, or why its connection has ended. */
+async function renew(deps, record) {
   // A registered app that was deleted (set up by hand, then removed) stops refreshing.
   if (record.client_id.startsWith('dcr_')) {
     const client = await deps.store.get(`client#${sha256(record.client_id)}`, 'meta');
