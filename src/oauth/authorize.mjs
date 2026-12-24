@@ -2,9 +2,13 @@
 // reader here; the reader signs in by emailed code (or is already signed in
 // and confirms), and goes back to the client with a single-use code.
 //
-// Until the client and its redirect_uri check out, nothing redirects: an
-// error is a page here. After that, errors go back to the client (RFC 6749
-// 4.1.2.1) with state and iss (RFC 9207).
+// Nothing redirects until the reader has seen a page here and acted on it.
+// Anyone may register a client, so a redirect_uri that matches its client is
+// still an address a stranger chose: a request this server refuses outright
+// (a wrong response_type, no PKCE challenge, another resource) is answered
+// with a page, never a redirect, or /authorize would forward a link on this
+// hostname to any site (RFC 9700 4.11.2). What the reader decides (the code,
+// or Cancel) goes back to the client with state and iss (RFC 9207).
 import { AUTH_CODE_SECONDS, ISSUER, MEMBERSHIP_RECHECK_SECONDS, SCOPE } from '../config.mjs';
 import { html, formBody, redirect, sameOrigin } from '../http.mjs';
 import { escapeHtml, page, turnstileScript, turnstileWidget } from '../pages/layout.mjs';
@@ -193,8 +197,11 @@ export async function authorize(deps, request) {
     owner_account: client.owner_account || '',
     state: (q.get('state') || '').slice(0, 1000)
   };
-  const fail = (error, description) =>
-    backToClient(base, { error, ...(description ? { error_description: description } : {}) });
+  // The reader has done nothing yet, so these stay here: no automatic redirect.
+  const fail = (error, description) => {
+    log('warn', 'authorize_request_refused', { client: clientLabel(client.client_id), error });
+    return errorPage(400, 'This app cannot connect', `${description} (${error})`);
+  };
   if (q.get('response_type') !== 'code') return fail('unsupported_response_type', 'Only response_type=code.');
   const challenge = q.get('code_challenge') || '';
   if (!CHALLENGE.test(challenge)) return fail('invalid_request', 'A PKCE code_challenge is required.');

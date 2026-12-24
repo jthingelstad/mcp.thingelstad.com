@@ -123,6 +123,14 @@ created, and each expires on its own 45-day ttl.
   sign-in and subscribe" lists mcp.thingelstad.com). Deploys keep the last value;
   `TURNSTILE_MODE=off` on a deploy turns it off.
 - Quotas: 500 calls a day (twice that for supporting members) and 300 an hour.
+- `/authorize` never redirects on its own. Anyone can register a client, so a
+  redirect_uri that matches its client is still an address a stranger chose.
+  A request refused before the reader has seen a page (a wrong response_type,
+  no PKCE challenge, another resource) gets this server's error page, logged
+  as `authorize_request_refused`. Only what the reader decides (the code after
+  sign-in or consent, or Cancel) goes back to the client. Keep it that way:
+  an automatic error redirect makes a link on this hostname an open redirector
+  (RFC 9700 4.11.2).
 
 ## Secrets
 
