@@ -8,22 +8,29 @@
 // code; the owner is exempt. The page never says whether an address
 // subscribes: a code arrives or it does not. Neither does the time it takes
 // to answer (a floor, below), nor what a wrong code is told later (every
-// address gets the same ten minutes).
+// address gets the same fifteen minutes).
 import crypto from 'node:crypto';
 import {
   PENDING_SECONDS,
   SIGNIN_CODE_ATTEMPTS,
   SIGNIN_CODE_SECONDS,
+  SIGNIN_CODES_NEW_ADDRESSES,
   SIGNIN_CODES_PER_ADDRESS,
-  SIGNIN_CODES_PER_IP,
+  SIGNIN_CODES_PER_NETWORK,
   SIGNIN_CODES_PER_PLACE,
-  SIGNIN_FLOOR_MS
+  SIGNIN_FLOOR_MS,
+  WRONG_CODES_PER_ADDRESS,
+  WRONG_CODES_PER_PLACE
 } from './config.mjs';
 import { admits, MembershipUnavailable } from './buttondown.mjs';
 import { log, errorName } from './log.mjs';
 import {
+  accountId,
+  atLimit,
   entitlementsFor,
+  getAccount,
   isOwner,
+  limitAddress,
   normalizeEmail,
   nowSeconds,
   randomToken,
@@ -32,7 +39,7 @@ import {
   underLimit,
   validEmail
 } from './records.mjs';
-import { viewerAddress } from './http.mjs';
+import { network, viewerAddress } from './http.mjs';
 
 export const FLOW_COOKIE = '__Host-mcp_flow';
 
@@ -102,19 +109,20 @@ export async function requestCode(deps, request, flow, { email: rawEmail, turnst
     log('warn', 'signin_turnstile_refused', { reason: human.reason });
     return { ok: false, message: 'The check that you are a person did not pass. Try again.' };
   }
-  if (remoteip && !(await underLimit(deps.store, `signin#ip#${sha256(remoteip)}`, SIGNIN_CODES_PER_IP, 3600))) {
+  const from = remoteip ? network(remoteip) : '';
+  if (from && !(await underLimit(deps.store, `signin#network#${sha256(from)}`, SIGNIN_CODES_PER_NETWORK, 3600))) {
     return { ok: false, message: 'Too many sign-ins from here this hour. Try again later.' };
   }
-  // An address's codes are counted for each place that asks, so a stranger
+  // An address's codes are counted for each network that asks, so a stranger
   // who asks for a reader's address spends only their own five, and under a
   // ceiling for the address from everywhere, so the reader's inbox is not
   // filled from many places. A request with no viewer address counts as one
   // place. The place is counted first: a request refused there takes nothing
   // from the ceiling.
-  const place = remoteip ? `signin#place#${sha256(`${email}\n${remoteip}`)}` : `signin#email#${sha256(email)}`;
+  const inbox = limitAddress(email);
   if (
-    !(await underLimit(deps.store, place, SIGNIN_CODES_PER_PLACE, 3600)) ||
-    !(await underLimit(deps.store, `signin#address#${sha256(email)}`, SIGNIN_CODES_PER_ADDRESS, 3600))
+    !(await underLimit(deps.store, `signin#place#${sha256(`${inbox}\n${from}`)}`, SIGNIN_CODES_PER_PLACE, 3600)) ||
+    !(await underLimit(deps.store, `signin#address#${sha256(inbox)}`, SIGNIN_CODES_PER_ADDRESS, 3600))
   ) {
     return { ok: false, message: 'Too many codes for that address this hour. Try again later.' };
   }
@@ -140,10 +148,22 @@ export async function requestCode(deps, request, flow, { email: rawEmail, turnst
     }
   }
 
-  // Every address gets the ten minutes, code or no code, so a wrong try is
+  // Every address gets the fifteen minutes, code or no code, so a wrong try is
   // told the same thing at the same time either way.
   const sent = { email, code_hash: null, code_expires: nowSeconds() + SIGNIN_CODE_SECONDS, status };
-  if (status === 'owner' || admits(status)) {
+  // Only an address that would open an account counts toward the ceiling on new
+  // ones, so nobody can use it up for a reader who already has one. Past it no
+  // code goes, and the page says what it always says: a refusal here would say
+  // the address subscribes.
+  const admitted = status === 'owner' || admits(status);
+  const room =
+    admitted &&
+    (status === 'owner' ||
+      Boolean(await getAccount(deps.store, accountId(email))) ||
+      (await underLimit(deps.store, 'signin#new', SIGNIN_CODES_NEW_ADDRESSES, 3600)));
+  if (admitted && !room) {
+    log('warn', 'signin_new_address_ceiling', { kind: flow.kind });
+  } else if (admitted) {
     const code = String(crypto.randomInt(0, 1_000_000)).padStart(6, '0');
     sent.code_hash = codeHash(flow, code);
     // The wrong tries are counted for each code, not for the whole flow: a
@@ -167,7 +187,21 @@ export async function requestCode(deps, request, flow, { email: rawEmail, turnst
 }
 
 /** Checks a typed code. Resolves { ok: true, account } or { ok: false, message, spent }. */
-export async function verifyCode(deps, flow, rawCode) {
+export async function verifyCode(deps, request, flow, rawCode) {
+  // Wrong codes are also counted over the day, for the address from this
+  // network and from everywhere, whatever flow they were typed in. At either
+  // limit no code is looked at, right or wrong. Every address is counted, sent
+  // a code or not, so the refusal does not say who subscribes.
+  const remoteip = viewerAddress(request);
+  const place = `wrong#place#${sha256(`${flow.email}\n${remoteip ? network(remoteip) : ''}`)}`;
+  const address = `wrong#address#${sha256(String(flow.email))}`;
+  if (
+    (await atLimit(deps.store, place, WRONG_CODES_PER_PLACE, 86400)) ||
+    (await atLimit(deps.store, address, WRONG_CODES_PER_ADDRESS, 86400))
+  ) {
+    log('warn', 'signin_wrong_code_limit', { kind: flow.kind });
+    return { ok: false, message: 'Too many wrong codes for that address today. Try again tomorrow.' };
+  }
   const code = String(rawCode || '').replace(/\D/g, '');
   const attempts = await deps.store.increment(attemptsKey(flow), 'attempts', {
     max: SIGNIN_CODE_ATTEMPTS,
@@ -183,6 +217,8 @@ export async function verifyCode(deps, flow, rawCode) {
     flow.code_expires > nowSeconds() &&
     crypto.timingSafeEqual(Buffer.from(codeHash(flow, code)), Buffer.from(flow.code_hash));
   if (!good) {
+    await underLimit(deps.store, place, WRONG_CODES_PER_PLACE, 86400);
+    await underLimit(deps.store, address, WRONG_CODES_PER_ADDRESS, 86400);
     const expired = flow.code_expires > 0 && flow.code_expires <= nowSeconds();
     return {
       ok: false,

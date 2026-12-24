@@ -89,7 +89,7 @@ function codeForm(flow, { message = '' } = {}) {
     page({
       title: `Enter your code · thingelstad.com MCP`,
       body: `<h1>Check your email</h1>
-<p>If <strong>${escapeHtml(flow.email)}</strong> subscribes to The Weekly Thing, a code from mcp@thingelstad.com is on its way. It works for ten minutes.</p>
+<p>If <strong>${escapeHtml(flow.email)}</strong> subscribes to The Weekly Thing, a code from mcp@thingelstad.com is on its way. It works for fifteen minutes.</p>
 <p>No email? Check spam, or <a href="https://weekly.thingelstad.com/?ref=mcp-signin">subscribe</a> (it is free), confirm, and start again.</p>
 ${message ? `<p class="notice" role="alert">${escapeHtml(message)}</p>` : ''}
 <form method="post" action="/authorize/code" class="stack">
@@ -259,7 +259,7 @@ export async function authorizeStep(deps, request, step) {
     }
     case 'code': {
       if (!flow.email) return emailForm(flow);
-      const result = await verifyCode(deps, flow, form.get('code'));
+      const result = await verifyCode(deps, request, flow, form.get('code'));
       if (!result.ok) {
         return result.spent
           ? errorPage(400, 'Too many tries', result.message)

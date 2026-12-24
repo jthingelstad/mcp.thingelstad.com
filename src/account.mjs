@@ -57,7 +57,7 @@ function codePage(flow, { message = '' } = {}) {
       title: TITLE,
       current: '/account/',
       body: `<h1>Check your email</h1>
-<p>If <strong>${escapeHtml(flow.email)}</strong> subscribes to The Weekly Thing, a code from mcp@thingelstad.com is on its way. It works for ten minutes.</p>
+<p>If <strong>${escapeHtml(flow.email)}</strong> subscribes to The Weekly Thing, a code from mcp@thingelstad.com is on its way. It works for fifteen minutes.</p>
 ${message ? `<p class="notice" role="alert">${escapeHtml(message)}</p>` : ''}
 <form method="post" action="/account/code" class="stack">
   <input type="hidden" name="flow" value="${escapeHtml(flow.id)}">
@@ -293,7 +293,7 @@ export async function accountStep(deps, request, step) {
       if (!flow || flow.kind !== 'account' || !flow.email) {
         return signinPage({ message: 'That sign-in has expired. Start again.' });
       }
-      const result = await verifyCode(deps, flow, form.get('code'));
+      const result = await verifyCode(deps, request, flow, form.get('code'));
       if (!result.ok)
         return result.spent ? signinPage({ message: result.message }) : codePage(flow, { message: result.message });
       await endFlow(deps.store, flow);

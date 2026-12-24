@@ -125,12 +125,19 @@ under way expires after 30 minutes and an unused authorization code after 5
 - Nothing else may say who subscribes either. Asking for a code answers no
   sooner than `SIGNIN_FLOOR_MS` (one second) for every address, because only a
   subscriber's request waits on SES; the tests turn the floor off
-  (`signinFloorMs: 0` in the harness). Every address gets the code's ten
+  (`signinFloorMs: 0` in the harness). Every address gets the code's fifteen
   minutes, so a wrong try reads "not right" and later "expired" at the same
   moments, code or no code. `test/signin-uniform.test.mjs` holds both.
-- Codes in an hour (`requestCode`, Jamie 2026-12-24): 5 for one address from
-  one requesting IP, 20 for one address from everywhere, and 20 from one IP
-  for any address. A stranger who asks for a reader's address spends only
+- The limits are the one sign-in standard (Jamie, 2026-12-24: "I dont' want
+  unique signin limit enforcement per"), the same in Elixir, Thingy, Release
+  Notes and Road Sign Math. Never change one here alone. Codes in an hour
+  (`requestCode`): 5 for one address from one network (an IPv4 address or an
+  IPv6 /64), 20 for one address from everywhere, 20 from one network for any
+  address, and 200 to addresses with no account yet (past that no code goes
+  and the page does not say so, since only a subscriber gets that far; the log
+  says `signin_new_address_ceiling`). A +tag, and dots at Gmail, count as the
+  same address. Wrong codes in a day: 20 for one address from one network, 100
+  from everywhere (`verifyCode`), then no code is looked at. A stranger who asks for a reader's address spends only
   their own five, so the reader can still sign in from elsewhere; the 20 keeps
   an inbox from being filled from many places. A request with no viewer
   address counts as one place. Either address limit reads "Too many codes for

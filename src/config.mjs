@@ -19,13 +19,21 @@ export const CONNECTION_IDLE_SECONDS = 30 * 86400;
 export const SESSION_SECONDS = 30 * 86400;
 // A member's subscription is looked up again at a refresh once this old.
 export const MEMBERSHIP_RECHECK_SECONDS = 9 * 86400;
-export const SIGNIN_CODE_SECONDS = 600;
+// The one sign-in standard (Jamie, 2026-12-24), the same numbers in every
+// product that mails a code. Change them everywhere or nowhere.
+export const SIGNIN_CODE_SECONDS = 900;
 export const SIGNIN_CODE_ATTEMPTS = 5;
-// Codes asked for in an hour: from one place for one address, for one address
-// from everywhere, and from one place for any address.
+// Codes asked for in an hour: from one network for one address, for one
+// address from everywhere, from one network for any address, and all together
+// for addresses with no account here yet. A network is an IPv4 address or an
+// IPv6 /64.
 export const SIGNIN_CODES_PER_PLACE = 5;
 export const SIGNIN_CODES_PER_ADDRESS = 20;
-export const SIGNIN_CODES_PER_IP = 20;
+export const SIGNIN_CODES_PER_NETWORK = 20;
+export const SIGNIN_CODES_NEW_ADDRESSES = 200;
+// Wrong codes in a day for one address: from one network, and from everywhere.
+export const WRONG_CODES_PER_PLACE = 20;
+export const WRONG_CODES_PER_ADDRESS = 100;
 // A registered client nobody has connected with is forgotten after this long.
 export const UNUSED_CLIENT_SECONDS = 30 * 86400;
 export const PENDING_SECONDS = 1800;
