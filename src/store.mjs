@@ -141,29 +141,58 @@ export function dynamoStore(table, client = new DynamoDBClient({ maxAttempts: 3 
         throw error;
       }
     },
-    // Adds by to a counter, refusing (null) when that would pass max.
+    // Adds by to a counter, refusing (null) when that would pass max. A row
+    // past its ttl that DynamoDB has not swept yet is gone, as it is to get():
+    // the count starts again, with the new ttl.
     async increment(pk, sk, { by = 1, max, ttl }) {
-      try {
-        const out = await client.send(
-          new UpdateItemCommand({
-            TableName: table,
-            Key: key(pk, sk),
-            UpdateExpression: 'ADD #n :by SET #ttl = if_not_exists(#ttl, :ttl)',
-            ExpressionAttributeNames: { '#n': 'count', '#ttl': 'ttl' },
-            ExpressionAttributeValues: {
-              ':by': { N: String(by) },
-              ':ttl': { N: String(ttl) },
-              ...(max !== undefined && by > 0 ? { ':limit': { N: String(max - by) } } : {})
-            },
-            ...(max !== undefined && by > 0 ? { ConditionExpression: 'attribute_not_exists(#n) OR #n <= :limit' } : {}),
-            ReturnValues: 'ALL_NEW'
-          })
-        );
-        return Number(out.Attributes.count.N);
-      } catch (error) {
-        if (error?.name === 'ConditionalCheckFailedException') return null;
-        throw error;
+      const limited = max !== undefined && by > 0;
+      const names = { '#n': 'count', '#ttl': 'ttl' };
+      for (let attempt = 0; attempt < 4; attempt += 1) {
+        try {
+          const out = await client.send(
+            new UpdateItemCommand({
+              TableName: table,
+              Key: key(pk, sk),
+              UpdateExpression: 'ADD #n :by SET #ttl = if_not_exists(#ttl, :ttl)',
+              ExpressionAttributeNames: names,
+              ExpressionAttributeValues: {
+                ':by': { N: String(by) },
+                ':ttl': { N: String(ttl) },
+                ':now': { N: String(now()) },
+                ...(limited ? { ':limit': { N: String(max - by) } } : {})
+              },
+              ConditionExpression: `(attribute_not_exists(#ttl) OR #ttl > :now)${
+                limited ? ' AND (attribute_not_exists(#n) OR #n <= :limit)' : ''
+              }`,
+              ReturnValues: 'ALL_NEW',
+              ReturnValuesOnConditionCheckFailure: 'ALL_OLD'
+            })
+          );
+          return Number(out.Attributes.count.N);
+        } catch (error) {
+          if (error?.name !== 'ConditionalCheckFailedException') throw error;
+          const old = fromItem(error.Item);
+          // Still counting and at its limit (or nothing to read: refuse).
+          if (!old || live(old)) return null;
+          if (limited && by > max) return null;
+        }
+        // The row is past its ttl: replace it, unless someone else just did.
+        try {
+          await client.send(
+            new PutItemCommand({
+              TableName: table,
+              Item: toItem({ pk, sk, count: by, ttl }),
+              ExpressionAttributeNames: { '#ttl': 'ttl' },
+              ExpressionAttributeValues: { ':now': { N: String(now()) } },
+              ConditionExpression: 'attribute_not_exists(pk) OR #ttl <= :now'
+            })
+          );
+          return by;
+        } catch (error) {
+          if (error?.name !== 'ConditionalCheckFailedException') throw error;
+        }
       }
+      return null;
     },
     // DynamoDB applies Limit before this filter drops rows past their ttl, so
     // one page can be all expired rows with more after it: read on until
