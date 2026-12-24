@@ -4,10 +4,18 @@ import { SIGNIN_FROM, SIGNIN_CODE_SECONDS } from './config.mjs';
 
 let client = null;
 
+// Anyone can register an app under any name, and this mail goes to an address
+// they type. A name goes in only when it reads as one: no web address, no
+// phone number, no sentence.
+export function mailName(name) {
+  const plain = /^[\p{L}\p{N} ()'&+_-]{1,40}$/u.test(name);
+  return plain && (name.match(/\d/g) || []).length < 5 ? name : 'an app';
+}
+
 export function signinMessage({ code, clientName }) {
   const minutes = Math.round(SIGNIN_CODE_SECONDS / 60);
   const purpose = clientName
-    ? `to connect ${clientName} to the thingelstad.com MCP`
+    ? `to connect ${mailName(clientName)} to the thingelstad.com MCP`
     : 'to sign in to your thingelstad.com MCP account';
   const text = [
     `Your code ${purpose}:`,
