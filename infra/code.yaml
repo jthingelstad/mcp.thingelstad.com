@@ -25,11 +25,13 @@ Resources:
           - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
       LifecycleConfiguration:
         Rules:
-          - Id: old-builds
+          # No rule expires a build. A Web Function reads its zip from here for
+          # as long as it runs: once the version a revision was made from is
+          # deleted, the revision fails for good and the MCP is down until the
+          # next deploy (until 2026-12-24 a rule deleted builds after 120 days).
+          # A build is under 1 MB.
+          - Id: abandoned-uploads
             Status: Enabled
-            Prefix: native/
-            ExpirationInDays: 120
-            NoncurrentVersionExpiration: { NoncurrentDays: 30 }
             AbortIncompleteMultipartUpload: { DaysAfterInitiation: 1 }
 
   CodeBucketPolicy:
