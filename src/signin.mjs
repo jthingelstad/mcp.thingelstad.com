@@ -70,6 +70,7 @@ export async function endFlow(store, flow) {
 }
 
 const codeHash = (flow, code) => sha256(`${flow.id}:${code}`);
+const attemptsKey = (flow) => `count#code#${sha256(flow.id)}`;
 
 /**
  * Sends a code when the address may sign in. Resolves { ok: true, flow } (the
@@ -113,6 +114,10 @@ export async function requestCode(deps, request, flow, { email: rawEmail, turnst
     const code = String(crypto.randomInt(0, 1_000_000)).padStart(6, '0');
     sent.code_hash = codeHash(flow, code);
     sent.code_expires = nowSeconds() + SIGNIN_CODE_SECONDS;
+    // The wrong tries are counted for each code, not for the whole flow: a
+    // reader who asks for another code (Change address) starts at none. Codes
+    // themselves are limited above, five an hour for an address.
+    await deps.store.delete(attemptsKey(flow), 'attempts');
     try {
       await deps.sendCode({ to: email, code, clientName: flow.client_name || '' });
     } catch (error) {
@@ -129,7 +134,7 @@ export async function requestCode(deps, request, flow, { email: rawEmail, turnst
 /** Checks a typed code. Resolves { ok: true, account } or { ok: false, message, spent }. */
 export async function verifyCode(deps, flow, rawCode) {
   const code = String(rawCode || '').replace(/\D/g, '');
-  const attempts = await deps.store.increment(`count#code#${sha256(flow.id)}`, 'attempts', {
+  const attempts = await deps.store.increment(attemptsKey(flow), 'attempts', {
     max: SIGNIN_CODE_ATTEMPTS,
     ttl: nowSeconds() + SIGNIN_CODE_SECONDS
   });
