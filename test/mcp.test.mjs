@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { connect, makeClient, makeDeps, rpc } from './support/harness.mjs';
 import { listResources, parseResourceUri, readResource } from '../src/mcp/resources.mjs';
+import { INSTRUCTIONS, INSTRUCTIONS_MAX } from '../src/mcp/instructions.mjs';
 import { fetchPhotos } from '../src/mcp/photos.mjs';
 
 const MODERN = '2026-07-28';
@@ -372,4 +373,11 @@ test('resources/list keeps no empty list when the archive answers with an error'
     (await listResources(good)).map((resource) => resource.uri),
     ['thingelstad://wt/351']
   );
+});
+
+test('the instructions fit what a client keeps, and end with the rules that used to be cut', () => {
+  assert.ok(INSTRUCTIONS.length <= INSTRUCTIONS_MAX, `${INSTRUCTIONS.length} characters`);
+  for (const kept of [/say whose they are/, /thingelstad:\/\//, /fetch tools\/list again/, /note_voice is jamie/]) {
+    assert.match(INSTRUCTIONS, kept);
+  }
 });
