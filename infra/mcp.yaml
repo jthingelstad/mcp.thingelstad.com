@@ -337,8 +337,9 @@ Resources:
         }
 
   # The pages' security headers (CSP, no framing, HSTS, nosniff, referrer)
-  # come from the server itself (src/app.mjs SECURITY_HEADERS): the account
-  # holds CloudFront's 20 response headers policies, so this stack uses one.
+  # come from the server itself (src/http.mjs SECURITY_HEADERS): the account
+  # was at CloudFront's limit of 20 response headers policies when this was
+  # built (30 since 2026-12-07), so this stack uses one.
 
   # /mcp, /token and /register: a WWW-Authenticate challenge when the
   # origin's own is lost on the way (Override false, so the server's wins).
@@ -451,8 +452,9 @@ Resources:
               - EventType: viewer-request
                 FunctionARN: !GetAtt QueryFunction.FunctionMetadata.FunctionARN
 
-  # The access log: vended delivery to CloudWatch Logs, JSON, 14 days. No
-  # client IP and no query (/authorize's query carries state and challenges).
+  # The access log: vended delivery to CloudWatch Logs, JSON, kept 24 months
+  # (731 days, like every site's). No client IP and no query (/authorize's
+  # query carries state and challenges).
   AccessLogGroup:
     Type: AWS::Logs::LogGroup
     Properties:

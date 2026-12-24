@@ -42,8 +42,8 @@ export const OWNER_EMAILS = (process.env.MCP_OWNER_EMAILS || 'jamie@thingelstad.
   .filter(Boolean);
 
 export const SIGNIN_FROM = process.env.MCP_SIGNIN_FROM || 'thingelstad.com MCP <mcp@thingelstad.com>';
-// off until Jamie has a Turnstile widget for this hostname and its secret is
-// in the runtime secret; then enforce.
+// The stack parameter TurnstileMode, enforce in production since 2026-12-06;
+// anything else, a local run included, is off.
 export const TURNSTILE_MODE = process.env.MCP_TURNSTILE_MODE === 'enforce' ? 'enforce' : 'off';
 export const TURNSTILE_SITE_KEY = process.env.MCP_TURNSTILE_SITE_KEY || '';
 
