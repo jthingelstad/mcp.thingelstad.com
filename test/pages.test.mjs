@@ -21,6 +21,8 @@ test('the public pages render with the h-card, out of the sites strip, and cache
   const connect = await client.request('GET', '/connect/');
   assert.match(connect.text, /claude mcp add --transport http thingelstad https:\/\/mcp\.thingelstad\.com\/mcp/);
   assert.match(connect.text, /codex mcp add thingelstad/);
+  // The note for readers of the old address is gone (Jamie, 2026-12-24).
+  assert.doesNotMatch(connect.text, /librarian\.thingelstad\.com/);
 });
 
 test('the tools page lists the live tools, and is not cached when the Librarian is down', async () => {

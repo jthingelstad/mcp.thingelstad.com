@@ -82,9 +82,7 @@ codex mcp login ${SERVER_NAME}</code></pre>
 <h2>Any other MCP client</h2>
 <p>The server speaks Streamable HTTP (protocol ${MODERN_VERSION}, and ${LEGACY_VERSIONS.join(', ')} for clients that start with <code>initialize</code>) with OAuth 2.1 discovery: point the client at the address. Clients identify themselves with a Client ID Metadata Document or register dynamically.</p>
 <h2>Apps that ask for a client ID</h2>
-<p>A few apps (AWS DevOps Agent, for one) do not sign up on their own: they show a callback URL and ask for a client ID and a set of addresses. Sign in to <a href="/account/">your account</a> and set the app up there; it gives you every value to copy back. Leave the client secret empty and turn PKCE on.</p>
-<h2>Already connected to librarian.thingelstad.com?</h2>
-<p>That was this server's old address. Add this one, sign in once, and remove the old connector.</p>`
+<p>A few apps (AWS DevOps Agent, for one) do not sign up on their own: they show a callback URL and ask for a client ID and a set of addresses. Sign in to <a href="/account/">your account</a> and set the app up there; it gives you every value to copy back. Leave the client secret empty and turn PKCE on.</p>`
     }),
     PUBLIC
   );
