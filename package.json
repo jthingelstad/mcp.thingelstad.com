@@ -26,10 +26,10 @@
     "@aws-sdk/client-secrets-manager": "^3.1145.0",
     "@aws-sdk/client-sesv2": "^3.1090.0",
     "@aws-sdk/credential-provider-node": "^3.972.86",
-    "@hono/node-server": "^2.1.5",
+    "@hono/node-server": "^2.1.13",
     "@smithy/protocol-http": "^5.6.2",
     "@smithy/signature-v4": "^5.7.4",
-    "hono": "^4.13.13"
+    "hono": "^4.13.28"
   },
   "devDependencies": {
     "@aws-sdk/client-cloudformation": "^3.1090.0",
