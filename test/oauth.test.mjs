@@ -349,3 +349,60 @@ test('the forms refuse a post from another site', async () => {
   assert.equal(forged.status, 403);
   assert.equal(deps.sent.length, 0);
 });
+
+test('wrong codes are counted for each code, and too many end the sign-in', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const registered = await client.request('POST', '/register', {
+    json: { client_name: 'X', redirect_uris: ['https://example.com/cb'] }
+  });
+  const { challenge } = pkce();
+  const query = new URLSearchParams({
+    response_type: 'code',
+    client_id: registered.json.client_id,
+    redirect_uri: 'https://example.com/cb',
+    code_challenge: challenge,
+    code_challenge_method: 'S256'
+  });
+  const start = await client.request('GET', `/authorize?${query}`);
+  const flow = hiddenFlow(start.text);
+  const wrongFor = (code) => (code === '000000' ? '111111' : '000000');
+  const email = { form: { flow, email: 'reader@example.com' } };
+
+  // Four wrong tries on the first code, then another code in the same flow.
+  await client.request('POST', '/authorize/email', email);
+  for (let n = 0; n < 4; n += 1) {
+    const wrong = await client.request('POST', '/authorize/code', {
+      form: { flow, code: wrongFor(deps.sent.at(-1).code) }
+    });
+    assert.match(wrong.text, /not right/);
+  }
+  await client.request('POST', '/authorize/change', { form: { flow } });
+  await client.request('POST', '/authorize/email', email);
+  assert.equal(deps.sent.length, 2);
+
+  // The new code has its own five tries: four wrong, then the right one.
+  for (let n = 0; n < 4; n += 1) {
+    const wrong = await client.request('POST', '/authorize/code', {
+      form: { flow, code: wrongFor(deps.sent.at(-1).code) }
+    });
+    assert.match(wrong.text, /not right/);
+  }
+  const right = await client.request('POST', '/authorize/code', { form: { flow, code: deps.sent.at(-1).code } });
+  assert.equal(right.status, 303);
+
+  // A sixth try on one code ends the flow, the right code included.
+  const other = makeClient(deps);
+  const again = await other.request('GET', `/authorize?${query}`);
+  const second = hiddenFlow(again.text);
+  await other.request('POST', '/authorize/email', { form: { flow: second, email: 'other@example.com' } });
+  const code = deps.sent.at(-1).code;
+  for (let n = 0; n < 5; n += 1) {
+    await other.request('POST', '/authorize/code', { form: { flow: second, code: wrongFor(code) } });
+  }
+  const spent = await other.request('POST', '/authorize/code', { form: { flow: second, code } });
+  assert.equal(spent.status, 400);
+  assert.match(spent.text, /Too many wrong codes/);
+  const gone = await other.request('POST', '/authorize/code', { form: { flow: second, code } });
+  assert.notEqual(gone.status, 303);
+});
