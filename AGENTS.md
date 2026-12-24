@@ -216,3 +216,11 @@ Jamie's.
   scripts and connections.
 - No italics on sans type. No em dashes in AWS names or descriptions.
 - Write the account id as `<account>` in this repository's Markdown.
+- Redirect URIs (`acceptableRedirectUri` in `src/oauth/clients.mjs`): https
+  anywhere, http to the loopback only, or an app's own scheme (`cursor://`,
+  `com.example.app:/`). An app's scheme cannot be known ahead of time (RFC 8252
+  7.1), so the rule is a refusal list: schemes the browser or the system
+  answers itself (`javascript:`, `data:`, `file:`, `mailto:`, `tel:`,
+  `intent:`, `ms-settings:` and the rest of `BLOCKED_SCHEMES`). Never turn it
+  into an allow list of https and dotted schemes: Cursor's has no dot.
+  `test/redirect-uris.test.mjs` pins both sides.
