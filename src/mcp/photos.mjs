@@ -18,7 +18,7 @@ const PHOTO_HOSTS = new Set([
 export const VIEW_PHOTO_DECLARATION = {
   name: 'view_photo',
   title: 'View archive photos',
-  annotations: { title: 'View archive photos', readOnlyHint: true, openWorldHint: false },
+  annotations: { title: 'View archive photos', readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   description:
     'Look at up to 3 archive photos (image_url values from media_search): the images come back to you, so describe what they show, not their captions. Archive photo hosts only; an original too large to show is refused, and its URL still works as a link. Embed a chosen photo as [![alt](image_url)](source_url).',
   inputSchema: {
