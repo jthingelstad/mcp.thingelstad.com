@@ -6,8 +6,8 @@
 //   acct#<account>  session#<sha>          index of a browser session, for deleting
 //   client#<sha>    meta                   a registered (DCR) or fetched (CIMD) client
 //   pending#<id>    meta                   a sign-in under way
-//   code#<sha>      meta                   an authorization code, single use
-//   code#<sha>      spent                  a used code's connection, kept a day: a second use ends it
+//   code#<sha>      meta                   an authorization code, single use; once used (spent_at) it
+//                                          is kept a day with its connection: a second use ends it
 //   token#<sha>     meta                   an access token
 //   refresh#<sha>   meta                   a refresh token, single use
 //   session#<sha>   meta                   a browser session (__Host-mcp_session)

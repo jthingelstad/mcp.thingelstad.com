@@ -47,17 +47,39 @@ async function exchangeCode(deps, form) {
   const code = form.get('code') || '';
   if (!code || code.length > 200) return tokenError('invalid_request', 'code is required.');
   const pk = `code#${sha256(code)}`;
-  const record = await deps.store.take(pk, 'meta');
+  const refused = () => tokenError('invalid_grant', 'The code is unknown, expired or already used.');
+  const found = await deps.store.get(pk, 'meta');
+  if (!found) return refused();
+  // The first use marks the code spent and keeps its row for a day; the
+  // row is never deleted here, so a second use always finds it.
+  let record = null;
+  if (!found.spent_at) {
+    try {
+      const at = nowSeconds();
+      record = await deps.store.update(
+        pk,
+        'meta',
+        { spent_at: at, ttl: at + SPENT_CODE_SECONDS },
+        { ifMissing: 'spent_at' }
+      );
+    } catch (error) {
+      if (!(error instanceof ConditionFailed)) throw error;
+    }
+  }
   if (!record) {
     // A code presented again is in two hands: the connection its first use
     // made ends, access and refresh tokens with it (RFC 6749 4.1.2). The
-    // answer is the same either way.
-    const spent = await deps.store.get(pk, 'spent');
-    if (spent) {
-      await revokeConnection(deps.store, spent.account, spent.connection);
-      log('warn', 'code_reuse_revoked', {});
+    // answer is the same either way. The mark is for a first use still
+    // under way, which reads it when it writes its connection below.
+    let spent = null;
+    try {
+      spent = await deps.store.update(pk, 'meta', { replayed_at: nowSeconds() });
+    } catch (error) {
+      if (!(error instanceof ConditionFailed)) throw error;
     }
-    return tokenError('invalid_grant', 'The code is unknown, expired or already used.');
+    if (spent?.connection) await revokeConnection(deps.store, spent.account, spent.connection);
+    log('warn', 'code_reuse_revoked', {});
+    return refused();
   }
   if (record.client_id !== form.get('client_id'))
     return tokenError('invalid_grant', 'The code was issued to another client.');
@@ -79,13 +101,13 @@ async function exchangeCode(deps, form) {
   const account = await getAccount(deps.store, record.account);
   if (!account) return tokenError('invalid_grant', 'The account is gone.');
   const connection = await createConnection(deps.store, { account: record.account, client });
-  await deps.store.put({
-    pk,
-    sk: 'spent',
-    account: record.account,
-    connection: connection.connection,
-    ttl: nowSeconds() + SPENT_CODE_SECONDS
-  });
+  // One write names the connection on the spent code and reads whether the
+  // code came again meanwhile, so one of the two requests always ends it.
+  const marked = await deps.store.update(pk, 'meta', { connection: connection.connection });
+  if (marked.replayed_at) {
+    await revokeConnection(deps.store, record.account, connection.connection);
+    return refused();
+  }
   log('info', 'connection_created', { client_kind: connection.client_kind });
   return json(
     200,

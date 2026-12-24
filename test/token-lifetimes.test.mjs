@@ -123,9 +123,12 @@ test('a used code is remembered for a day, not for the five minutes it could be 
   const client = makeClient(deps);
   const travel = clock(t);
   const { clientId, tokens, location } = await connect(deps, client);
-  const marker = [...deps.store.items.values()].find((item) => item.pk.startsWith('code#') && item.sk === 'spent');
+  const codes = [...deps.store.items.values()].filter((item) => item.pk.startsWith('code#'));
+  assert.equal(codes.length, 1);
+  const marker = codes[0];
+  assert.equal(marker.sk, 'meta');
+  assert.ok(marker.spent_at > 0 && marker.connection);
   assert.ok(marker.ttl > now() + DAY - 60 && marker.ttl <= now() + DAY);
-  assert.deepEqual(Object.keys(marker).sort(), ['account', 'connection', 'pk', 'sk', 'ttl']);
   // Half an hour on, long after the code itself would have expired.
   travel(1800);
   assert.equal(await works(client, tokens.access_token), 200);
@@ -136,6 +139,50 @@ test('a used code is remembered for a day, not for the five minutes it could be 
   });
   assert.equal(replay.status, 400);
   assert.equal(await works(client, tokens.access_token), 401);
+});
+
+test('a replay that arrives while the first use is under way leaves no working tokens', async () => {
+  const deps = makeDeps();
+  const client = makeClient(deps);
+  const other = await connect(deps, client);
+  const redirectUri = 'http://127.0.0.1:9999/cb';
+  const clientId = await register(client, redirectUri);
+  const { verifier, challenge } = pkce();
+  const page = await client.request(
+    'GET',
+    `/authorize?${new URLSearchParams({
+      response_type: 'code',
+      client_id: clientId,
+      redirect_uri: redirectUri,
+      code_challenge: challenge,
+      code_challenge_method: 'S256'
+    })}`
+  );
+  const allowed = await client.request('POST', '/authorize/allow', { form: { flow: hiddenFlow(page.text) } });
+  const code = new URL(allowed.headers.location).searchParams.get('code');
+  const connections = () => [...deps.store.items.values()].filter((item) => item.sk.startsWith('conn#')).length;
+  const before = connections();
+
+  // The first use has marked the code spent and made its connection; just
+  // before it names that connection on the code, the same code comes again.
+  const update = deps.store.update.bind(deps.store);
+  let replay;
+  deps.store.update = async (pk, sk, fields, options) => {
+    if (pk.startsWith('code#') && fields.connection && !replay) {
+      replay = await exchange(makeClient(deps), { code, clientId, redirectUri, verifier });
+    }
+    return update(pk, sk, fields, options);
+  };
+  const first = await exchange(client, { code, clientId, redirectUri, verifier });
+  deps.store.update = update;
+
+  assert.equal(replay.status, 400);
+  assert.equal(replay.json.error, 'invalid_grant');
+  assert.equal(first.status, 400);
+  assert.deepEqual(first.json, replay.json);
+  assert.equal(first.json.access_token, undefined);
+  assert.equal(connections(), before);
+  assert.equal(await works(client, other.tokens.access_token), 200);
 });
 
 async function register(client, redirectUri = 'https://example.com/cb') {
