@@ -504,3 +504,15 @@ test('without a token an escape tool is refused, not served', async () => {
   assert.equal(reply.status, 401);
   assert.equal(fetchImpl.calls, 0);
 });
+
+test('a row missing its lists reads as having none, and every tool still answers', async () => {
+  const file = JSON.parse(PINNED);
+  for (const key of ['players', 'themes', 'trips', 'lists', 'awards', 'reviews']) delete file.rooms[0][key];
+  const fetchImpl = escapeFetch(JSON.stringify(file));
+  const rooms = await run('escape_rooms', { limit: 1 }, fetchImpl);
+  assert.equal(rooms.outcome, 'ok');
+  const stats = await run('escape_stats', {}, fetchImpl);
+  assert.equal(stats.outcome, 'ok');
+  const room = await run('escape_room', { id: rooms.payload.results[0].id }, fetchImpl);
+  assert.equal(room.outcome, 'ok');
+});

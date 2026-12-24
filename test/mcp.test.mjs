@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { connect, makeClient, makeDeps, rpc } from './support/harness.mjs';
-import { parseResourceUri, readResource } from '../src/mcp/resources.mjs';
+import { listResources, parseResourceUri, readResource } from '../src/mcp/resources.mjs';
 import { fetchPhotos } from '../src/mcp/photos.mjs';
 
 const MODERN = '2026-07-28';
@@ -358,5 +358,18 @@ test('a view_photo call with no usable addresses is refunded', async () => {
   assert.deepEqual(
     counters.map((item) => item.count),
     counters.map(() => 0)
+  );
+});
+
+test('resources/list keeps no empty list when the archive answers with an error', async () => {
+  const failed = async () => ({ outcome: 'tool_error', is_error: true, text: '{"error":"no"}' });
+  assert.equal(await listResources(failed), null);
+  const empty = async () => ({ outcome: 'ok', is_error: false, text: '{"results":[]}' });
+  assert.deepEqual(await listResources(empty), []);
+  const one = { results: [{ issue_number: 351, subject: 'An issue' }, { title: 'not an issue' }] };
+  const good = async () => ({ outcome: 'ok', is_error: false, text: JSON.stringify(one), structured: one });
+  assert.deepEqual(
+    (await listResources(good)).map((resource) => resource.uri),
+    ['thingelstad://wt/351']
   );
 });

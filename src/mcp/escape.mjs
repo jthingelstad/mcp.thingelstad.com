@@ -296,11 +296,16 @@ export function tidyRoom(room) {
   };
 }
 
+const LISTS = ['players', 'themes', 'trips', 'lists', 'awards', 'reviews'];
+const lists = (room) => Object.fromEntries(LISTS.map((key) => [key, Array.isArray(room[key]) ? room[key] : []]));
+
 function indexFile(file) {
   const rooms = file.rooms
     .map(tidyRoom)
     .filter((room) => room && typeof room.date === 'string' && room.status !== 'Scheduled')
-    .map((room) => ({ ...room, id: roomIdFromUrl(room.url) }))
+    // A row missing one of its lists reads as having none, so one short row
+    // cannot fail every escape tool.
+    .map((room) => ({ ...room, ...lists(room), id: roomIdFromUrl(room.url) }))
     .filter((room) => room.id);
   const byId = new Map(rooms.map((room) => [room.id, room]));
   const values = (pick) => [...new Set(rooms.flatMap(pick).filter(Boolean))].sort((a, b) => a.localeCompare(b));

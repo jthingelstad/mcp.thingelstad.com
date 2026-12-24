@@ -426,10 +426,15 @@ function makeSession(deps, request, token, account, protocol) {
           return callTool(id, params);
         case 'resources/list': {
           if (!latestResources || Date.now() - latestResourcesAt > 300_000) {
-            latestResources = await listResources(runTool);
-            latestResourcesAt = Date.now();
+            // A failed read is not kept: the last good list stands, and the
+            // next request asks again.
+            const fresh = await listResources(runTool);
+            if (fresh) {
+              latestResources = fresh;
+              latestResourcesAt = Date.now();
+            }
           }
-          return { status: 200, payload: rpcResult(id, { resources: latestResources }) };
+          return { status: 200, payload: rpcResult(id, { resources: latestResources || [] }) };
         }
         case 'resources/templates/list':
           return { status: 200, payload: rpcResult(id, { resourceTemplates: RESOURCE_TEMPLATES }) };

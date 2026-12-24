@@ -278,10 +278,15 @@ export async function readResource(resource, call) {
   }
 }
 
-/** resources/list: the newest Weekly Thing issues. */
+/**
+ * resources/list: the newest Weekly Thing issues, or null when the archive
+ * answered with an error, so the caller keeps no empty list in its place.
+ */
 export async function listResources(call) {
-  const latest = payloadOf(await call('latest_content', { source_kind: 'weekly_thing', limit: 12 }));
-  return (latest.results || [])
+  const reply = await call('latest_content', { source_kind: 'weekly_thing', limit: 12 });
+  const latest = payloadOf(reply);
+  if (reply?.is_error || !Array.isArray(latest.results)) return null;
+  return latest.results
     .filter((item) => item.issue_number)
     .map((issue) => ({
       uri: `${URI_SCHEME}://wt/${issue.issue_number}`,
