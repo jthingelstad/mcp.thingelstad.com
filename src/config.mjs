@@ -23,6 +23,9 @@ export const SIGNIN_CODE_SECONDS = 600;
 export const SIGNIN_CODE_ATTEMPTS = 5;
 export const PENDING_SECONDS = 1800;
 export const AUTH_CODE_SECONDS = 300;
+// How long a used code is remembered, so that a second use can end the
+// connection the first one made (RFC 6749 4.1.2).
+export const SPENT_CODE_SECONDS = 86400;
 
 export const DAILY_QUOTA = Number(process.env.MCP_DAILY_QUOTA || 500);
 export const HOURLY_LIMIT = Number(process.env.MCP_HOURLY_LIMIT || 300);
