@@ -26,7 +26,7 @@ import {
 } from '../records.mjs';
 import { ConditionFailed } from '../store.mjs';
 import { acceptableResource } from './metadata.mjs';
-import { ClientError, resolveClient } from './clients.mjs';
+import { ClientError, keepClient, resolveClient } from './clients.mjs';
 
 const VERIFIER = /^[A-Za-z0-9._~-]{43,128}$/;
 
@@ -66,6 +66,8 @@ async function exchangeCode(deps, form) {
   if (!account) return tokenError('invalid_grant', 'The account is gone.');
   const connection = await createConnection(deps.store, { account: record.account, client });
   log('info', 'connection_created', { client_kind: connection.client_kind });
+  // A reader connected with this client: it never expires now.
+  await keepClient(deps.store, client);
   return json(
     200,
     await issueTokens(deps.store, {
@@ -120,9 +122,14 @@ async function refresh(deps, form) {
     return tokenError('invalid_grant', 'The refresh token was already used; the connection is closed. Connect again.');
   }
   // A registered app that was deleted (set up by hand, then removed) stops refreshing.
-  if (record.client_id.startsWith('dcr_') && !(await deps.store.get(`client#${sha256(record.client_id)}`, 'meta'))) {
-    await revokeConnection(deps.store, record.account, record.connection);
-    return tokenError('invalid_grant', 'The app was deleted. Set it up again.');
+  if (record.client_id.startsWith('dcr_')) {
+    const client = await deps.store.get(`client#${sha256(record.client_id)}`, 'meta');
+    if (!client) {
+      await revokeConnection(deps.store, record.account, record.connection);
+      return tokenError('invalid_grant', 'The app was deleted. Set it up again.');
+    }
+    // A client that is refreshing has issued a token: it must carry no ttl.
+    await keepClient(deps.store, client);
   }
   const connection = await getConnection(deps.store, record.account, record.connection);
   const account = await getAccount(deps.store, record.account);

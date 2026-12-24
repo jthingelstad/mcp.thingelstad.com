@@ -145,6 +145,17 @@ created, and each expires on its own 45-day ttl.
 Jamie places the values in the console. Never read it: the function reads it at
 run time. Follow the Secret Safety rules in `../../AGENTS.md`.
 
+## Registered clients
+
+A registered client (`dcr_`) expires 30 days after it was registered if no
+reader ever connected with it (`UNUSED_CLIENT_SECONDS`, the table's `ttl`).
+Sending a reader to `/authorize` gives an unused client its 30 days again; the
+first code exchanged with it clears the `ttl` for good and sets `used_at`
+(`keepClient`; a renewal never writes to a row that has `used_at`), and a
+refresh clears any `ttl` it finds. An app set up by hand on the account page
+never has one. Rows registered before this rule have no `ttl` and stay.
+`/register` takes 20 an hour from one address.
+
 ## Infrastructure
 
 - `infra/code.yaml` (stack `mcp-thingelstad-com-code`): the code bucket.

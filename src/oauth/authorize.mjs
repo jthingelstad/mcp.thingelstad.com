@@ -15,7 +15,14 @@ import { escapeHtml, page, turnstileScript, turnstileWidget } from '../pages/lay
 import { createSession, nowSeconds, randomToken, sessionAccount, sha256 } from '../records.mjs';
 import { endFlow, loadFlow, requestCode, startFlow, updateFlow, verifyCode } from '../signin.mjs';
 import { log } from '../log.mjs';
-import { ClientError, clientDisplay, isMetadataUrl, redirectMatches, resolveClient } from './clients.mjs';
+import {
+  ClientError,
+  clientDisplay,
+  isMetadataUrl,
+  redirectMatches,
+  renewUnusedClient,
+  resolveClient
+} from './clients.mjs';
 import { acceptableResource } from './metadata.mjs';
 
 const CHALLENGE = /^[A-Za-z0-9_-]{43,128}$/;
@@ -186,6 +193,7 @@ export async function authorize(deps, request) {
     });
     return errorPage(400, 'This app cannot connect', 'The redirect_uri is not one the app registered.');
   }
+  await renewUnusedClient(deps.store, client);
   const display = clientDisplay(client, redirectUri);
   const base = {
     kind: 'authorize',
