@@ -187,6 +187,15 @@ test('escape_stats follows the site on its edge cases: streaks, Completed as a w
   assert.deepEqual(stats.streaks, { longest_win_streak: 2, current_win_streak: 2 });
   assert.equal(stats.ratings.average, 4.3, 'weighted by review count: (4*2 + 5) / 3');
   assert.equal(stats.ratings.rated_rooms, 2);
+  const unrated = computeStats([
+    room('2024-05-01', 'Escaped', {
+      rating: { average: 2, count: 3, best_things: 0 },
+      reviews: [{ rating: 2 }, { rating: null }, { rating: null }]
+    }),
+    room('2024-02-01', 'Escaped', { rating: { average: 5, count: 1, best_things: 0 }, reviews: [{ rating: 5 }] })
+  ]);
+  assert.equal(unrated.ratings.average, 3.5, 'a review with no rating carries no weight');
+  assert.equal(unrated.ratings.reviews, 4);
   assert.deepEqual(stats.time_left.best, {
     minutes: 12,
     id: 'escape-2024-02-01/r',
