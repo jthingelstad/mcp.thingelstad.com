@@ -21,6 +21,8 @@ export const SESSION_SECONDS = 30 * 86400;
 export const MEMBERSHIP_RECHECK_SECONDS = 9 * 86400;
 export const SIGNIN_CODE_SECONDS = 600;
 export const SIGNIN_CODE_ATTEMPTS = 5;
+// A registered client nobody has connected with is forgotten after this long.
+export const UNUSED_CLIENT_SECONDS = 30 * 86400;
 export const PENDING_SECONDS = 1800;
 export const AUTH_CODE_SECONDS = 300;
 // How long a used code is remembered, so that a second use can end the

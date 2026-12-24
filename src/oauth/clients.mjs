@@ -6,7 +6,9 @@
 //   - Dynamic Client Registration (RFC 7591), for clients that have no such
 //     document. Public clients only: no secret is issued or accepted.
 import { readBounded } from '../bounded.mjs';
+import { UNUSED_CLIENT_SECONDS } from '../config.mjs';
 import { nowSeconds, randomToken, sha256 } from '../records.mjs';
+import { ConditionFailed } from '../store.mjs';
 
 export class ClientError extends Error {}
 
@@ -321,7 +323,9 @@ export async function registerClient(store, body, { owner = '' } = {}) {
     kind: owner ? 'manual' : 'dcr',
     application_type: applicationType,
     client_id_issued_at: issuedAt,
-    ...(owner ? { owner_account: owner } : {})
+    // Registration is open to anyone, so a client nobody connects with is
+    // forgotten. An app a reader set up by hand stays until they delete it.
+    ...(owner ? { owner_account: owner } : { ttl: issuedAt + UNUSED_CLIENT_SECONDS })
   };
   await store.put({ pk: `client#${sha256(clientId)}`, sk: 'meta', ...client });
   return {
@@ -334,6 +338,40 @@ export async function registerClient(store, body, { owner = '' } = {}) {
     grant_types: ['authorization_code', 'refresh_token'],
     response_types: ['code']
   };
+}
+
+const expires = (client) => client.kind === 'dcr' && typeof client.ttl === 'number';
+const clientKey = (client) => `client#${sha256(client.client_id)}`;
+
+/**
+ * A reader was sent to /authorize with this client: an unused registration
+ * gets its full time again, written at most once a week. Never once the
+ * client is kept (used_at): this request may hold a copy read before another
+ * request's first exchange, and must not put a ttl back.
+ */
+export async function renewUnusedClient(store, client) {
+  if (!expires(client) || client.used_at) return;
+  const at = nowSeconds();
+  if (client.ttl - at > UNUSED_CLIENT_SECONDS - 7 * 86400) return;
+  try {
+    await store.update(clientKey(client), 'meta', { ttl: at + UNUSED_CLIENT_SECONDS }, { ifMissing: 'used_at' });
+  } catch (error) {
+    if (!(error instanceof ConditionFailed)) throw error;
+  }
+}
+
+/**
+ * A reader connected with this client: it never expires now. used_at says
+ * so for good, and a ttl that is not a number is no ttl, to DynamoDB and to
+ * the store alike.
+ */
+export async function keepClient(store, client) {
+  if (!expires(client)) return;
+  try {
+    await store.update(clientKey(client), 'meta', { ttl: null, used_at: client.used_at || nowSeconds() });
+  } catch (error) {
+    if (!(error instanceof ConditionFailed)) throw error;
+  }
 }
 
 /** The name shown on the consent screen, with what vouches for it. */

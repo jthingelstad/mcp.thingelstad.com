@@ -4,7 +4,9 @@
 //   acct#<account>  call#<iso>#<request>   the audit of one tool call or resource read
 //   acct#<account>  app#<client_id>        an app the reader set up by hand
 //   acct#<account>  session#<sha>          index of a browser session, for deleting
-//   client#<sha>    meta                   a registered (DCR) or fetched (CIMD) client
+//   client#<sha>    meta                   a registered (DCR) or fetched (CIMD) client; a registered
+//                                          one expires after 30 days unless a reader connected with it
+//                                          (used_at, and then no ttl)
 //   pending#<id>    meta                   a sign-in under way
 //   code#<sha>      meta                   an authorization code, single use; once used (spent_at) it
 //                                          is kept a day with its connection: a second use ends it
