@@ -1,13 +1,16 @@
 // /token: codes and refresh tokens for access tokens (OAuth 2.1, public
 // clients, PKCE S256, RFC 8707 resource binding).
 //
+// An authorization code is single use too. A second use is refused and ends
+// the connection the first use made.
+//
 // A refresh token is single use. Presenting a spent one revokes its whole
 // connection (the family), since only a thief or a broken client would.
 // A refresh is also when membership is looked at again: once an account's
 // check is nine days old, Buttondown is asked; a lapsed subscriber's
 // connection ends, and a Buttondown outage lets the refresh through.
 import crypto from 'node:crypto';
-import { MEMBERSHIP_RECHECK_SECONDS, RESOURCE, SCOPE } from '../config.mjs';
+import { MEMBERSHIP_RECHECK_SECONDS, RESOURCE, SCOPE, SPENT_CODE_SECONDS } from '../config.mjs';
 import { admits } from '../buttondown.mjs';
 import { formBody, json } from '../http.mjs';
 import { log, errorName } from '../log.mjs';
@@ -43,8 +46,19 @@ function pkceMatches(verifier, challenge) {
 async function exchangeCode(deps, form) {
   const code = form.get('code') || '';
   if (!code || code.length > 200) return tokenError('invalid_request', 'code is required.');
-  const record = await deps.store.take(`code#${sha256(code)}`, 'meta');
-  if (!record) return tokenError('invalid_grant', 'The code is unknown, expired or already used.');
+  const pk = `code#${sha256(code)}`;
+  const record = await deps.store.take(pk, 'meta');
+  if (!record) {
+    // A code presented again is in two hands: the connection its first use
+    // made ends, access and refresh tokens with it (RFC 6749 4.1.2). The
+    // answer is the same either way.
+    const spent = await deps.store.get(pk, 'spent');
+    if (spent) {
+      await revokeConnection(deps.store, spent.account, spent.connection);
+      log('warn', 'code_reuse_revoked', {});
+    }
+    return tokenError('invalid_grant', 'The code is unknown, expired or already used.');
+  }
   if (record.client_id !== form.get('client_id'))
     return tokenError('invalid_grant', 'The code was issued to another client.');
   if (record.redirect_uri !== form.get('redirect_uri'))
@@ -65,6 +79,13 @@ async function exchangeCode(deps, form) {
   const account = await getAccount(deps.store, record.account);
   if (!account) return tokenError('invalid_grant', 'The account is gone.');
   const connection = await createConnection(deps.store, { account: record.account, client });
+  await deps.store.put({
+    pk,
+    sk: 'spent',
+    account: record.account,
+    connection: connection.connection,
+    ttl: nowSeconds() + SPENT_CODE_SECONDS
+  });
   log('info', 'connection_created', { client_kind: connection.client_kind });
   return json(
     200,
